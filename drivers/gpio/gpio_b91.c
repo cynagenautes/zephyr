@@ -186,6 +186,9 @@ void gpio_b91_irq_set(const struct device *dev, gpio_pin_t pin,
 		irq_mask = FLD_GPIO_IRQ_MASK_GPIO2RISC1;
 	}
 
+	/* Keep the interrupt masked while it is configured */
+	BM_CLR(reg_gpio_irq_risc_mask, irq_mask);
+
 	/* Set polarity and level */
 	switch (trigger_type) {
 	case INTR_RISING_EDGE:
@@ -212,11 +215,16 @@ void gpio_b91_irq_set(const struct device *dev, gpio_pin_t pin,
 	if (irq_src == IRQ_GPIO) {
 		reg_gpio_irq_ctrl |= FLD_GPIO_CORE_INTERRUPT_EN;
 	}
-	gpio_b91_irq_status_clr(irq_src);
-	BM_SET(reg_gpio_irq_risc_mask, irq_mask);
 
 	/* Enable peripheral interrupt */
 	gpiob_b91_irq_en_set(dev, pin);
+
+	/*
+	 * The hardware sees an edge when the polarity changes or when a pin
+	 * whose input is active gets enabled: discard it before unmasking.
+	 */
+	gpio_b91_irq_status_clr(irq_src);
+	BM_SET(reg_gpio_irq_risc_mask, irq_mask);
 
 	/* Enable PLIC interrupt */
 	riscv_plic_irq_enable(irq_num);
