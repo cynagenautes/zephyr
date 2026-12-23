@@ -20,8 +20,11 @@
 #define GET_GPIO(dev)           ((volatile struct gpio_b91_t *)	\
 				 ((const struct gpio_b91_config *)dev->config)->gpio_base)
 
-/* Get GPIO IRQ number defined in dts */
-#define GET_IRQ_NUM(dev)        (((const struct gpio_b91_config *)dev->config)->irq_num)
+/* Get GPIO IRQ number in the encoding expected by the interrupt controller API */
+#define GET_IRQ_NUM(dev)        (((const struct gpio_b91_config *)(dev)->config)->irq_num)
+
+/* Get GPIO PLIC interrupt source defined in dts */
+#define GET_IRQ_SRC(dev)        (((const struct gpio_b91_config *)(dev)->config)->irq_src)
 
 /* Get GPIO IRQ priority defined in dts */
 #define GET_IRQ_PRIORITY(dev)   (((const struct gpio_b91_config *)dev->config)->irq_priority)
@@ -57,7 +60,7 @@
 #define INTR_HIGH_LEVEL          ((uint8_t)2u)
 #define INTR_LOW_LEVEL           ((uint8_t)3u)
 
-/* Supported IRQ numbers */
+/* Supported PLIC interrupt sources */
 #define IRQ_GPIO                 ((uint8_t)25u)
 #define IRQ_GPIO2_RISC0          ((uint8_t)26u)
 #define IRQ_GPIO2_RISC1          ((uint8_t)27u)
@@ -80,6 +83,7 @@ struct gpio_b91_config {
 	struct gpio_driver_config common;
 	uint32_t gpio_base;
 	uint32_t irq_num;
+	uint8_t irq_src;
 	uint8_t irq_priority;
 	bool irq_connected;
 	void (*pirq_connect)(void);
@@ -95,7 +99,7 @@ struct gpio_b91_data {
 /* Set IRQ Enable bit based on IRQ number */
 static inline void gpiob_b91_irq_en_set(const struct device *dev, gpio_pin_t pin)
 {
-	uint8_t irq = GET_IRQ_NUM(dev);
+	uint8_t irq = GET_IRQ_SRC(dev);
 
 	volatile struct gpio_b91_t *gpio = GET_GPIO(dev);
 
@@ -113,7 +117,7 @@ static inline void gpiob_b91_irq_en_set(const struct device *dev, gpio_pin_t pin
 /* Clear IRQ Enable bit based on IRQ number */
 static inline void gpiob_b91_irq_en_clr(const struct device *dev, gpio_pin_t pin)
 {
-	uint8_t irq = GET_IRQ_NUM(dev);
+	uint8_t irq = GET_IRQ_SRC(dev);
 	volatile struct gpio_b91_t *gpio = GET_GPIO(dev);
 
 	if (irq == IRQ_GPIO) {
@@ -129,7 +133,7 @@ static inline void gpiob_b91_irq_en_clr(const struct device *dev, gpio_pin_t pin
 static inline uint8_t gpio_b91_irq_en_get(const struct device *dev)
 {
 	uint8_t status = 0;
-	uint8_t irq = GET_IRQ_NUM(dev);
+	uint8_t irq = GET_IRQ_SRC(dev);
 	volatile struct gpio_b91_t *gpio = GET_GPIO(dev);
 
 	if (irq == IRQ_GPIO) {
@@ -165,18 +169,19 @@ void gpio_b91_irq_set(const struct device *dev, gpio_pin_t pin,
 {
 	uint8_t irq_lvl = 0;
 	uint8_t irq_mask = 0;
-	uint8_t irq_num = GET_IRQ_NUM(dev);
+	uint32_t irq_num = GET_IRQ_NUM(dev);
+	uint8_t irq_src = GET_IRQ_SRC(dev);
 	uint8_t irq_prioriy = GET_IRQ_PRIORITY(dev);
 	volatile struct gpio_b91_t *gpio = GET_GPIO(dev);
 
-	/* Get level and mask based on IRQ number */
-	if (irq_num == IRQ_GPIO) {
+	/* Get level and mask based on interrupt source */
+	if (irq_src == IRQ_GPIO) {
 		irq_lvl = FLD_GPIO_IRQ_LVL_GPIO;
 		irq_mask = FLD_GPIO_IRQ_MASK_GPIO;
-	} else if (irq_num == IRQ_GPIO2_RISC0) {
+	} else if (irq_src == IRQ_GPIO2_RISC0) {
 		irq_lvl = FLD_GPIO_IRQ_LVL_GPIO2RISC0;
 		irq_mask = FLD_GPIO_IRQ_MASK_GPIO2RISC0;
-	} else if (irq_num == IRQ_GPIO2_RISC1) {
+	} else if (irq_src == IRQ_GPIO2_RISC1) {
 		irq_lvl = FLD_GPIO_IRQ_LVL_GPIO2RISC1;
 		irq_mask = FLD_GPIO_IRQ_MASK_GPIO2RISC1;
 	}
@@ -204,10 +209,10 @@ void gpio_b91_irq_set(const struct device *dev, gpio_pin_t pin,
 		break;
 	}
 
-	if (irq_num == IRQ_GPIO) {
+	if (irq_src == IRQ_GPIO) {
 		reg_gpio_irq_ctrl |= FLD_GPIO_CORE_INTERRUPT_EN;
 	}
-	gpio_b91_irq_status_clr(irq_num);
+	gpio_b91_irq_status_clr(irq_src);
 	BM_SET(reg_gpio_irq_risc_mask, irq_mask);
 
 	/* Enable peripheral interrupt */
@@ -408,7 +413,7 @@ static int gpio_b91_port_toggle_bits(const struct device *dev,
 static void gpio_b91_irq_handler(const struct device *dev)
 {
 	struct gpio_b91_data *data = dev->data;
-	uint8_t irq = GET_IRQ_NUM(dev);
+	uint8_t irq = GET_IRQ_SRC(dev);
 	uint8_t status = gpio_b91_irq_en_get(dev);
 
 	gpio_b91_irq_status_clr(irq);
@@ -551,6 +556,7 @@ static void gpio_b91_irq_connect_4(void)
 		.common = GPIO_COMMON_CONFIG_FROM_DT_INST(n),		    \
 		.gpio_base = DT_INST_REG_ADDR(n),			    \
 		.irq_num = DT_INST_IRQN(n),				    \
+		.irq_src = DT_INST_IRQ(n, irq),				    \
 		.irq_priority = DT_INST_IRQ(n, priority),		    \
 		.irq_connected = IS_INST_IRQ_EN(n),			    \
 		.pirq_connect = gpio_b91_irq_connect_##n		    \
