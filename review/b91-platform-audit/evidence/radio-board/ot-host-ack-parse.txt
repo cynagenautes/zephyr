@@ -1,0 +1,11 @@
+ACK mLength=3 -> ParseFrom error=6, mParsedFully=0, mParsedAddrFields=0, mIsFramePending=0
+ACK mLength=5 -> ParseFrom error=0, mParsedFully=1, mParsedAddrFields=1, mIsFramePending=0
+kErrorParse=6 kErrorNone=0
+
+# 再現手順 (ホスト実行。対象: OpenThread 123c5b2022d0 = 監査対象SHAのwest.yml指定。ソースは .git 抜きで /home/user/wt/agentC/ot-host/src にコピー)
+# stubs/mbedtls/{aes,md,sha256}.h はコンテキスト構造体のサイズだけを与えるスタブ(ParseFromの挙動には無関係)
+# g++ -std=c++17 -O1 -ffunction-sections -fdata-sections -DOPENTHREAD_FTD=1 -DOPENTHREAD_MTD=0 -DOPENTHREAD_RADIO=0 \
+#   -DOPENTHREAD_PROJECT_CORE_CONFIG_FILE='"openthread-core-simulation-config.h"' \
+#   -Isrc/examples/platforms/simulation -Isrc/include -Isrc/src -Isrc/src/include -Isrc/src/core -Istubs \
+#   t.cpp src/src/core/mac/mac_frame.cpp src/src/core/common/frame_data.cpp \
+#   -Wl,--gc-sections -Wl,--unresolved-symbols=ignore-all -o t_ack && ./t_ack

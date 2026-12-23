@@ -1,0 +1,9 @@
+20001d54 <gpio_b91_port_set_bits_raw>:
+20001d54:	415c                	lw	a5,4(a0)
+20001d56:	4501                	li	a0,0
+20001d58:	43d8                	lw	a4,4(a5)
+20001d5a:	00374783          	lbu	a5,3(a4)
+20001d5e:	8fcd                	or	a5,a5,a1
+20001d60:	0ff7f793          	zext.b	a5,a5
+20001d64:	00f701a3          	sb	a5,3(a4)
+20001d68:	8082                	ret

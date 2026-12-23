@@ -1,0 +1,94 @@
+# target hello (/home/user/wt/builds/hello/zephyr/zephyr.elf): __start/__reset/__initialize
+62:200000a0 <__start>:
+63-200000a0:	e0080197          	auipc	gp,0xe0080
+64-200000a4:	79018193          	addi	gp,gp,1936 # 80830 <__global_pointer$>
+65-200000a8:	00000297          	auipc	t0,0x0
+66-200000ac:	05c28293          	addi	t0,t0,92 # 20000104 <_isr_wrapper>
+67-200000b0:	30529073          	csrw	mtvec,t0
+68-200000b4:	a011                	.insn	2, 0xa011
+69-	...
+70-
+71-Disassembly of section reset:
+72-
+73-200000b8 <__reset>:
+74-200000b8:	20100293          	li	t0,513
+75-200000bc:	7ca2a073          	csrs	0x7ca,t0
+76-200000c0:	6299                	lui	t0,0x6
+77-200000c2:	7ca2b073          	csrc	0x7ca,t0
+78-200000c6:	6289                	lui	t0,0x2
+79-200000c8:	40228293          	addi	t0,t0,1026 # 2402 <CONFIG_HEAP_MEM_POOL_SIZE+0x1402>
+80-200000cc:	7ca2a073          	csrs	0x7ca,t0
+81-200000d0:	fc0022f3          	csrr	t0,0xfc0
+82-200000d4:	000f8337          	lui	t1,0xf8
+83-200000d8:	0062f333          	and	t1,t0,t1
+84-200000dc:	00030463          	beqz	t1,200000e4 <__reset+0x2c>
+85-200000e0:	7c00f073          	csrci	0x7c0,1
+86-200000e4:	fc1022f3          	csrr	t0,0xfc1
+87-200000e8:	000f8337          	lui	t1,0xf8
+88-200000ec:	0062f333          	and	t1,t0,t1
+89-200000f0:	00030463          	beqz	t1,200000f8 <__reset+0x40>
+90-200000f4:	7c10f073          	csrci	0x7c1,1
+91-200000f8:	14000293          	li	t0,320
+92-200000fc:	7d02a073          	csrs	0x7d0,t0
+93-20000100:	2275                	jal	200002ac <__initialize>
+94-	...
+95-
+96-Disassembly of section exceptions:
+97-
+98-20000104 <_isr_wrapper>:
+99-20000104:	715d                	addi	sp,sp,-80
+100-20000106:	c216                	sw	t0,4(sp)
+101-20000108:	c41a                	sw	t1,8(sp)
+102-2000010a:	c61e                	sw	t2,12(sp)
+103-2000010c:	c872                	sw	t3,16(sp)
+104-2000010e:	ca76                	sw	t4,20(sp)
+105-20000110:	cc7a                	sw	t5,24(sp)
+106-20000112:	ce7e                	sw	t6,28(sp)
+107-20000114:	d02a                	sw	a0,32(sp)
+108-20000116:	d22e                	sw	a1,36(sp)
+283:200002ac <__initialize>:
+284-200002ac:	f1402573          	csrr	a0,mhartid
+285-200002b0:	4281                	li	t0,0
+286-200002b2:	00550363          	beq	a0,t0,200002b8 <boot_first_core>
+287-200002b6:	a80d                	j	200002e8 <boot_secondary_core>
+288-
+289-200002b8 <boot_first_core>:
+290-200002b8:	e0080117          	auipc	sp,0xe0080
+291-200002bc:	03810113          	addi	sp,sp,56 # 802f0 <z_interrupt_stacks>
+292-200002c0:	6285                	lui	t0,0x1
+293-200002c2:	80028293          	addi	t0,t0,-2048 # 800 <CONFIG_ISR_STACK_SIZE>
+294-200002c6:	9116                	add	sp,sp,t0
+295-200002c8:	1141                	addi	sp,sp,-16
+296-200002ca:	c022                	sw	s0,0(sp)
+297-200002cc:	c426                	sw	s1,8(sp)
+298-200002ce:	840a                	mv	s0,sp
+299-200002d0:	23d5                	jal	200008b4 <z_tls_data_size_asm>
+300-200002d2:	c901                	beqz	a0,200002e2 <tls_skip0>
+301-200002d4:	84aa                	mv	s1,a0
+302-200002d6:	40a10133          	sub	sp,sp,a0
+303-200002da:	8522                	mv	a0,s0
+304-200002dc:	85a6                	mv	a1,s1
+305-200002de:	61c000ef          	jal	200008fa <arch_riscv_early_tls_stack_update>
+306-
+307-200002e2 <tls_skip0>:
+308-200002e2:	4404                	lw	s1,8(s0)
+309-200002e4:	4000                	lw	s0,0(s0)
+310-200002e6:	2b89                	jal	20000838 <z_prep_c>
+311-
+# sys_init: ILM calls before csrw milmb/mdlmb
+2859:20001c84 <sys_init>:
+2874-20001cac:	eb8080e7          	jalr	-328(ra) # b60 <analog_write_reg8>
+2880-20001cc0:	ea4080e7          	jalr	-348(ra) # b60 <analog_write_reg8>
+2884-20001cce:	e96080e7          	jalr	-362(ra) # b60 <analog_write_reg8>
+2888-20001cdc:	e88080e7          	jalr	-376(ra) # b60 <analog_write_reg8>
+2891-20001ce6:	e34080e7          	jalr	-460(ra) # b16 <analog_read_reg8>
+2895-20001cf4:	e70080e7          	jalr	-400(ra) # b60 <analog_write_reg8>
+2898-20001cfe:	e1c080e7          	jalr	-484(ra) # b16 <analog_read_reg8>
+2905-20001d18:	e4c080e7          	jalr	-436(ra) # b60 <analog_write_reg8>
+2909-20001d26:	e3e080e7          	jalr	-450(ra) # b60 <analog_write_reg8>
+2911-20001d2c:	7c079073          	csrw	0x7c0,a5
+2914-20001d36:	7c179073          	csrw	0x7c1,a5
+2915-20001d3a:	28f1                	jal	20001e16 <pm_update_status_info>
+2920-20001d4a:	dd0080e7          	jalr	-560(ra) # b16 <analog_read_reg8>
+2924-20001d56:	060000e7          	jalr	96(zero) # 60 <pm_wait_bbpll_done>
+2930-20001d6c:	0f2000e7          	jalr	242(zero) # f2 <pm_stimer_recover>

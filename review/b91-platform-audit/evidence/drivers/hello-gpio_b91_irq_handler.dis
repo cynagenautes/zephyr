@@ -1,0 +1,63 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20001020 <gpio_b91_irq_handler>:
+20001020:	1141                	addi	sp,sp,-16
+20001022:	c226                	sw	s1,4(sp)
+20001024:	c606                	sw	ra,12(sp)
+20001026:	c422                	sw	s0,8(sp)
+20001028:	c04a                	sw	s2,0(sp)
+2000102a:	415c                	lw	a5,4(a0)
+2000102c:	46e5                	li	a3,25
+2000102e:	4910                	lw	a2,16(a0)
+20001030:	0087c703          	lbu	a4,8(a5)
+20001034:	84aa                	mv	s1,a0
+20001036:	43dc                	lw	a5,4(a5)
+20001038:	02d71863          	bne	a4,a3,20001068 <gpio_b91_irq_handler+0x48>
+2000103c:	0077c403          	lbu	s0,7(a5)
+20001040:	4705                	li	a4,1
+20001042:	0ff47413          	zext.b	s0,s0
+20001046:	0ff77713          	zext.b	a4,a4
+2000104a:	801407b7          	lui	a5,0x80140
+2000104e:	34e78c23          	sb	a4,856(a5) # 80140358 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140359>
+20001052:	424c                	lw	a1,4(a2)
+20001054:	c581                	beqz	a1,2000105c <gpio_b91_irq_handler+0x3c>
+20001056:	0005a903          	lw	s2,0(a1)
+2000105a:	edad                	bnez	a1,200010d4 <gpio_b91_irq_handler+0xb4>
+2000105c:	40b2                	lw	ra,12(sp)
+2000105e:	4422                	lw	s0,8(sp)
+20001060:	4492                	lw	s1,4(sp)
+20001062:	4902                	lw	s2,0(sp)
+20001064:	0141                	addi	sp,sp,16
+20001066:	8082                	ret
+20001068:	46e9                	li	a3,26
+2000106a:	02d71863          	bne	a4,a3,2000109a <gpio_b91_irq_handler+0x7a>
+2000106e:	7fec0737          	lui	a4,0x7fec0
+20001072:	d0070713          	addi	a4,a4,-768 # 7febfd00 <_RAMCODE_LMA_START+0x5febbbb0>
+20001076:	97ba                	add	a5,a5,a4
+20001078:	838d                	srli	a5,a5,0x3
+2000107a:	00140737          	lui	a4,0x140
+2000107e:	33870713          	addi	a4,a4,824 # 140338 <__kernel_ram_end+0xbda04>
+20001082:	0ff7f793          	zext.b	a5,a5
+20001086:	97ba                	add	a5,a5,a4
+20001088:	80000737          	lui	a4,0x80000
+2000108c:	8fd9                	or	a5,a5,a4
+2000108e:	0007c403          	lbu	s0,0(a5)
+20001092:	4709                	li	a4,2
+20001094:	0ff47413          	zext.b	s0,s0
+20001098:	b77d                	j	20001046 <gpio_b91_irq_handler+0x26>
+2000109a:	46ed                	li	a3,27
+2000109c:	4401                	li	s0,0
+2000109e:	02d71663          	bne	a4,a3,200010ca <gpio_b91_irq_handler+0xaa>
+200010a2:	7fec06b7          	lui	a3,0x7fec0
+200010a6:	d0068693          	addi	a3,a3,-768 # 7febfd00 <_RAMCODE_LMA_START+0x5febbbb0>
+200010aa:	97b6                	add	a5,a5,a3
+200010ac:	838d                	srli	a5,a5,0x3
+200010ae:	001406b7          	lui	a3,0x140
+200010b2:	34068693          	addi	a3,a3,832 # 140340 <__kernel_ram_end+0xbda0c>
+200010b6:	0ff7f793          	zext.b	a5,a5
+200010ba:	97b6                	add	a5,a5,a3
+200010bc:	800006b7          	lui	a3,0x80000
+200010c0:	8fd5                	or	a5,a5,a3

@@ -1,0 +1,371 @@
+
+zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+2000328a <spi_b91_transceive>:
+2000328a:	7159                	addi	sp,sp,-112
+2000328c:	d2a6                	sw	s1,100(sp)
+2000328e:	cad6                	sw	s5,84(sp)
+20003290:	c8da                	sw	s6,80(sp)
+20003292:	c6de                	sw	s7,76(sp)
+20003294:	c2e6                	sw	s9,68(sp)
+20003296:	d686                	sw	ra,108(sp)
+20003298:	d4a2                	sw	s0,104(sp)
+2000329a:	d0ca                	sw	s2,96(sp)
+2000329c:	cece                	sw	s3,92(sp)
+2000329e:	ccd2                	sw	s4,88(sp)
+200032a0:	c4e2                	sw	s8,72(sp)
+200032a2:	c0ea                	sw	s10,64(sp)
+200032a4:	de6e                	sw	s11,60(sp)
+200032a6:	8b36                	mv	s6,a3
+200032a8:	8bb2                	mv	s7,a2
+200032aa:	4214                	lw	a3,0(a2)
+200032ac:	4900                	lw	s0,16(a0)
+200032ae:	000b2703          	lw	a4,0(s6)
+200032b2:	4250                	lw	a2,4(a2)
+200032b4:	8aaa                	mv	s5,a0
+200032b6:	84ae                	mv	s1,a1
+200032b8:	4781                	li	a5,0
+200032ba:	4c81                	li	s9,0
+200032bc:	04c79d63          	bne	a5,a2,20003316 <spi_b91_transceive+0x8c>
+200032c0:	004b2683          	lw	a3,4(s6)
+200032c4:	4781                	li	a5,0
+200032c6:	4c01                	li	s8,0
+200032c8:	04d79c63          	bne	a5,a3,20003320 <spi_b91_transceive+0x96>
+200032cc:	004aa983          	lw	s3,4(s5)
+200032d0:	000807b7          	lui	a5,0x80
+200032d4:	41078793          	addi	a5,a5,1040 # 80410 <sys_clk>
+200032d8:	0009c703          	lbu	a4,0(s3)
+200032dc:	e739                	bnez	a4,2000332a <spi_b91_transceive+0xa0>
+200032de:	0047ca03          	lbu	s4,4(a5)
+200032e2:	0044d783          	lhu	a5,4(s1)
+200032e6:	10000713          	li	a4,256
+200032ea:	7e07f693          	andi	a3,a5,2016
+200032ee:	04e68163          	beq	a3,a4,20003330 <spi_b91_transceive+0xa6>
+200032f2:	f7a00913          	li	s2,-134
+200032f6:	50b6                	lw	ra,108(sp)
+200032f8:	5426                	lw	s0,104(sp)
+200032fa:	5496                	lw	s1,100(sp)
+200032fc:	49f6                	lw	s3,92(sp)
+200032fe:	4a66                	lw	s4,88(sp)
+20003300:	4ad6                	lw	s5,84(sp)
+20003302:	4b46                	lw	s6,80(sp)
+20003304:	4bb6                	lw	s7,76(sp)
+20003306:	4c26                	lw	s8,72(sp)
+20003308:	4c96                	lw	s9,68(sp)
+2000330a:	4d06                	lw	s10,64(sp)
+2000330c:	5df2                	lw	s11,60(sp)
+2000330e:	854a                	mv	a0,s2
+20003310:	5906                	lw	s2,96(sp)
+20003312:	6165                	addi	sp,sp,112
+20003314:	8082                	ret
+20003316:	42cc                	lw	a1,4(a3)
+20003318:	0785                	addi	a5,a5,1
+2000331a:	06a1                	addi	a3,a3,8
+2000331c:	9cae                	add	s9,s9,a1
+2000331e:	bf79                	j	200032bc <spi_b91_transceive+0x32>
+20003320:	4350                	lw	a2,4(a4)
+20003322:	0785                	addi	a5,a5,1
+20003324:	0721                	addi	a4,a4,8
+20003326:	9c32                	add	s8,s8,a2
+20003328:	b745                	j	200032c8 <spi_b91_transceive+0x3e>
+2000332a:	0037ca03          	lbu	s4,3(a5)
+2000332e:	bf55                	j	200032e2 <spi_b91_transceive+0x58>
+20003330:	6715                	lui	a4,0x5
+20003332:	81870713          	addi	a4,a4,-2024 # 4818 <__kernel_ram_size+0x1aa4>
+20003336:	8ff9                	and	a5,a5,a4
+20003338:	ffcd                	bnez	a5,200032f2 <spi_b91_transceive+0x68>
+2000333a:	0144c783          	lbu	a5,20(s1)
+2000333e:	1a078f63          	beqz	a5,200034fc <spi_b91_transceive+0x272>
+20003342:	00498913          	addi	s2,s3,4
+20003346:	01098d13          	addi	s10,s3,16
+2000334a:	00092503          	lw	a0,0(s2)
+2000334e:	c119                	beqz	a0,20003354 <spi_b91_transceive+0xca>
+20003350:	b9fff0ef          	jal	20002eee <hspi_cs_pin_dis>
+20003354:	0911                	addi	s2,s2,4
+20003356:	ff2d1ae3          	bne	s10,s2,2000334a <spi_b91_transceive+0xc0>
+2000335a:	0044d783          	lhu	a5,4(s1)
+2000335e:	0027f713          	andi	a4,a5,2
+20003362:	8b91                	andi	a5,a5,4
+20003364:	00175613          	srli	a2,a4,0x1
+20003368:	c781                	beqz	a5,20003370 <spi_b91_transceive+0xe6>
+2000336a:	00e03633          	snez	a2,a4
+2000336e:	0609                	addi	a2,a2,2
+20003370:	000f47b7          	lui	a5,0xf4
+20003374:	24078793          	addi	a5,a5,576 # f4240 <__kernel_ram_end+0x714cc>
+20003378:	02fa05b3          	mul	a1,s4,a5
+2000337c:	409c                	lw	a5,0(s1)
+2000337e:	0009c503          	lbu	a0,0(s3)
+20003382:	0786                	slli	a5,a5,0x1
+20003384:	02f5d5b3          	divu	a1,a1,a5
+20003388:	15fd                	addi	a1,a1,-1
+2000338a:	0ff5f593          	zext.b	a1,a1
+2000338e:	d01ff0ef          	jal	2000308e <spi_master_init>
+20003392:	0009c503          	lbu	a0,0(s3)
+20003396:	4581                	li	a1,0
+20003398:	3d4d                	jal	2000324a <spi_master_config>
+2000339a:	0109a503          	lw	a0,16(s3)
+2000339e:	1070                	addi	a2,sp,44
+200033a0:	4581                	li	a1,0
+200033a2:	fa1fe0ef          	jal	20002342 <pinctrl_lookup_state>
+200033a6:	892a                	mv	s2,a0
+200033a8:	f40547e3          	bltz	a0,200032f6 <spi_b91_transceive+0x6c>
+200033ac:	57b2                	lw	a5,44(sp)
+200033ae:	4601                	li	a2,0
+200033b0:	0047c583          	lbu	a1,4(a5)
+200033b4:	4388                	lw	a0,0(a5)
+200033b6:	fc5fe0ef          	jal	2000237a <pinctrl_configure_pins>
+200033ba:	892a                	mv	s2,a0
+200033bc:	f2054de3          	bltz	a0,200032f6 <spi_b91_transceive+0x6c>
+200033c0:	c004                	sw	s1,0(s0)
+200033c2:	0044d783          	lhu	a5,4(s1)
+200033c6:	01279713          	slli	a4,a5,0x12
+200033ca:	18074a63          	bltz	a4,2000355e <spi_b91_transceive+0x2d4>
+200033ce:	55fd                	li	a1,-1
+200033d0:	567d                	li	a2,-1
+200033d2:	00840513          	addi	a0,s0,8
+200033d6:	382010ef          	jal	20004758 <z_impl_k_sem_take>
+200033da:	c044                	sw	s1,4(s0)
+200033dc:	000ba703          	lw	a4,0(s7)
+200033e0:	4781                	li	a5,0
+200033e2:	d458                	sw	a4,44(s0)
+200033e4:	c319                	beqz	a4,200033ea <spi_b91_transceive+0x160>
+200033e6:	004ba783          	lw	a5,4(s7)
+200033ea:	d81c                	sw	a5,48(s0)
+200033ec:	04440613          	addi	a2,s0,68
+200033f0:	03040593          	addi	a1,s0,48
+200033f4:	02c40513          	addi	a0,s0,44
+200033f8:	969ff0ef          	jal	20002d60 <spi_context_get_next_buf.constprop.0>
+200033fc:	c028                	sw	a0,64(s0)
+200033fe:	000b2703          	lw	a4,0(s6)
+20003402:	4781                	li	a5,0
+20003404:	d858                	sw	a4,52(s0)
+20003406:	c319                	beqz	a4,2000340c <spi_b91_transceive+0x182>
+20003408:	004b2783          	lw	a5,4(s6)
+2000340c:	dc1c                	sw	a5,56(s0)
+2000340e:	04c40613          	addi	a2,s0,76
+20003412:	03840593          	addi	a1,s0,56
+20003416:	03440513          	addi	a0,s0,52
+2000341a:	947ff0ef          	jal	20002d60 <spi_context_get_next_buf.constprop.0>
+2000341e:	5810                	lw	a2,48(s0)
+20003420:	c428                	sw	a0,72(s0)
+20003422:	02042423          	sw	zero,40(s0)
+20003426:	4781                	li	a5,0
+20003428:	4701                	li	a4,0
+2000342a:	14c71163          	bne	a4,a2,2000356c <spi_b91_transceive+0x2e2>
+2000342e:	5c0c                	lw	a1,56(s0)
+20003430:	4701                	li	a4,0
+20003432:	4681                	li	a3,0
+20003434:	14b69463          	bne	a3,a1,2000357c <spi_b91_transceive+0x2f2>
+20003438:	8966                	mv	s2,s9
+2000343a:	018cf363          	bgeu	s9,s8,20003440 <spi_b91_transceive+0x1b6>
+2000343e:	8962                	mv	s2,s8
+20003440:	00e7f363          	bgeu	a5,a4,20003446 <spi_b91_transceive+0x1bc>
+20003444:	87ba                	mv	a5,a4
+20003446:	dc5c                	sw	a5,60(s0)
+20003448:	004aa983          	lw	s3,4(s5)
+2000344c:	4581                	li	a1,0
+2000344e:	010aa483          	lw	s1,16(s5)
+20003452:	0009c503          	lbu	a0,0(s3)
+20003456:	01ec0b37          	lui	s6,0x1ec0
+2000345a:	00140c37          	lui	s8,0x140
+2000345e:	c87ff0ef          	jal	200030e4 <spi_set_transmode>
+20003462:	0009c503          	lbu	a0,0(s3)
+20003466:	4581                	li	a1,0
+20003468:	4a01                	li	s4,0
+2000346a:	857ff0ef          	jal	20002cc0 <spi_set_cmd>
+2000346e:	0009c503          	lbu	a0,0(s3)
+20003472:	85ca                	mv	a1,s2
+20003474:	4ac1                	li	s5,16
+20003476:	fe6ff0ef          	jal	20002c5c <spi_tx_cnt>
+2000347a:	0009c503          	lbu	a0,0(s3)
+2000347e:	85ca                	mv	a1,s2
+20003480:	f80b0b13          	addi	s6,s6,-128 # 1ebff80 <__kernel_ram_end+0x1e3d20c>
+20003484:	f74ff0ef          	jal	20002bf8 <spi_rx_cnt>
+20003488:	04448793          	addi	a5,s1,68
+2000348c:	80000bb7          	lui	s7,0x80000
+20003490:	c43e                	sw	a5,8(sp)
+20003492:	048c0c13          	addi	s8,s8,72 # 140048 <__kernel_ram_end+0xbd2d4>
+20003496:	0009cd83          	lbu	s11,0(s3)
+2000349a:	0f2a6963          	bltu	s4,s2,2000358c <spi_b91_transceive+0x302>
+2000349e:	856e                	mv	a0,s11
+200034a0:	843ff0ef          	jal	20002ce2 <spi_is_busy>
+200034a4:	fd6d                	bnez	a0,2000349e <spi_b91_transceive+0x214>
+200034a6:	0204a423          	sw	zero,40(s1)
+200034aa:	01848513          	addi	a0,s1,24
+200034ae:	23a010ef          	jal	200046e8 <z_impl_k_sem_give>
+200034b2:	5c4c                	lw	a1,60(s0)
+200034b4:	6789                	lui	a5,0x2
+200034b6:	f4078793          	addi	a5,a5,-192 # 1f40 <_RAMCODE_VMA_END+0x67c>
+200034ba:	02f585b3          	mul	a1,a1,a5
+200034be:	401c                	lw	a5,0(s0)
+200034c0:	439c                	lw	a5,0(a5)
+200034c2:	02f5d5b3          	divu	a1,a1,a5
+200034c6:	0c858593          	addi	a1,a1,200
+200034ca:	4601                	li	a2,0
+200034cc:	01840513          	addi	a0,s0,24
+200034d0:	288010ef          	jal	20004758 <z_impl_k_sem_take>
+200034d4:	f8c00913          	li	s2,-116
+200034d8:	e119                	bnez	a0,200034de <spi_b91_transceive+0x254>
+200034da:	02842903          	lw	s2,40(s0)
+200034de:	401c                	lw	a5,0(s0)
+200034e0:	c799                	beqz	a5,200034ee <spi_b91_transceive+0x264>
+200034e2:	0047d783          	lhu	a5,4(a5)
+200034e6:	01279713          	slli	a4,a5,0x12
+200034ea:	e00746e3          	bltz	a4,200032f6 <spi_b91_transceive+0x6c>
+200034ee:	00042223          	sw	zero,4(s0)
+200034f2:	00840513          	addi	a0,s0,8
+200034f6:	1f2010ef          	jal	200046e8 <z_impl_k_sem_give>
+200034fa:	bbf5                	j	200032f6 <spi_b91_transceive+0x6c>
+200034fc:	0064d703          	lhu	a4,6(s1)
+20003500:	4789                	li	a5,2
+20003502:	dee7e8e3          	bltu	a5,a4,200032f2 <spi_b91_transceive+0x68>
+20003506:	00498d13          	addi	s10,s3,4
+2000350a:	4901                	li	s2,0
+2000350c:	4d8d                	li	s11,3
+2000350e:	000d2503          	lw	a0,0(s10)
+20003512:	0064d783          	lhu	a5,6(s1)
+20003516:	e901                	bnez	a0,20003526 <spi_b91_transceive+0x29c>
+20003518:	dcf90de3          	beq	s2,a5,200032f2 <spi_b91_transceive+0x68>
+2000351c:	0905                	addi	s2,s2,1
+2000351e:	0d11                	addi	s10,s10,4
+20003520:	ffb917e3          	bne	s2,s11,2000350e <spi_b91_transceive+0x284>
+20003524:	bd1d                	j	2000335a <spi_b91_transceive+0xd0>
+20003526:	00f91c63          	bne	s2,a5,2000353e <spi_b91_transceive+0x2b4>
+2000352a:	0009c783          	lbu	a5,0(s3)
+2000352e:	c38d                	beqz	a5,20003550 <spi_b91_transceive+0x2c6>
+20003530:	c22a                	sw	a0,4(sp)
+20003532:	89fff0ef          	jal	20002dd0 <hspi_set_pin_mux>
+20003536:	4512                	lw	a0,4(sp)
+20003538:	899ff0ef          	jal	20002dd0 <hspi_set_pin_mux>
+2000353c:	b7c5                	j	2000351c <spi_b91_transceive+0x292>
+2000353e:	c22a                	sw	a0,4(sp)
+20003540:	9afff0ef          	jal	20002eee <hspi_cs_pin_dis>
+20003544:	0064d783          	lhu	a5,6(s1)
+20003548:	4512                	lw	a0,4(sp)
+2000354a:	fcf919e3          	bne	s2,a5,2000351c <spi_b91_transceive+0x292>
+2000354e:	bff1                	j	2000352a <spi_b91_transceive+0x2a0>
+20003550:	c22a                	sw	a0,4(sp)
+20003552:	a13ff0ef          	jal	20002f64 <pspi_set_pin_mux>
+20003556:	4512                	lw	a0,4(sp)
+20003558:	a0dff0ef          	jal	20002f64 <pspi_set_pin_mux>
+2000355c:	b7c1                	j	2000351c <spi_b91_transceive+0x292>
+2000355e:	481c                	lw	a5,16(s0)
+20003560:	e60797e3          	bnez	a5,200033ce <spi_b91_transceive+0x144>
+20003564:	405c                	lw	a5,4(s0)
+20003566:	e6f494e3          	bne	s1,a5,200033ce <spi_b91_transceive+0x144>
+2000356a:	bd8d                	j	200033dc <spi_b91_transceive+0x152>
+2000356c:	5454                	lw	a3,44(s0)
+2000356e:	00371593          	slli	a1,a4,0x3
+20003572:	0705                	addi	a4,a4,1
+20003574:	96ae                	add	a3,a3,a1
+20003576:	42d4                	lw	a3,4(a3)
+20003578:	97b6                	add	a5,a5,a3
+2000357a:	bd45                	j	2000342a <spi_b91_transceive+0x1a0>
+2000357c:	5850                	lw	a2,52(s0)
+2000357e:	00369513          	slli	a0,a3,0x3
+20003582:	0685                	addi	a3,a3,1
+20003584:	962a                	add	a2,a2,a0
+20003586:	4250                	lw	a2,4(a2)
+20003588:	9732                	add	a4,a4,a2
+2000358a:	b56d                	j	20003434 <spi_b91_transceive+0x1aa>
+2000358c:	41490cb3          	sub	s9,s2,s4
+20003590:	015cf363          	bgeu	s9,s5,20003596 <spi_b91_transceive+0x30c>
+20003594:	8ae6                	mv	s5,s9
+20003596:	036d8db3          	mul	s11,s11,s6
+2000359a:	00140737          	lui	a4,0x140
+2000359e:	04d70713          	addi	a4,a4,77 # 14004d <__kernel_ram_end+0xbd2d9>
+200035a2:	02c48793          	addi	a5,s1,44
+200035a6:	0ffafd13          	zext.b	s10,s5
+200035aa:	4801                	li	a6,0
+200035ac:	0ffaf693          	zext.b	a3,s5
+200035b0:	03048593          	addi	a1,s1,48
+200035b4:	c23e                	sw	a5,4(sp)
+200035b6:	976e                	add	a4,a4,s11
+200035b8:	01776733          	or	a4,a4,s7
+200035bc:	04d84b63          	blt	a6,a3,20003612 <spi_b91_transceive+0x388>
+200035c0:	47c1                	li	a5,16
+200035c2:	0009c503          	lbu	a0,0(s3)
+200035c6:	0b27ea63          	bltu	a5,s2,2000367a <spi_b91_transceive+0x3f0>
+200035ca:	866a                	mv	a2,s10
+200035cc:	85a6                	mv	a1,s1
+200035ce:	068000e7          	jalr	104(zero) # 68 <spi_b91_rx>
+200035d2:	0009c783          	lbu	a5,0(s3)
+200035d6:	00140737          	lui	a4,0x140
+200035da:	04d70713          	addi	a4,a4,77 # 14004d <__kernel_ram_end+0xbd2d9>
+200035de:	036787b3          	mul	a5,a5,s6
+200035e2:	9a56                	add	s4,s4,s5
+200035e4:	97ba                	add	a5,a5,a4
+200035e6:	0177e7b3          	or	a5,a5,s7
+200035ea:	0007c683          	lbu	a3,0(a5)
+200035ee:	0086e693          	ori	a3,a3,8
+200035f2:	00d78023          	sb	a3,0(a5)
+200035f6:	0009c783          	lbu	a5,0(s3)
+200035fa:	036787b3          	mul	a5,a5,s6
+200035fe:	97ba                	add	a5,a5,a4
+20003600:	0177e7b3          	or	a5,a5,s7
+20003604:	0007c703          	lbu	a4,0(a5)
+20003608:	00476713          	ori	a4,a4,4
+2000360c:	00e78023          	sb	a4,0(a5)
+20003610:	b559                	j	20003496 <spi_b91_transceive+0x20c>
+20003612:	40bc                	lw	a5,64(s1)
+20003614:	40f0                	lw	a2,68(s1)
+20003616:	4301                	li	t1,0
+20003618:	cf8d                	beqz	a5,20003652 <spi_b91_transceive+0x3c8>
+2000361a:	ce0d                	beqz	a2,20003654 <spi_b91_transceive+0x3ca>
+2000361c:	0007c303          	lbu	t1,0(a5)
+20003620:	167d                	addi	a2,a2,-1
+20003622:	c0f0                	sw	a2,68(s1)
+20003624:	e639                	bnez	a2,20003672 <spi_b91_transceive+0x3e8>
+20003626:	54dc                	lw	a5,44(s1)
+20003628:	4622                	lw	a2,8(sp)
+2000362a:	4512                	lw	a0,4(sp)
+2000362c:	07a1                	addi	a5,a5,8
+2000362e:	d4dc                	sw	a5,44(s1)
+20003630:	589c                	lw	a5,48(s1)
+20003632:	ce36                	sw	a3,28(sp)
+20003634:	cc1a                	sw	t1,24(sp)
+20003636:	17fd                	addi	a5,a5,-1
+20003638:	d89c                	sw	a5,48(s1)
+2000363a:	ca42                	sw	a6,20(sp)
+2000363c:	c83a                	sw	a4,16(sp)
+2000363e:	c62e                	sw	a1,12(sp)
+20003640:	f20ff0ef          	jal	20002d60 <spi_context_get_next_buf.constprop.0>
+20003644:	45b2                	lw	a1,12(sp)
+20003646:	4742                	lw	a4,16(sp)
+20003648:	4852                	lw	a6,20(sp)
+2000364a:	4362                	lw	t1,24(sp)
+2000364c:	46f2                	lw	a3,28(sp)
+2000364e:	c0a8                	sw	a0,64(s1)
+20003650:	a011                	j	20003654 <spi_b91_transceive+0x3ca>
+20003652:	f679                	bnez	a2,20003620 <spi_b91_transceive+0x396>
+20003654:	00074783          	lbu	a5,0(a4)
+20003658:	0407f793          	andi	a5,a5,64
+2000365c:	ffe5                	bnez	a5,20003654 <spi_b91_transceive+0x3ca>
+2000365e:	00387793          	andi	a5,a6,3
+20003662:	97e2                	add	a5,a5,s8
+20003664:	97ee                	add	a5,a5,s11
+20003666:	0177e7b3          	or	a5,a5,s7
+2000366a:	00678023          	sb	t1,0(a5)
+2000366e:	0805                	addi	a6,a6,1
+20003670:	b7b1                	j	200035bc <spi_b91_transceive+0x332>
+20003672:	d3ed                	beqz	a5,20003654 <spi_b91_transceive+0x3ca>
+20003674:	0785                	addi	a5,a5,1
+20003676:	c0bc                	sw	a5,64(s1)
+20003678:	bff1                	j	20003654 <spi_b91_transceive+0x3ca>
+2000367a:	fffd0613          	addi	a2,s10,-1
+2000367e:	000a0663          	beqz	s4,2000368a <spi_b91_transceive+0x400>
+20003682:	f597e4e3          	bltu	a5,s9,200035ca <spi_b91_transceive+0x340>
+20003686:	001d0613          	addi	a2,s10,1
+2000368a:	0ff67613          	zext.b	a2,a2
+2000368e:	bf3d                	j	200035cc <spi_b91_transceive+0x342>
+
+Disassembly of section ram_code:

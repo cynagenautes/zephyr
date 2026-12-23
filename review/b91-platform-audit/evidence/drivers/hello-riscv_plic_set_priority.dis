@@ -1,0 +1,25 @@
+
+zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20000cc2 <riscv_plic_set_priority>:
+20000cc2:	478d                	li	a5,3
+20000cc4:	00b7f363          	bgeu	a5,a1,20000cca <riscv_plic_set_priority+0x8>
+20000cc8:	85be                	mv	a1,a5
+20000cca:	8119                	srli	a0,a0,0x6
+20000ccc:	e40007b7          	lui	a5,0xe4000
+20000cd0:	3fc57513          	andi	a0,a0,1020
+20000cd4:	17f1                	addi	a5,a5,-4 # e3fffffc <CONFIG_LINKER_LAST_SECTION_ID_PATTERN+0x3ea1fe7>
+20000cd6:	953e                	add	a0,a0,a5
+20000cd8:	c10c                	sw	a1,0(a0)
+20000cda:	8082                	ret
+
+Disassembly of section ram_code:

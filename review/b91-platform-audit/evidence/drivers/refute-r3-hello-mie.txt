@@ -1,0 +1,84 @@
+# all mie CSR accesses in target hello
+582:2000057a:	3047a073          	csrs	mie,a5
+595:20000598:	30405073          	csrwi	mie,0
+3178:2000207e:	30402473          	csrr	s0,mie
+3181:20002088:	3047b073          	csrc	mie,a5
+3191:200020ac:	30442073          	csrs	mie,s0
+5660: 4e0:	30402b73          	csrr	s6,mie
+5663: 4ea:	3047b073          	csrc	mie,a5
+5893: 7e6:	304b2073          	csrs	mie,s6
+5897: 7f4:	304b2073          	csrs	mie,s6
+6171: b1c:	30402473          	csrr	s0,mie
+6174: b26:	3047b073          	csrc	mie,a5
+6186: b54:	30442073          	csrs	mie,s0
+6197: b68:	304024f3          	csrr	s1,mie
+6200: b72:	3047b073          	csrc	mie,a5
+6210: b98:	3044a073          	csrs	mie,s1
+6225: bb4:	304029f3          	csrr	s3,mie
+6228: bbe:	3047b073          	csrc	mie,a5
+6284: c78:	3049a073          	csrs	mie,s3
+6308: cb0:	30402473          	csrr	s0,mie
+6311: cba:	30473073          	csrc	mie,a4
+6330: d02:	30442073          	csrs	mie,s0
+
+576:2000056a <arch_irq_enable>:
+577-2000056a:	00855713          	srli	a4,a0,0x8
+578-2000056e:	0ff77713          	zext.b	a4,a4
+579-20000572:	e719                	bnez	a4,20000580 <arch_irq_enable+0x16>
+580-20000574:	4705                	li	a4,1
+581-20000576:	00a717b3          	sll	a5,a4,a0
+582-2000057a:	3047a073          	csrs	mie,a5
+583-2000057e:	8082                	ret
+584-20000580:	7260006f          	j	20000ca6 <riscv_plic_irq_enable>
+585-
+2739:20001b4e <sys_clock_driver_init>:
+2740-20001b4e:	6505                	lui	a0,0x1
+2741-20001b50:	1141                	addi	sp,sp,-16
+2742-20001b52:	4601                	li	a2,0
+2743-20001b54:	4581                	li	a1,0
+2744-20001b56:	80b50513          	addi	a0,a0,-2037 # 80b <clock_init+0x9>
+2745-20001b5a:	c606                	sw	ra,12(sp)
+2746-20001b5c:	a29fe0ef          	jal	20000584 <z_riscv_irq_priority_set>
+2747-20001b60:	3795                	jal	20001ac4 <z_sys_clock_lpm_init>
+2748-20001b62:	3795                	jal	20001ac6 <mtime>
+2749-20001b64:	8115                	srli	a0,a0,0x5
+2750-20001b66:	c589                	beqz	a1,20001b70 <sys_clock_driver_init+0x22>
+2751-20001b68:	01b59793          	slli	a5,a1,0x1b
+2752-20001b6c:	8d5d                	or	a0,a0,a5
+2753-20001b6e:	8195                	srli	a1,a1,0x5
+2754-20001b70:	82b1a623          	sw	a1,-2004(gp) # 8005c <timer_core_last_tick+0x4>
+2755-20001b74:	01b55713          	srli	a4,a0,0x1b
+2756-20001b78:	0596                	slli	a1,a1,0x5
+2757-20001b7a:	82a1a423          	sw	a0,-2008(gp) # 80058 <timer_core_last_tick>
+2758-20001b7e:	8dd9                	or	a1,a1,a4
+2759-20001b80:	0516                	slli	a0,a0,0x5
+2760-20001b82:	82b1aa23          	sw	a1,-1996(gp) # 80064 <timer_core_last_cycle+0x4>
+2761-20001b86:	82a1a823          	sw	a0,-2000(gp) # 80060 <timer_core_last_cycle>
+2762-20001b8a:	4681                	li	a3,0
+2763-20001b8c:	4701                	li	a4,0
+2764-20001b8e:	4505                	li	a0,1
+2765-20001b90:	4581                	li	a1,0
+2766-20001b92:	82d1a023          	sw	a3,-2016(gp) # 80050 <timer_core_last_elapsed>
+2767-20001b96:	82e1a223          	sw	a4,-2012(gp) # 80054 <timer_core_last_elapsed+0x4>
+2768-20001b9a:	3781                	jal	20001ada <timer_core_arm>
+2769-20001b9c:	6505                	lui	a0,0x1
+2770-20001b9e:	80b50513          	addi	a0,a0,-2037 # 80b <clock_init+0x9>
+2771-20001ba2:	9c9fe0ef          	jal	2000056a <arch_irq_enable>
+2772-20001ba6:	40b2                	lw	ra,12(sp)
+2773-20001ba8:	4501                	li	a0,0
+1190:20000b30 <plic_irq_config_func_0>:
+1191-20000b30:	1141                	addi	sp,sp,-16
+1192-20000b32:	452d                	li	a0,11
+1193-20000b34:	4601                	li	a2,0
+1194-20000b36:	4581                	li	a1,0
+1195-20000b38:	c606                	sw	ra,12(sp)
+1196-20000b3a:	a4bff0ef          	jal	20000584 <z_riscv_irq_priority_set>
+1197-20000b3e:	40b2                	lw	ra,12(sp)
+1198-20000b40:	452d                	li	a0,11
+1199-20000b42:	0141                	addi	sp,sp,16
+1200-20000b44:	a27ff06f          	j	2000056a <arch_irq_enable>
+593:20000594 <soc_interrupt_init>:
+594-20000594:	300477f3          	csrrci	a5,mstatus,8
+595-20000598:	30405073          	csrwi	mie,0
+596-2000059c:	34405073          	csrwi	mip,0
+597-200005a0:	8082                	ret

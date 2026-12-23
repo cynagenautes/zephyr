@@ -1,0 +1,103 @@
+2000159e <adc_b91_acquisition_thread>:
+2000159e:	1101                	addi	sp,sp,-32
+200015a0:	c84a                	sw	s2,16(sp)
+200015a2:	c64e                	sw	s3,12(sp)
+200015a4:	c452                	sw	s4,8(sp)
+200015a6:	ce06                	sw	ra,28(sp)
+200015a8:	cc22                	sw	s0,24(sp)
+200015aa:	ca26                	sw	s1,20(sp)
+200015ac:	4900                	lw	s0,16(a0)
+200015ae:	892a                	mv	s2,a0
+200015b0:	09c40a13          	addi	s4,s0,156
+200015b4:	05040993          	addi	s3,s0,80
+200015b8:	55fd                	li	a1,-1
+200015ba:	567d                	li	a2,-1
+200015bc:	8552                	mv	a0,s4
+200015be:	19a030ef          	jal	20004758 <z_impl_k_sem_take>
+200015c2:	0f600513          	li	a0,246
+200015c6:	e0000097          	auipc	ra,0xe0000
+200015ca:	85a080e7          	jalr	-1958(ra) # e20 <analog_read_reg8>
+200015ce:	8905                	andi	a0,a0,1
+200015d0:	d96d                	beqz	a0,200015c2 <adc_b91_acquisition_thread+0x24>
+200015d2:	0f300513          	li	a0,243
+200015d6:	e0000097          	auipc	ra,0xe0000
+200015da:	84a080e7          	jalr	-1974(ra) # e20 <analog_read_reg8>
+200015de:	00156593          	ori	a1,a0,1
+200015e2:	0ff5f593          	zext.b	a1,a1
+200015e6:	0f300513          	li	a0,243
+200015ea:	e0000097          	auipc	ra,0xe0000
+200015ee:	880080e7          	jalr	-1920(ra) # e6a <analog_write_reg8>
+200015f2:	0f700513          	li	a0,247
+200015f6:	64e020ef          	jal	20003c44 <analog_read_reg16>
+200015fa:	84aa                	mv	s1,a0
+200015fc:	0f300513          	li	a0,243
+20001600:	e0000097          	auipc	ra,0xe0000
+20001604:	820080e7          	jalr	-2016(ra) # e20 <analog_read_reg8>
+20001608:	0fe57593          	andi	a1,a0,254
+2000160c:	0f300513          	li	a0,243
+20001610:	e0000097          	auipc	ra,0xe0000
+20001614:	85a080e7          	jalr	-1958(ra) # e6a <analog_write_reg8>
+20001618:	09944703          	lbu	a4,153(s0)
+2000161c:	01049793          	slli	a5,s1,0x10
+20001620:	87c1                	srai	a5,a5,0x10
+20001622:	02e7c7b3          	div	a5,a5,a4
+20001626:	09844703          	lbu	a4,152(s0)
+2000162a:	c72d                	beqz	a4,20001694 <adc_b91_acquisition_thread+0xf6>
+2000162c:	07c2                	slli	a5,a5,0x10
+2000162e:	09042703          	lw	a4,144(s0)
+20001632:	87c1                	srai	a5,a5,0x10
+20001634:	0fc00513          	li	a0,252
+20001638:	00270693          	addi	a3,a4,2
+2000163c:	08d42823          	sw	a3,144(s0)
+20001640:	00f71023          	sh	a5,0(a4)
+20001644:	dffff097          	auipc	ra,0xdffff
+20001648:	7dc080e7          	jalr	2012(ra) # e20 <analog_read_reg8>
+2000164c:	02056593          	ori	a1,a0,32
+20001650:	0ff5f593          	zext.b	a1,a1
+20001654:	0fc00513          	li	a0,252
+20001658:	e0000097          	auipc	ra,0xe0000
+2000165c:	812080e7          	jalr	-2030(ra) # e6a <analog_write_reg8>
+20001660:	507c                	lw	a5,100(s0)
+20001662:	cbad                	beqz	a5,200016d4 <adc_b91_acquisition_thread+0x136>
+20001664:	5c7c                	lw	a5,124(s0)
+20001666:	cf89                	beqz	a5,20001680 <adc_b91_acquisition_thread+0xe2>
+20001668:	08845603          	lhu	a2,136(s0)
+2000166c:	06440593          	addi	a1,s0,100
+20001670:	854a                	mv	a0,s2
+20001672:	9782                	jalr	a5
+20001674:	4785                	li	a5,1
+20001676:	02f50963          	beq	a0,a5,200016a8 <adc_b91_acquisition_thread+0x10a>
+2000167a:	4789                	li	a5,2
+2000167c:	04f50663          	beq	a0,a5,200016c8 <adc_b91_acquisition_thread+0x12a>
+20001680:	08845783          	lhu	a5,136(s0)
+20001684:	08445703          	lhu	a4,132(s0)
+20001688:	04e7f063          	bgeu	a5,a4,200016c8 <adc_b91_acquisition_thread+0x12a>
+2000168c:	0785                	addi	a5,a5,1
+2000168e:	08f41423          	sh	a5,136(s0)
+20001692:	a839                	j	200016b0 <adc_b91_acquisition_thread+0x112>
+20001694:	0786                	slli	a5,a5,0x1
+20001696:	01079693          	slli	a3,a5,0x10
+2000169a:	873e                	mv	a4,a5
+2000169c:	0006d363          	bgez	a3,200016a2 <adc_b91_acquisition_thread+0x104>
+200016a0:	4701                	li	a4,0
+200016a2:	01071793          	slli	a5,a4,0x10
+200016a6:	b761                	j	2000162e <adc_b91_acquisition_thread+0x90>
+200016a8:	09442783          	lw	a5,148(s0)
+200016ac:	08f42823          	sw	a5,144(s0)
+200016b0:	5c3c                	lw	a5,120(s0)
+200016b2:	e781                	bnez	a5,200016ba <adc_b91_acquisition_thread+0x11c>
+200016b4:	8522                	mv	a0,s0
+200016b6:	31d9                	jal	2000137c <adc_context_start_sampling>
+200016b8:	b701                	j	200015b8 <adc_b91_acquisition_thread+0x1a>
+200016ba:	4785                	li	a5,1
+200016bc:	56fd                	li	a3,-1
+200016be:	06d4272f          	amoadd.w.aqrl	a4,a3,(s0)
+200016c2:	eee7dbe3          	bge	a5,a4,200015b8 <adc_b91_acquisition_thread+0x1a>
+200016c6:	b7fd                	j	200016b4 <adc_b91_acquisition_thread+0x116>
+200016c8:	5c3c                	lw	a5,120(s0)
+200016ca:	c789                	beqz	a5,200016d4 <adc_b91_acquisition_thread+0x136>
+200016cc:	00840513          	addi	a0,s0,8
+200016d0:	73b030ef          	jal	2000560a <z_impl_k_timer_stop>
+200016d4:	854e                	mv	a0,s3
+200016d6:	012030ef          	jal	200046e8 <z_impl_k_sem_give>
+200016da:	bdf9                	j	200015b8 <adc_b91_acquisition_thread+0x1a>

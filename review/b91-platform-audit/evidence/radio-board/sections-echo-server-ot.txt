@@ -1,0 +1,9 @@
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 1] rom_start         PROGBITS        20000000 000138 0000b8 00  AX  0   0  4
+  [22] tbss              NOBITS          2005e8f4 05ea2c 000008 00 WAT  0   0  4
+  [25] datas             PROGBITS        00080000 06b930 001a98 00  WA  0   0  8
+  [42] bss               NOBITS          00081fc0 000140 00cfa4 00  WA  0   0  8
+  [43] noinit            NOBITS          0008ef70 000140 00c8fc 00  WA  0   0 16
+  [56] aes_data          PROGBITS        00000000 1e2e3e8 000000 00   W  0   0  1
+  [57] retention_data    PROGBITS        00000000 06d8f0 000065 00  WA  0   0  4
+  [58] ram_code          PROGBITS        00000066 06d956 001786 00  AX  0   0  2

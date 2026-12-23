@@ -1,0 +1,10 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM_ILM          0x00000000         0x00020000         xrw
+ROM              0x20010000         0x00070000         xr
+RAM              0x00080000         0x00020000         xrw
+IDT_LIST         0xfffff000         0x00001000         xw
+*default*        0x00000000         0xffffffff
+

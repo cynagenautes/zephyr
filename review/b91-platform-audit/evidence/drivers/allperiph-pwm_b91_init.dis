@@ -1,0 +1,46 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+200025f2 <pwm_b91_init>:
+200025f2:	000807b7          	lui	a5,0x80
+200025f6:	4147c783          	lbu	a5,1044(a5) # 80414 <sys_clk+0x4>
+200025fa:	000f46b7          	lui	a3,0xf4
+200025fe:	24068693          	addi	a3,a3,576 # f4240 <__kernel_ram_end+0x714cc>
+20002602:	02d787b3          	mul	a5,a5,a3
+20002606:	4158                	lw	a4,4(a0)
+20002608:	4354                	lw	a3,4(a4)
+2000260a:	02d7d7b3          	divu	a5,a5,a3
+2000260e:	0ff00693          	li	a3,255
+20002612:	17fd                	addi	a5,a5,-1
+20002614:	04f6e463          	bltu	a3,a5,2000265c <pwm_b91_init+0x6a>
+20002618:	1101                	addi	sp,sp,-32
+2000261a:	ce06                	sw	ra,28(sp)
+2000261c:	801406b7          	lui	a3,0x80140
+20002620:	0ff7f793          	zext.b	a5,a5
+20002624:	40f68123          	sb	a5,1026(a3) # 80140402 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140403>
+20002628:	00974603          	lbu	a2,9(a4)
+2000262c:	87b6                	mv	a5,a3
+2000262e:	4076c683          	lbu	a3,1031(a3)
+20002632:	03f67613          	andi	a2,a2,63
+20002636:	4581                	li	a1,0
+20002638:	8ed1                	or	a3,a3,a2
+2000263a:	40d783a3          	sb	a3,1031(a5)
+2000263e:	4308                	lw	a0,0(a4)
+20002640:	0070                	addi	a2,sp,12
+20002642:	3301                	jal	20002342 <pinctrl_lookup_state>
+20002644:	00054863          	bltz	a0,20002654 <pwm_b91_init+0x62>
+20002648:	47b2                	lw	a5,12(sp)
+2000264a:	4601                	li	a2,0
+2000264c:	0047c583          	lbu	a1,4(a5)
+20002650:	4388                	lw	a0,0(a5)
+20002652:	3325                	jal	2000237a <pinctrl_configure_pins>
+20002654:	40f2                	lw	ra,28(sp)
+20002656:	4501                	li	a0,0
+20002658:	6105                	addi	sp,sp,32
+2000265a:	8082                	ret
+2000265c:	5529                	li	a0,-22
+2000265e:	8082                	ret
+
+Disassembly of section ram_code:

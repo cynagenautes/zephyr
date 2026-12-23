@@ -1,0 +1,159 @@
+5b9f82668b4|v3.5.0-rc1|anc|riscv: telink_b91: fix compilation
+e538b0e5a67|v3.6.0-rc1|anc|drivers: plic: support multiple instances for multi-level
+df2c0681d3f|v3.6.0-rc1|anc|devicetree: encode multi-level interrupt number in C devicetree magic
+734a7db5c4e|v3.6.0-rc1|anc|devicetree.h: rework multilevel interrupt encoding macros
+3799e0f498f|v3.7.0-rc1|anc|devicetree.h: switch to DT_IRQ_INTC_BY_IDX for L2 and L3 INTID encodings
+c5f5b964c15|v3.7.0-rc1|anc|arch: sw_isr: revamp multi-level interrupt architecture
+8f9ebb652f8|v3.7.0-rc1|anc|drivers: intc: plic: simplify isr handling
+c710f8892be|v4.0.0-rc1|anc|drivers: intc: plic: implement irq affinity configuration
+63cdaea216b|main|anc|sw_isr_table: size aggregator windows per interrupt level
+cb6bfc09893|v4.5.0-rc3|anc|drivers: intc: plic: fix off-by-one in tracked IRQ count
+0a3fe405050|v3.6.0-rc1|anc|drivers: intc: plic: set edge-triggered register address using compat
+8db1a5add22|v3.5.0-rc2|anc|drivers: intc: plic: support trigger type by default and hardcode offset
+9109cfe3466|v4.0.0-rc1|anc|drivers: intc: plic: convert trigger type to use Kconfig
+269f0c56e43|main|anc|drivers: intc: plic: always treat claims of ID 0 as spurious
+bc8b7e9f384|main|anc|drivers: intc: plic: allow nesting in the handler
+0b798b26732|main|anc|drivers: intc: plic: don't depend on the devicetree node order
+f11f68eade4|v4.1.0-rc1|anc|drivers: timer: Harmonize mtime-based RISC-V timers
+42fb9067e47|v4.2.0-rc1|anc|drivers: timer: riscv_machine_timer: Use reg-names to access registers
+dfa08eff2c5|v4.5.0-rc1|anc|soc: telink: take SYS_CLOCK_HW_CYCLES_PER_SEC from devicetree
+786153be629|main|anc|riscv: mtimer: use timebase-frequency instead of clock-frequency
+742f7c3d222|v4.5.0-rc1|anc|drivers: timer: riscv_machine: use the generic timer core
+f4a2a270715|v4.5.0-rc1|anc|kernel: timeout: make the system clock tick interface unsigned
+8dc3f856229|v3.7.0-rc1|anc|hwmv2: Introduce Hardware model version 2 and convert devices
+72e52a06aa4|v3.6.0-rc1|anc|soc: riscv: telink_b91: reorganize SoC folder
+0106e8d14c3|v3.6.0-rc1|anc|arch: riscv: introduce RISCV_PRIVILEGED
+6443c50bd04|v3.6.0-rc1|anc|soc: riscv: move privileged code to common folder
+7631e0ddfaa|v3.6.0-rc1|anc|soc: riscv: riscv-privileged: remove redundant idle implementation
+49e2bc69a2f|v3.6.0-rc1|anc|arch: riscv: add RISCV_HAS_(C|P)LIC from soc/riscv
+10fea41f5ca|v3.6.0-rc1|anc|cmake: riscv: update riscv SoC to use SOC_LINKER_SCRIPT variable
+bbe5e1e6ebf|v3.7.0-rc1|anc|build: namespace the generated headers with `zephyr/`
+6624ebd156e|v4.0.0-rc1|anc|soc: telink: move init code from SYS_INIT to hooks
+e260d036866|v4.0.0-rc1|anc|init: introduce soc and board hooks
+cb583995b8e|v4.0.0-rc1|anc|arch: riscv: imply XIP config pushed to SoC level
+e6dd68ec894|v4.1.0-rc1|anc|arch: riscv: introduce `CONFIG_RISCV_GP_PURPOSE` choice
+514258aa23d|v4.2.0-rc2|anc|riscv: select ATOMIC_OPERATIONS based on RISCV_ISA_EXT_A
+24669df2078|v4.3.0-rc1|anc|arch: riscv: use RISCV_ISA_EXT_F to set CPU_HAS_FPU
+72bd920bfa6|v4.4.0-rc1|anc|telink: riscv: use riscv,isa-extensions dt prop
+e2fd8e6de74|v4.4.0-rc1|anc|riscv: use riscv,isa-extensions dt prop
+679ce42f15a|v4.3.0-rc1|anc|arch: riscv: custom: add Andes CSR support
+7ee9fd978c0|v4.3.0-rc1|anc|soc: telink: tlsr951x: use RISC-V custom CSR common code
+e1dfe8e7fb2|main|anc|arch: riscv: andes: add support for ILM/DLM initialization
+56d8837c812|v4.4.0-rc1|anc|soc: telink: tlsr951x: add Andes StackSafe support
+109ae98c1cd|v4.4.0-rc1|anc|arch: riscv: custom: add Andes StackSafe support for custom stack guard
+ff2456f6b73|main|anc|arch: riscv: andes: match the N22 CLIC trap return to mxstatus.TYP
+b6f070f06b2|v4.5.0-rc1|anc|soc: telink: tlsr: tlsr951x: kconfig: Remove deprecated Kconfigs
+b108bbbc444|v4.5.0-rc1|anc|soc: cmake: Remove usage of duplicate SOC_* variables
+081a58a286f|v4.5.0-rc1|anc|boards: telink: tlsr9518adk80d: Move to mapped partition binding
+f98fde07b30|v4.0.0-rc1|anc|devicetree: make DT_..._REG_ADDR return unsigned
+49ce0542005|v3.6.0-rc1|anc|drivers: adc: fix thread function signatures
+8442b6a83fc|v4.1.0-rc1|anc|drivers: adc: Place API into iterable section
+90ccb28fe9d|v4.1.0-rc1|anc|drivers: entropy: Place API into iterable section
+6d178f9cd94|v4.1.0-rc1|anc|drivers: gpio: Place API into iterable section
+9dd07da0a17|v4.1.0-rc1|anc|drivers: flash: Place API into iterable section
+ee6f51537a4|v4.1.0-rc1|anc|drivers: i2c: Place API into iterable section
+e5017da2b03|v4.1.0-rc1|anc|drivers: pwm: Place API into iterable section
+29c9b91340e|v4.1.0-rc1|anc|drivers: serial: Place API into iterable section
+812347fae88|v4.1.0-rc1|anc|drivers: spi: Place API into iterable section
+fed339046dc|main|anc|net: ieee802154_radio: make ieee802154_radio_api a device API class
+dd44bd752f7|main|anc|dts: ieee802154: Add common binding for IEEE 802.15.4 radios
+985d1c03512|v4.4.0-rc1|anc|net: Convert IEEE 802.15.4 drivers to use renamed network APIs
+9e8e21b36f8|v3.7.0-rc1|anc|drivers: ieee802154: use sys_rand_get directly
+6046368e595|v4.1.0-rc1|anc|drivers: ieee802154: unify FCS configuration in L2 packet
+3f6843f3b04|v4.5.0-rc1|anc|net: ieee802154: remove deprecated IEEE802154_HW_SLEEP_TO_TX
+9e1fdd5ca2f|v4.5.0-rc1|anc|net/ieee802154: remove -EALREADY in set_channel API
+5c6402e76b5|v3.6.0-rc1|anc|drivers: ieee802154: add `IEEE802154_RX_ON_WHEN_IDLE` capability
+4bbf14ff99f|v3.7.0-rc1|anc|ieee802154: document expected behavior for invalid ACKs
+ea627fda7e3|v3.7.0-rc1|anc|drivers/flash: Add explict erase capability with proper values
+13fa2331da6|v4.1.0-rc1|anc|drivers/flash: Flash API: device size getter
+8974c248cf1|v4.0.0-rc1|anc|rtio: Add default i2c submit handler
+01c5b8d6ac7|v3.7.0-rc1|anc|i2c: Last message in transfer implies STOP
+b1ea512e795|v4.5.0-rc1|anc|drivers: i2c: b91: use inclusive terminology
+64a038aca3e|v4.0.0-rc1|anc|spi: all: Add default iodev_submit to drivers without native support
+d99b89ff962|v4.5.0-rc1|anc|drivers: spi: rtio: move private spi/rtio.h to drivers/spi/spi_rtio.h
+c4e840af564|v4.1.0-rc1|anc|drivers: spi: Call correct SPI device definition macros
+bea75bb1388|v4.3.0-rc1|anc|drivers: spi: remove spi_cs_is_gpio checks
+2d45909af47|v4.5.0-rc1|anc|drivers: spi: use inclusive terminology in remaining drivers
+222fa0559fc|main|anc|drivers: spi: make `spi_xxx_config` as `const`
+3ffcd754697|v3.6.0-rc1|anc|drivers: spi: set 'spi_driver_api' as 'static const'
+80e1482dddd|v3.6.0-rc1|anc|drivers: ieee802154: set 'ieee802154_radio_api' as 'static const'
+41560931215|v4.5.0-rc1|anc|serial: uart: remove empty  irq_update implementations
+0dcf6a345a6|v4.5.0-rc1|anc|serial: uart: change return type of irq_update to void
+5bd53b6e2ec|v4.0.0-rc1|anc|uart: update meaning of `uart_irq_tx_ready` return code
+04f652c4bd1|v4.4.0-rc1|anc|drivers: gpio: add macro to set common config struct
+d145faab7e3|v4.5.0-rc1|anc|drivers: gpio: reject out of range pins at runtime
+22f53a6bb19|v4.4.0-rc1|anc|dts: bindings: pwm: add generic channels property
+f3a125e0185|v4.1.0-rc1|anc|drivers: all: telink-b91: select PINCTRL
+253af41150b|v4.1.0-rc1|anc|soc: telink: tlsr: tlsr951x: remove PINCTRL defconfig
+f48a57b2a84|v3.7.0-rc1|anc|Bluetooth: drivers: Remove unmaintained B91 HCI driver
+09e86f3b69b|v4.1.0-rc1|anc|Bluetooth: Host: Remove HCI ECC emulation
+6173f71d42c|v3.7.0-rc1|anc|samples: drivers: adc: naming adc sample
+6810a53297a|v3.7.0-rc1|anc|twister: s/riscv(32|64)/riscv
+0963d91280a|main|anc|cmake: toolchain: add support for Andes GCC and Clang
+18421627038|main|anc|cmake: compiler: add support for Andes GCC and Clang
+c3bccd42693|v4.5.0-rc1|anc|scripts: runners: core: rename run_client() to check_call_ignore_sigint()
+783103ebf60|v4.2.0-rc1|anc|scripts: west_commands: runners: fix dt-flash handling in some runners
+066164ac3a5|v4.4.0-rc1|anc|dts: bindings: cpu: factor out riscv-common.yaml
+992f25b0c92|v3.6.0-rc1|anc|drivers: gpio: b91: add missing PLIC header
+87bb281a9f8|v3.6.0-rc1|anc|drivers: ieee802154: b91: add missing PLIC include
+3ed16b38e55|v3.6.0-rc1|anc|drivers: serial: b91: add missing RISC-V PLIC header
+47dc88536d7|v4.5.0-rc1|anc|drivers: gpio: b91: Fix bit index for GPIO function enable
+9d3d67d3d1f|v4.1.0-rc1|anc|drivers: ieee802154: b91: fix status variable type in RX ISR
+c07d1b41f98|main|anc|drivers: i2c: telink: promise the device identity to the compiler
+b209a005e03|main|anc|drivers: ieee802154: telink: promise the device identity to the compiler
+4cd98aabbd3|main|anc|drivers: serial: telink: promise the device identity to the compiler
+986f8ea4916|main|anc|drivers: spi: telink: promise the device identity to the compiler
+2f800cea8fd|v4.1.0-rc1|anc|soc: Remove re-defining some defined types
+d7302f417ed|v3.6.0-rc1|anc|irq: relocate multi-level irq out of irq.h
+3d39926f94e|v3.7.0-rc1|anc|bluetooth: hci: refactored bluetooth hci packet type indicators
+6ec74d02b6e|v4.0.0-rc1|anc|cache: add new interface arch_cache_init() for initializing cache
+7ce466b21a1|main|anc|arch: riscv: add a nested interrupt option
+1d67c392a71|v4.4.0-rc1|anc|arch: riscv: remove unused RISCV_SOC_EXCEPTION_FROM_IRQ
+dc2a48b81e5|v4.4.0-rc1|anc|drivers: entropy: update error return code for unsupported operation
+3fd1ac26d28|main|anc|drivers: adc: adc_context: Stop the timer when a sequence fails
+c8646679589|v4.5.0-rc1|anc|drivers: adc: replace ref_internal_get with enum-keyed ref_get
+6876f9eea1a|v3.6.0-rc1|anc|soc: riscv: riscv-privileged: drop soc_common.h
+0addc80d102|v3.6.0-rc1|anc|arch: riscv: define local soc_interrupt_init prototypes
+1cf1de81a1b|v4.5.0-rc1|anc|arch: riscv: add Supervisor-mode (S-mode) support
+06a4f9cf5d6|v4.5.0-rc1|anc|arch: riscv: Add support for AIA registers in soc_common_irq
+1ec435ab05c|v4.5.0-rc1|anc|arch: riscv: fix mie/sie bit shift for RV64
+269f0c56e43|main|anc|drivers: intc: plic: always treat claims of ID 0 as spurious
+b97f1a150f1|main|anc|drivers: intc: plic: allow completing a disabled IRQ
+1fd1b30b53b|v4.4.0-rc1|anc|drivers: intc: plic: add option to disable priority init
+68432401963|v4.1.0-rc1|anc|drivers: intc: plic: use per-instance spinlock
+c29aa88f9e0|v4.3.0-rc1|anc|include: zephyr: drivers: gpio: Propagate GPIO_INT_WAKEUP flag
+9a8b6d9a38c|v4.3.0-rc1|anc|include: zephyr: drivers: gpio: Make enum gpio_int_trig complete
+13df3b9f62d|v4.1.0-rc1|anc|spi: context: update state when already locked
+3f4f8965f3d|v4.3.0-rc1|anc|drivers: spi: spi_context: exclude gpio code if no gpio cs
+753b285285c|v4.5.0-rc1|anc|spi: guard spi_context_lock against ISR blocking; use RTIO submit
+e7487f17779|v4.0.0-rc1|anc|drivers: i2c: enforce i2c stop flag in last i2c_transfer msg
+c6e64a13379|v4.4.0-rc1|anc|drivers: pwm: extend API to support events
+ddf577db30a|v4.4.0-rc1|anc|drivers: pwm: extend API event types to include compare/capture
+9528e539bea|v4.5.0-rc1|anc|drivers: entropy: Explicit ENTROPY_BUSYWAIT flag use
+5bf87816ff5|v4.5.0-rc1|anc|arch: riscv: bump idle stack size
+59325044d24|main|anc|arch: riscv: enlarge the idle stack when tracing is enabled
+3998e18ec46|v3.7.0-rc1|anc|arch: rename all esf struct to `struct arch_esf`
+68799d507da|v3.6.0-rc1|anc|arch: riscv: make __soc_is_irq optional
+a364420b30f|v3.6.0-rc1|anc|soc: riscv: cleanup usage/definition of MCAUSE IRQ flag
+452a2f67cda|v3.6.0-rc1|anc|arch: riscv: use CONFIG_RISCV_MCAUSE_EXCEPTION_MASK
+05d59f72073|v4.0.0-rc1|anc|boards: Set full_name for all boards
+423f047bbea|v4.5.0-rc1|anc|drivers: spi: deprecate master/slave terminology
+9518fd3cbe0|v4.5.0-rc1|anc|drivers: spi: spi_context: use inclusive terminology
+cfd647a1d51|v4.5.0-rc1|anc|drivers: timer: riscv_machine_timer: disarm the compare in the ISR
+8daab8d5d0d|v4.4.0-rc3|anc|drivers: timer: riscv_machine_timer: use sys_clock_lock() to fix SMP r
+76a7b3cf1c4|v3.6.0-rc1|anc|drivers: intc: plic: initial refactor for multi-instance support
+4e825f572c0|v3.6.0-rc1|anc|drivers: intc_plic: enable contexts for all harts on a platform
+c21fd1760c1|main|anc|drivers: timer: mtimer: allow nesting in the ISR
+39c7d8ff375|main|anc|arch: riscv: andes: enable D-cache after coherence management
+ed14b0433f8|main|anc|arch: riscv: andes: define the mcache_ctl fields
+5849c9fcbe2|main|anc|arch: riscv: andes: use common lr/sr macros in csr_irq.inc
+e7b581cb751|main|anc|arch: riscv: andes: fix custom CSR context size on RV64
+2dcbb0ee3fb|v3.6.0-rc1|anc|soc: riscv: make RISCV_HAS_(C|P)LIC promptless
+b3c9f957c6e|v3.7.0-rc1|anc|drivers/flash: Add explicit_erase property
+aeed5f5c7c9|v4.4.0-rc1|anc|drivers: gpio: add macro to set common config struct
+a12a6ab5b94|v3.5.0-rc1|anc|drivers: ieee802154: introduce channel pages
+81679451ec2|v4.3.0-rc1|anc|devicetree: format files in dts/riscv/telink
+7afbcdc6199|v3.5.0-rc1|anc|drivers: intc: plic: fix the calculation of trig register
+9b7c2cba3a6|v3.5.0-rc1|anc|tests: add intc_plic build_all test
+336c7dadac3|v4.1.0-rc1|anc|scripts: west_commands: runners: Fix line-too-long (E501)
+bf7f41d8804|v4.1.0-rc1|anc|scripts: west_commands: runners: Sort and format imports (I001)

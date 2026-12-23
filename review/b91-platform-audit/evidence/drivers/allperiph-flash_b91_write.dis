@@ -1,0 +1,63 @@
+20001a92 <flash_b91_write>:
+20001a92:	cac9                	beqz	a3,20001b24 <flash_b91_write+0x92>
+20001a94:	1101                	addi	sp,sp,-32
+20001a96:	c64e                	sw	s3,12(sp)
+20001a98:	ce06                	sw	ra,28(sp)
+20001a9a:	cc22                	sw	s0,24(sp)
+20001a9c:	ca26                	sw	s1,20(sp)
+20001a9e:	c84a                	sw	s2,16(sp)
+20001aa0:	c452                	sw	s4,8(sp)
+20001aa2:	89ae                	mv	s3,a1
+20001aa4:	57a9                	li	a5,-22
+20001aa6:	0405c163          	bltz	a1,20001ae8 <flash_b91_write+0x56>
+20001aaa:	00b68733          	add	a4,a3,a1
+20001aae:	00100437          	lui	s0,0x100
+20001ab2:	84b6                	mv	s1,a3
+20001ab4:	02e46a63          	bltu	s0,a4,20001ae8 <flash_b91_write+0x56>
+20001ab8:	01052a03          	lw	s4,16(a0)
+20001abc:	8932                	mv	s2,a2
+20001abe:	4581                	li	a1,0
+20001ac0:	4601                	li	a2,0
+20001ac2:	8552                	mv	a0,s4
+20001ac4:	495020ef          	jal	20004758 <z_impl_k_sem_take>
+20001ac8:	57cd                	li	a5,-13
+20001aca:	ed19                	bnez	a0,20001ae8 <flash_b91_write+0x56>
+20001acc:	e00007b7          	lui	a5,0xe0000
+20001ad0:	97ca                	add	a5,a5,s2
+20001ad2:	0487f763          	bgeu	a5,s0,20001b20 <flash_b91_write+0x8e>
+20001ad6:	8526                	mv	a0,s1
+20001ad8:	3f7030ef          	jal	200056ce <k_malloc>
+20001adc:	842a                	mv	s0,a0
+20001ade:	ed11                	bnez	a0,20001afa <flash_b91_write+0x68>
+20001ae0:	8552                	mv	a0,s4
+20001ae2:	407020ef          	jal	200046e8 <z_impl_k_sem_give>
+20001ae6:	57d1                	li	a5,-12
+20001ae8:	40f2                	lw	ra,28(sp)
+20001aea:	4462                	lw	s0,24(sp)
+20001aec:	44d2                	lw	s1,20(sp)
+20001aee:	4942                	lw	s2,16(sp)
+20001af0:	49b2                	lw	s3,12(sp)
+20001af2:	4a22                	lw	s4,8(sp)
+20001af4:	853e                	mv	a0,a5
+20001af6:	6105                	addi	sp,sp,32
+20001af8:	8082                	ret
+20001afa:	85ca                	mv	a1,s2
+20001afc:	8626                	mv	a2,s1
+20001afe:	2b4040ef          	jal	20005db2 <memcpy>
+20001b02:	8922                	mv	s2,s0
+20001b04:	864a                	mv	a2,s2
+20001b06:	85a6                	mv	a1,s1
+20001b08:	854e                	mv	a0,s3
+20001b0a:	f96fe0ef          	jal	200002a0 <flash_write_page>
+20001b0e:	c401                	beqz	s0,20001b16 <flash_b91_write+0x84>
+20001b10:	8522                	mv	a0,s0
+20001b12:	395030ef          	jal	200056a6 <k_free>
+20001b16:	8552                	mv	a0,s4
+20001b18:	3d1020ef          	jal	200046e8 <z_impl_k_sem_give>
+20001b1c:	4781                	li	a5,0
+20001b1e:	b7e9                	j	20001ae8 <flash_b91_write+0x56>
+20001b20:	4401                	li	s0,0
+20001b22:	b7cd                	j	20001b04 <flash_b91_write+0x72>
+20001b24:	4781                	li	a5,0
+20001b26:	853e                	mv	a0,a5
+20001b28:	8082                	ret

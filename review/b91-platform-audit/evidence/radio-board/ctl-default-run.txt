@@ -1,0 +1,9 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+-- west build: running target run
+[0/1] To exit from QEMU enter: 'CTRL+a, x'[QEMU] CPU: rv32i,i=on,m=on,a=on,f=on,d=on,c=on,zicsr=on,zifencei=on,zicntr=on,zkr=on,pmp=on,u=on
+qemu-system-riscv32: warning: No satp mode set. Defaulting to 'bare'
+[m
+[1;32muart:~$ [mkernel version
+Zephyr version 4.5.99
+[1;32muart:~$ [mqemu-system-riscv32: terminating on signal 15 from pid 12204 (timeout)
+ninja: build stopped: interrupted by user.

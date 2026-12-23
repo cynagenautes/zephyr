@@ -1,0 +1,77 @@
+20002a08 <uart_b91_configure>:
+20002a08:	7179                	addi	sp,sp,-48
+20002a0a:	d04a                	sw	s2,32(sp)
+20002a0c:	d606                	sw	ra,44(sp)
+20002a0e:	d422                	sw	s0,40(sp)
+20002a10:	d226                	sw	s1,36(sp)
+20002a12:	ce4e                	sw	s3,28(sp)
+20002a14:	0045c783          	lbu	a5,4(a1)
+20002a18:	4909                	li	s2,2
+20002a1a:	f7a00513          	li	a0,-134
+20002a1e:	0af96d63          	bltu	s2,a5,20002ad8 <uart_b91_configure+0xd0>
+20002a22:	20006737          	lui	a4,0x20006
+20002a26:	2bc70713          	addi	a4,a4,700 # 200062bc <CSWTCH.28>
+20002a2a:	97ba                	add	a5,a5,a4
+20002a2c:	0007c983          	lbu	s3,0(a5)
+20002a30:	0055c783          	lbu	a5,5(a1)
+20002a34:	84ae                	mv	s1,a1
+20002a36:	fff78713          	addi	a4,a5,-1
+20002a3a:	0ff77713          	zext.b	a4,a4
+20002a3e:	08e96d63          	bltu	s2,a4,20002ad8 <uart_b91_configure+0xd0>
+20002a42:	00479413          	slli	s0,a5,0x4
+20002a46:	0075c783          	lbu	a5,7(a1)
+20002a4a:	1441                	addi	s0,s0,-16
+20002a4c:	0ff47413          	zext.b	s0,s0
+20002a50:	e7c1                	bnez	a5,20002ad8 <uart_b91_configure+0xd0>
+20002a52:	000807b7          	lui	a5,0x80
+20002a56:	4147c583          	lbu	a1,1044(a5) # 80414 <sys_clk+0x4>
+20002a5a:	000f47b7          	lui	a5,0xf4
+20002a5e:	24078793          	addi	a5,a5,576 # f4240 <__kernel_ram_end+0x714cc>
+20002a62:	02f585b3          	mul	a1,a1,a5
+20002a66:	4088                	lw	a0,0(s1)
+20002a68:	00d10693          	addi	a3,sp,13
+20002a6c:	00e10613          	addi	a2,sp,14
+20002a70:	3d8d                	jal	200028e2 <uart_b91_cal_div_and_bwpc>
+20002a72:	00e15703          	lhu	a4,14(sp)
+20002a76:	00d14683          	lbu	a3,13(sp)
+20002a7a:	67a1                	lui	a5,0x8
+20002a7c:	8f5d                	or	a4,a4,a5
+20002a7e:	801407b7          	lui	a5,0x80140
+20002a82:	08d78323          	sb	a3,134(a5) # 80140086 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140087>
+20002a86:	08e79223          	sh	a4,132(a5)
+20002a8a:	0877c703          	lbu	a4,135(a5)
+20002a8e:	08078793          	addi	a5,a5,128
+20002a92:	06098163          	beqz	s3,20002af4 <uart_b91_configure+0xec>
+20002a96:	00476713          	ori	a4,a4,4
+20002a9a:	00e783a3          	sb	a4,7(a5)
+20002a9e:	4705                	li	a4,1
+20002aa0:	04e99363          	bne	s3,a4,20002ae6 <uart_b91_configure+0xde>
+20002aa4:	0077c703          	lbu	a4,7(a5)
+20002aa8:	0f777713          	andi	a4,a4,247
+20002aac:	00e783a3          	sb	a4,7(a5)
+20002ab0:	801407b7          	lui	a5,0x80140
+20002ab4:	0877c703          	lbu	a4,135(a5) # 80140087 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140088>
+20002ab8:	4501                	li	a0,0
+20002aba:	0cf77713          	andi	a4,a4,207
+20002abe:	08e783a3          	sb	a4,135(a5)
+20002ac2:	0877c703          	lbu	a4,135(a5)
+20002ac6:	8c59                	or	s0,s0,a4
+20002ac8:	088783a3          	sb	s0,135(a5)
+20002acc:	4098                	lw	a4,0(s1)
+20002ace:	ac418793          	addi	a5,gp,-1340 # 806f4 <uart_b91_data_0>
+20002ad2:	c3d8                	sw	a4,4(a5)
+20002ad4:	40d8                	lw	a4,4(s1)
+20002ad6:	c798                	sw	a4,8(a5)
+20002ad8:	50b2                	lw	ra,44(sp)
+20002ada:	5422                	lw	s0,40(sp)
+20002adc:	5492                	lw	s1,36(sp)
+20002ade:	5902                	lw	s2,32(sp)
+20002ae0:	49f2                	lw	s3,28(sp)
+20002ae2:	6145                	addi	sp,sp,48
+20002ae4:	8082                	ret
+20002ae6:	fd2995e3          	bne	s3,s2,20002ab0 <uart_b91_configure+0xa8>
+20002aea:	0077c703          	lbu	a4,7(a5)
+20002aee:	00876713          	ori	a4,a4,8
+20002af2:	bf6d                	j	20002aac <uart_b91_configure+0xa4>
+20002af4:	0fb77713          	andi	a4,a4,251
+20002af8:	bf55                	j	20002aac <uart_b91_configure+0xa4>

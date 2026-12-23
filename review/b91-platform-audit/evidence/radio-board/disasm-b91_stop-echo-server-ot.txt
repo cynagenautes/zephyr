@@ -1,0 +1,41 @@
+
+build-echo-server-ot/zephyr/zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+2001f50c <b91_stop>:
+2001f50c:	1141                	addi	sp,sp,-16
+2001f50e:	c422                	sw	s0,8(sp)
+2001f510:	0008c437          	lui	s0,0x8c
+2001f514:	c606                	sw	ra,12(sp)
+2001f516:	1a840413          	addi	s0,s0,424 # 8c1a8 <data>
+2001f51a:	24844783          	lbu	a5,584(s0)
+2001f51e:	cb9d                	beqz	a5,2001f554 <b91_stop+0x48>
+2001f520:	6505                	lui	a0,0x1
+2001f522:	052d                	addi	a0,a0,11 # 100b <CONFIG_HEAP_MEM_POOL_SIZE+0xb>
+2001f524:	bc0ff0ef          	jal	2001e8e4 <riscv_plic_irq_disable>
+2001f528:	801417b7          	lui	a5,0x80141
+2001f52c:	02900713          	li	a4,41
+2001f530:	a0e78b23          	sb	a4,-1514(a5) # 80140a16 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140a17>
+2001f534:	f8000713          	li	a4,-128
+2001f538:	82e78423          	sb	a4,-2008(a5)
+2001f53c:	04500713          	li	a4,69
+2001f540:	a0e78123          	sb	a4,-1534(a5)
+2001f544:	07800513          	li	a0,120
+2001f548:	dffe2097          	auipc	ra,0xdffe2
+2001f54c:	ffe080e7          	jalr	-2(ra) # 1546 <delay_us>
+2001f550:	24040423          	sb	zero,584(s0)
+2001f554:	40b2                	lw	ra,12(sp)
+2001f556:	4422                	lw	s0,8(sp)
+2001f558:	4501                	li	a0,0
+2001f55a:	0141                	addi	sp,sp,16
+2001f55c:	8082                	ret
+
+Disassembly of section ram_code:

@@ -1,0 +1,258 @@
+
+build-echo-server-802154/zephyr/zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20026d94 <b91_rf_isr>:
+20026d94:	7179                	addi	sp,sp,-48
+20026d96:	801417b7          	lui	a5,0x80141
+20026d9a:	d606                	sw	ra,44(sp)
+20026d9c:	d422                	sw	s0,40(sp)
+20026d9e:	d226                	sw	s1,36(sp)
+20026da0:	d04a                	sw	s2,32(sp)
+20026da2:	ce4e                	sw	s3,28(sp)
+20026da4:	cc52                	sw	s4,24(sp)
+20026da6:	a207d703          	lhu	a4,-1504(a5) # 80140a20 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140a21>
+20026daa:	a2078793          	addi	a5,a5,-1504
+20026dae:	8b05                	andi	a4,a4,1
+20026db0:	2a070063          	beqz	a4,20027050 <b91_rf_isr+0x2bc>
+20026db4:	80100737          	lui	a4,0x80100
+20026db8:	45874683          	lbu	a3,1112(a4) # 80100458 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x100459>
+20026dbc:	00085437          	lui	s0,0x85
+20026dc0:	4a05                	li	s4,1
+20026dc2:	0fe6f693          	andi	a3,a3,254
+20026dc6:	44d70c23          	sb	a3,1112(a4)
+20026dca:	7ec40913          	addi	s2,s0,2028 # 857ec <data>
+20026dce:	01479023          	sh	s4,0(a5)
+20026dd2:	00c94483          	lbu	s1,12(s2)
+20026dd6:	7ec40413          	addi	s0,s0,2028
+20026dda:	009907b3          	add	a5,s2,s1
+20026dde:	0147c783          	lbu	a5,20(a5)
+20026de2:	0517f793          	andi	a5,a5,81
+20026de6:	12079863          	bnez	a5,20026f16 <b91_rf_isr+0x182>
+20026dea:	ff948793          	addi	a5,s1,-7
+20026dee:	0ff7f793          	zext.b	a5,a5
+20026df2:	07a00713          	li	a4,122
+20026df6:	02f77163          	bgeu	a4,a5,20026e18 <b91_rf_isr+0x84>
+20026dfa:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20026dfe:	8b9d                	andi	a5,a5,7
+20026e00:	10078b63          	beqz	a5,20026f16 <b91_rf_isr+0x182>
+20026e04:	2002f637          	lui	a2,0x2002f
+20026e08:	c8860613          	addi	a2,a2,-888 # 2002ec88 <_fmt.6>
+20026e0c:	4585                	li	a1,1
+20026e0e:	85818513          	addi	a0,gp,-1960 # 81bc8 <log_dynamic_ieee802154_b91>
+20026e12:	cccdd0ef          	jal	200042de <z_impl_z_log_msg_simple_create_0>
+20026e16:	a201                	j	20026f16 <b91_rf_isr+0x182>
+20026e18:	14f9                	addi	s1,s1,-2
+20026e1a:	0ff4f493          	zext.b	s1,s1
+20026e1e:	4795                	li	a5,5
+20026e20:	0af49c63          	bne	s1,a5,20026ed8 <b91_rf_isr+0x144>
+20026e24:	00d94983          	lbu	s3,13(s2)
+20026e28:	4789                	li	a5,2
+20026e2a:	0079f993          	andi	s3,s3,7
+20026e2e:	0af99563          	bne	s3,a5,20026ed8 <b91_rf_isr+0x144>
+20026e32:	24994783          	lbu	a5,585(s2)
+20026e36:	0e078063          	beqz	a5,20026f16 <b91_rf_isr+0x182>
+20026e3a:	20892503          	lw	a0,520(s2)
+20026e3e:	4701                	li	a4,0
+20026e40:	4781                	li	a5,0
+20026e42:	4681                	li	a3,0
+20026e44:	4601                	li	a2,0
+20026e46:	458d                	li	a1,3
+20026e48:	a57f60ef          	jal	2001d89e <net_pkt_rx_alloc_with_buffer>
+20026e4c:	842a                	mv	s0,a0
+20026e4e:	e911                	bnez	a0,20026e62 <b91_rf_isr+0xce>
+20026e50:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20026e54:	8b9d                	andi	a5,a5,7
+20026e56:	c3e1                	beqz	a5,20026f16 <b91_rf_isr+0x182>
+20026e58:	2002e637          	lui	a2,0x2002e
+20026e5c:	f6460613          	addi	a2,a2,-156 # 2002df64 <_fmt.9>
+20026e60:	b775                	j	20026e0c <b91_rf_isr+0x78>
+20026e62:	000855b7          	lui	a1,0x85
+20026e66:	460d                	li	a2,3
+20026e68:	7f958593          	addi	a1,a1,2041 # 857f9 <data+0xd>
+20026e6c:	e9ff60ef          	jal	2001dd0a <net_pkt_write>
+20026e70:	02055363          	bgez	a0,20026e96 <b91_rf_isr+0x102>
+20026e74:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20026e78:	8b9d                	andi	a5,a5,7
+20026e7a:	cb91                	beqz	a5,20026e8e <b91_rf_isr+0xfa>
+20026e7c:	2002e637          	lui	a2,0x2002e
+20026e80:	03460613          	addi	a2,a2,52 # 2002e034 <_fmt.8>
+20026e84:	85d2                	mv	a1,s4
+20026e86:	85818513          	addi	a0,gp,-1960 # 81bc8 <log_dynamic_ieee802154_b91>
+20026e8a:	c54dd0ef          	jal	200042de <z_impl_z_log_msg_simple_create_0>
+20026e8e:	8522                	mv	a0,s0
+20026e90:	9e2f60ef          	jal	2001d072 <net_pkt_unref>
+20026e94:	a049                	j	20026f16 <b91_rf_isr+0x182>
+20026e96:	8522                	mv	a0,s0
+20026e98:	bd5ff0ef          	jal	20026a6c <b91_update_rssi_and_lqi>
+20026e9c:	8522                	mv	a0,s0
+20026e9e:	d0cf60ef          	jal	2001d3aa <net_pkt_cursor_init>
+20026ea2:	20892503          	lw	a0,520(s2)
+20026ea6:	85a2                	mv	a1,s0
+20026ea8:	f9feb0ef          	jal	20012e46 <ieee802154_handle_ack>
+20026eac:	cd19                	beqz	a0,20026eca <b91_rf_isr+0x136>
+20026eae:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20026eb2:	8b9d                	andi	a5,a5,7
+20026eb4:	00f9fb63          	bgeu	s3,a5,20026eca <b91_rf_isr+0x136>
+20026eb8:	2002f637          	lui	a2,0x2002f
+20026ebc:	81860613          	addi	a2,a2,-2024 # 2002e818 <_fmt.7>
+20026ec0:	458d                	li	a1,3
+20026ec2:	85818513          	addi	a0,gp,-1960 # 81bc8 <log_dynamic_ieee802154_b91>
+20026ec6:	c18dd0ef          	jal	200042de <z_impl_z_log_msg_simple_create_0>
+20026eca:	00086537          	lui	a0,0x86
+20026ece:	a1050513          	addi	a0,a0,-1520 # 85a10 <data+0x224>
+20026ed2:	182020ef          	jal	20029054 <z_impl_k_sem_give>
+20026ed6:	bf65                	j	20026e8e <b91_rf_isr+0xfa>
+20026ed8:	000865b7          	lui	a1,0x86
+20026edc:	00085937          	lui	s2,0x85
+20026ee0:	4609                	li	a2,2
+20026ee2:	a2858593          	addi	a1,a1,-1496 # 85a28 <data+0x23c>
+20026ee6:	7fc90513          	addi	a0,s2,2044 # 857fc <data+0x10>
+20026eea:	319040ef          	jal	2002ba02 <memcmp>
+20026eee:	c919                	beqz	a0,20026f04 <b91_rf_isr+0x170>
+20026ef0:	57fd                	li	a5,-1
+20026ef2:	4609                	li	a2,2
+20026ef4:	006c                	addi	a1,sp,12
+20026ef6:	7fc90513          	addi	a0,s2,2044
+20026efa:	00f11623          	sh	a5,12(sp)
+20026efe:	305040ef          	jal	2002ba02 <memcmp>
+20026f02:	e911                	bnez	a0,20026f16 <b91_rf_isr+0x182>
+20026f04:	00e44783          	lbu	a5,14(s0)
+20026f08:	4721                	li	a4,8
+20026f0a:	8bb1                	andi	a5,a5,12
+20026f0c:	02e78563          	beq	a5,a4,20026f36 <b91_rf_isr+0x1a2>
+20026f10:	46b1                	li	a3,12
+20026f12:	0ad78e63          	beq	a5,a3,20026fce <b91_rf_isr+0x23a>
+20026f16:	801007b7          	lui	a5,0x80100
+20026f1a:	4587c703          	lbu	a4,1112(a5) # 80100458 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x100459>
+20026f1e:	00176713          	ori	a4,a4,1
+20026f22:	44e78c23          	sb	a4,1112(a5)
+20026f26:	50b2                	lw	ra,44(sp)
+20026f28:	5422                	lw	s0,40(sp)
+20026f2a:	5492                	lw	s1,36(sp)
+20026f2c:	5902                	lw	s2,32(sp)
+20026f2e:	49f2                	lw	s3,28(sp)
+20026f30:	4a62                	lw	s4,24(sp)
+20026f32:	6145                	addi	sp,sp,48
+20026f34:	8082                	ret
+20026f36:	00085937          	lui	s2,0x85
+20026f3a:	57fd                	li	a5,-1
+20026f3c:	4609                	li	a2,2
+20026f3e:	006c                	addi	a1,sp,12
+20026f40:	7fe90513          	addi	a0,s2,2046 # 857fe <data+0x12>
+20026f44:	00f11623          	sh	a5,12(sp)
+20026f48:	2bb040ef          	jal	2002ba02 <memcmp>
+20026f4c:	c919                	beqz	a0,20026f62 <b91_rf_isr+0x1ce>
+20026f4e:	000865b7          	lui	a1,0x86
+20026f52:	4609                	li	a2,2
+20026f54:	a2a58593          	addi	a1,a1,-1494 # 85a2a <data+0x23e>
+20026f58:	7fe90513          	addi	a0,s2,2046
+20026f5c:	2a7040ef          	jal	2002ba02 <memcmp>
+20026f60:	f95d                	bnez	a0,20026f16 <b91_rf_isr+0x182>
+20026f62:	00d44783          	lbu	a5,13(s0)
+20026f66:	0207f793          	andi	a5,a5,32
+20026f6a:	cf95                	beqz	a5,20026fa6 <b91_rf_isr+0x212>
+20026f6c:	00f44783          	lbu	a5,15(s0)
+20026f70:	4705                	li	a4,1
+20026f72:	10e42423          	sw	a4,264(s0)
+20026f76:	20500713          	li	a4,517
+20026f7a:	10e41623          	sh	a4,268(s0)
+20026f7e:	10f407a3          	sb	a5,271(s0)
+20026f82:	10040723          	sb	zero,270(s0)
+20026f86:	0fc010ef          	jal	20028082 <rf_set_txmode>
+20026f8a:	07800513          	li	a0,120
+20026f8e:	dffda097          	auipc	ra,0xdffda
+20026f92:	e22080e7          	jalr	-478(ra) # db0 <delay_us>
+20026f96:	00086537          	lui	a0,0x86
+20026f9a:	8f450513          	addi	a0,a0,-1804 # 858f4 <data+0x108>
+20026f9e:	dffda097          	auipc	ra,0xdffda
+20026fa2:	e46080e7          	jalr	-442(ra) # de4 <rf_tx_pkt>
+20026fa6:	20842503          	lw	a0,520(s0)
+20026faa:	4701                	li	a4,0
+20026fac:	4781                	li	a5,0
+20026fae:	4681                	li	a3,0
+20026fb0:	4601                	li	a2,0
+20026fb2:	85a6                	mv	a1,s1
+20026fb4:	8ebf60ef          	jal	2001d89e <net_pkt_rx_alloc_with_buffer>
+20026fb8:	892a                	mv	s2,a0
+20026fba:	e91d                	bnez	a0,20026ff0 <b91_rf_isr+0x25c>
+20026fbc:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20026fc0:	8b9d                	andi	a5,a5,7
+20026fc2:	dbb1                	beqz	a5,20026f16 <b91_rf_isr+0x182>
+20026fc4:	2002f637          	lui	a2,0x2002f
+20026fc8:	2a860613          	addi	a2,a2,680 # 2002f2a8 <_fmt.4>
+20026fcc:	b581                	j	20026e0c <b91_rf_isr+0x78>
+20026fce:	20842783          	lw	a5,520(s0)
+20026fd2:	cfc5                	beqz	a5,2002708a <b91_rf_isr+0x2f6>
+20026fd4:	439c                	lw	a5,0(a5)
+20026fd6:	0117c603          	lbu	a2,17(a5)
+20026fda:	f2e61ee3          	bne	a2,a4,20026f16 <b91_rf_isr+0x182>
+20026fde:	000865b7          	lui	a1,0x86
+20026fe2:	00085537          	lui	a0,0x85
+20026fe6:	a2c58593          	addi	a1,a1,-1492 # 85a2c <data+0x240>
+20026fea:	7fe50513          	addi	a0,a0,2046 # 857fe <data+0x12>
+20026fee:	b7bd                	j	20026f5c <b91_rf_isr+0x1c8>
+20026ff0:	000855b7          	lui	a1,0x85
+20026ff4:	8626                	mv	a2,s1
+20026ff6:	7f958593          	addi	a1,a1,2041 # 857f9 <data+0xd>
+20026ffa:	d11f60ef          	jal	2001dd0a <net_pkt_write>
+20026ffe:	c105                	beqz	a0,2002701e <b91_rf_isr+0x28a>
+20027000:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20027004:	8b9d                	andi	a5,a5,7
+20027006:	cb91                	beqz	a5,2002701a <b91_rf_isr+0x286>
+20027008:	2002f637          	lui	a2,0x2002f
+2002700c:	3e060613          	addi	a2,a2,992 # 2002f3e0 <_fmt.3>
+20027010:	4585                	li	a1,1
+20027012:	85818513          	addi	a0,gp,-1960 # 81bc8 <log_dynamic_ieee802154_b91>
+20027016:	ac8dd0ef          	jal	200042de <z_impl_z_log_msg_simple_create_0>
+2002701a:	854a                	mv	a0,s2
+2002701c:	bd95                	j	20026e90 <b91_rf_isr+0xfc>
+2002701e:	854a                	mv	a0,s2
+20027020:	a4dff0ef          	jal	20026a6c <b91_update_rssi_and_lqi>
+20027024:	20842503          	lw	a0,520(s0)
+20027028:	85ca                	mv	a1,s2
+2002702a:	9c0ef0ef          	jal	200161ea <net_recv_data>
+2002702e:	86aa                	mv	a3,a0
+20027030:	ee0553e3          	bgez	a0,20026f16 <b91_rf_isr+0x182>
+20027034:	8581a783          	lw	a5,-1960(gp) # 81bc8 <log_dynamic_ieee802154_b91>
+20027038:	8b9d                	andi	a5,a5,7
+2002703a:	d3e5                	beqz	a5,2002701a <b91_rf_isr+0x286>
+2002703c:	2002f637          	lui	a2,0x2002f
+20027040:	66860613          	addi	a2,a2,1640 # 2002f668 <_fmt.2>
+20027044:	4585                	li	a1,1
+20027046:	85818513          	addi	a0,gp,-1960 # 81bc8 <log_dynamic_ieee802154_b91>
+2002704a:	aa6dd0ef          	jal	200042f0 <z_impl_z_log_msg_simple_create_1>
+2002704e:	b7f1                	j	2002701a <b91_rf_isr+0x286>
+20027050:	0007d703          	lhu	a4,0(a5)
+20027054:	8b09                	andi	a4,a4,2
+20027056:	c70d                	beqz	a4,20027080 <b91_rf_isr+0x2ec>
+20027058:	4709                	li	a4,2
+2002705a:	00e79023          	sh	a4,0(a5)
+2002705e:	00086537          	lui	a0,0x86
+20027062:	9f850513          	addi	a0,a0,-1544 # 859f8 <data+0x20c>
+20027066:	7ef010ef          	jal	20029054 <z_impl_k_sem_give>
+2002706a:	5422                	lw	s0,40(sp)
+2002706c:	50b2                	lw	ra,44(sp)
+2002706e:	5492                	lw	s1,36(sp)
+20027070:	5902                	lw	s2,32(sp)
+20027072:	49f2                	lw	s3,28(sp)
+20027074:	4a62                	lw	s4,24(sp)
+20027076:	6145                	addi	sp,sp,48
+20027078:	dffda317          	auipc	t1,0xdffda
+2002707c:	de830067          	jr	-536(t1) # e60 <rf_set_rxmode>
+20027080:	6709                	lui	a4,0x2
+20027082:	177d                	addi	a4,a4,-1 # 1fff <__data_size+0x48f>
+20027084:	00e79023          	sh	a4,0(a5)
+20027088:	bd79                	j	20026f26 <b91_rf_isr+0x192>
+2002708a:	00104783          	lbu	a5,1(zero) # 1 <CONFIG_2ND_LEVEL_INTERRUPTS>
+2002708e:	9002                	ebreak
+
+Disassembly of section ram_code:

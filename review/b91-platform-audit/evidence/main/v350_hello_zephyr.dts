@@ -1,0 +1,342 @@
+/dts-v1/;
+
+/ {
+	#address-cells = < 0x1 >;
+	#size-cells = < 0x1 >;
+	model = "telink,b91";
+	compatible = "telink,tlsr9518adk80d";
+	cpus {
+		#address-cells = < 0x1 >;
+		#size-cells = < 0x0 >;
+		cpu0: cpu@0 {
+			reg = < 0x0 >;
+			clock-frequency = < 0x2dc6c00 >;
+			compatible = "telink,b91", "riscv";
+			riscv,isa = "rv32imac_zicsr_zifencei";
+			phandle = < 0x3 >;
+			hlic: interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#address-cells = < 0x0 >;
+				#interrupt-cells = < 0x1 >;
+				interrupt-controller;
+				phandle = < 0x2 >;
+			};
+		};
+	};
+	soc {
+		#address-cells = < 0x1 >;
+		#size-cells = < 0x1 >;
+		compatible = "telink,telink_b91-soc";
+		ranges;
+		ram_ilm: memory@0 {
+			compatible = "mmio-sram";
+			reg = < 0x0 0x20000 >;
+		};
+		ram_dlm: memory@80000 {
+			compatible = "mmio-sram";
+			reg = < 0x80000 0x20000 >;
+		};
+		mtimer: timer@e6000000 {
+			compatible = "telink,machine-timer";
+			reg = < 0xe6000000 0x10000 >;
+			interrupts = < 0x7 0x0 >;
+			interrupt-parent = < &plic0 >;
+		};
+		flash_mspi: flash-controller@80140100 {
+			compatible = "telink,b91-flash-controller";
+			reg = < 0x80140100 0x40 >;
+			#address-cells = < 0x1 >;
+			#size-cells = < 0x1 >;
+			flash: flash@20000000 {
+				compatible = "soc-nv-flash";
+				write-block-size = < 0x1 >;
+				reg = < 0x20000000 0x100000 >;
+				partitions {
+					compatible = "fixed-partitions";
+					#address-cells = < 0x1 >;
+					#size-cells = < 0x1 >;
+					boot_partition: partition@0 {
+						label = "mcuboot";
+						reg = < 0x0 0x10000 >;
+					};
+					slot0_partition: partition@10000 {
+						label = "image-0";
+						reg = < 0x10000 0x70000 >;
+					};
+					slot1_partition: partition@80000 {
+						label = "image-1";
+						reg = < 0x80000 0x70000 >;
+					};
+					scratch_partition: partition@f0000 {
+						label = "image-scratch";
+						reg = < 0xf0000 0x4000 >;
+					};
+					storage_partition: partition@f4000 {
+						label = "storage";
+						reg = < 0xf4000 0xb000 >;
+					};
+				};
+			};
+		};
+		power: power@80140180 {
+			compatible = "telink,b91-power";
+			reg = < 0x80140180 0x40 >;
+			power-mode = "LDO_1P4_LDO_1P8";
+			vbat-type = "VBAT_MAX_VALUE_GREATER_THAN_3V6";
+			status = "okay";
+		};
+		gpioa: gpio@80140300 {
+			compatible = "telink,b91-gpio";
+			gpio-controller;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0x19 0x1 >, < 0x1a 0x1 >, < 0x1b 0x1 >;
+			reg = < 0x80140300 0x8 >;
+			status = "disabled";
+			#gpio-cells = < 0x2 >;
+		};
+		gpiob: gpio@80140308 {
+			compatible = "telink,b91-gpio";
+			gpio-controller;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0x19 0x1 >, < 0x1a 0x1 >, < 0x1b 0x1 >;
+			reg = < 0x80140308 0x8 >;
+			status = "okay";
+			#gpio-cells = < 0x2 >;
+			phandle = < 0xf >;
+		};
+		gpioc: gpio@80140310 {
+			compatible = "telink,b91-gpio";
+			gpio-controller;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0x19 0x1 >;
+			reg = < 0x80140310 0x8 >;
+			status = "okay";
+			#gpio-cells = < 0x2 >;
+			phandle = < 0x11 >;
+		};
+		gpiod: gpio@80140318 {
+			compatible = "telink,b91-gpio";
+			gpio-controller;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0x19 0x1 >, < 0x1a 0x1 >, < 0x1b 0x1 >;
+			reg = < 0x80140318 0x8 >;
+			status = "disabled";
+			#gpio-cells = < 0x2 >;
+		};
+		gpioe: gpio@80140320 {
+			compatible = "telink,b91-gpio";
+			gpio-controller;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0x19 0x1 >, < 0x1a 0x1 >, < 0x1b 0x1 >;
+			reg = < 0x80140320 0x8 >;
+			status = "disabled";
+			#gpio-cells = < 0x2 >;
+		};
+		plic0: interrupt-controller@e4000000 {
+			compatible = "sifive,plic-1.0.0";
+			#address-cells = < 0x0 >;
+			#interrupt-cells = < 0x2 >;
+			interrupt-controller;
+			interrupts-extended = < &hlic 0xb >;
+			interrupt-parent = < &cpu0 >;
+			reg = < 0xe4000000 0x210000 >;
+			riscv,max-priority = < 0x3 >;
+			riscv,ndev = < 0x3f >;
+			phandle = < 0x1 >;
+		};
+		uart0: serial@80140080 {
+			compatible = "telink,b91-uart";
+			reg = < 0x80140080 0x40 >;
+			interrupts = < 0x13 0x1 >;
+			interrupt-parent = < &plic0 >;
+			status = "okay";
+			current-speed = < 0x1c200 >;
+			pinctrl-0 = < &uart0_tx_pb2_default &uart0_rx_pb3_default >;
+			pinctrl-names = "default";
+		};
+		uart1: serial@801400C0 {
+			compatible = "telink,b91-uart";
+			reg = < 0x801400c0 0x40 >;
+			interrupts = < 0x12 0x1 >;
+			interrupt-parent = < &plic0 >;
+			status = "disabled";
+		};
+		ieee802154: ieee802154@80140800 {
+			compatible = "telink,b91-zb";
+			reg = < 0x80140800 0x800 >;
+			interrupt-parent = < &plic0 >;
+			interrupts = < 0xf 0x2 >;
+			status = "okay";
+		};
+		trng0: trng@80101800 {
+			compatible = "telink,b91-trng";
+			reg = < 0x80101800 0x20 >;
+			status = "okay";
+		};
+		pwm0: pwm@80140400 {
+			compatible = "telink,b91-pwm";
+			reg = < 0x80140400 0x80 >;
+			channels = < 0x6 >;
+			status = "okay";
+			#pwm-cells = < 0x3 >;
+			clock-frequency = < 0x16e36 >;
+			pinctrl-0 = < &pwm_ch0_pb4_default >;
+			pinctrl-names = "default";
+			phandle = < 0x10 >;
+		};
+		hspi: spi@81FFFFC0 {
+			compatible = "telink,b91-spi";
+			reg = < 0x81ffffc0 0x40 >;
+			peripheral-id = "HSPI_MODULE";
+			cs0-pin = "HSPI_CSN_PA1";
+			cs1-pin = "0";
+			cs2-pin = "0";
+			#address-cells = < 0x1 >;
+			#size-cells = < 0x0 >;
+			status = "okay";
+			pinctrl-0 = < &hspi_clk_pa2_default &hspi_miso_pa3_default &hspi_mosi_pa4_default >;
+			pinctrl-names = "default";
+		};
+		pspi: spi@80140040 {
+			compatible = "telink,b91-spi";
+			reg = < 0x80140040 0x40 >;
+			peripheral-id = "PSPI_MODULE";
+			cs0-pin = "PSPI_CSN_PC4";
+			cs1-pin = "0";
+			cs2-pin = "0";
+			#address-cells = < 0x1 >;
+			#size-cells = < 0x0 >;
+			status = "okay";
+			pinctrl-0 = < &pspi_clk_pc5_default &pspi_miso_pc6_default &pspi_mosi_pc7_default >;
+			pinctrl-names = "default";
+		};
+		i2c: i2c@80140280 {
+			compatible = "telink,b91-i2c";
+			reg = < 0x80140280 0x40 >;
+			#address-cells = < 0x1 >;
+			#size-cells = < 0x0 >;
+			status = "okay";
+			clock-frequency = < 0x61a80 >;
+			pinctrl-0 = < &i2c_scl_pe1_default &i2c_sda_pe3_default >;
+			pinctrl-names = "default";
+		};
+		adc: adc@ea {
+			compatible = "telink,b91-adc";
+			reg = < 0xea 0x18 >;
+			status = "okay";
+			#io-channel-cells = < 0x1 >;
+			vref-internal-mv = < 0x4b0 >;
+			sample-freq = < 0x17700 >;
+		};
+		pinctrl: pinctrl@80140330 {
+			compatible = "telink,b91-pinctrl";
+			reg = < 0x80140330 0x28 0x80140306 0x28 0xe 0xc >;
+			reg-names = "pin_mux", "gpio_en", "pull_up_en";
+			status = "okay";
+			pad-mul-sel = < 0x1 >;
+			uart0_tx_pb2_default: uart0_tx_pb2_default {
+				pinmux = < 0x20104 >;
+				phandle = < 0x4 >;
+			};
+			uart0_rx_pb3_default: uart0_rx_pb3_default {
+				pinmux = < 0x20108 >;
+				phandle = < 0x5 >;
+			};
+			uart1_tx_pc6_default: uart1_tx_pc6_default {
+				pinmux = < 0x20240 >;
+			};
+			uart1_rx_pc7_default: uart1_rx_pc7_default {
+				pinmux = < 0x20280 >;
+			};
+			pwm_ch0_pb4_default: pwm_ch0_pb4_default {
+				pinmux = < 0x10110 >;
+				phandle = < 0x6 >;
+			};
+			pspi_clk_pc5_default: pspi_clk_pc5_default {
+				pinmux = < 0x220 >;
+				phandle = < 0xa >;
+			};
+			pspi_mosi_pc7_default: pspi_mosi_pc7_default {
+				pinmux = < 0x280 >;
+				phandle = < 0xc >;
+			};
+			pspi_miso_pc6_default: pspi_miso_pc6_default {
+				pinmux = < 0x240 >;
+				phandle = < 0xb >;
+			};
+			hspi_clk_pa2_default: hspi_clk_pa2_default {
+				pinmux = < 0x20004 >;
+				phandle = < 0x7 >;
+			};
+			hspi_mosi_pa4_default: hspi_mosi_pa4_default {
+				pinmux = < 0x20010 >;
+				phandle = < 0x9 >;
+			};
+			hspi_miso_pa3_default: hspi_miso_pa3_default {
+				pinmux = < 0x20008 >;
+				phandle = < 0x8 >;
+			};
+			i2c_scl_pe1_default: i2c_scl_pe1_default {
+				pinmux = < 0x402 >;
+				phandle = < 0xd >;
+			};
+			i2c_sda_pe3_default: i2c_sda_pe3_default {
+				pinmux = < 0x408 >;
+				phandle = < 0xe >;
+			};
+		};
+	};
+	aliases {
+		led0 = &led_blue;
+		led1 = &led_green;
+		led2 = &led_white;
+		led3 = &led_red;
+		sw0 = &key_1;
+		pwm-led0 = &pwm_led_blue;
+		pwm-0 = &pwm0;
+	};
+	leds {
+		compatible = "gpio-leds";
+		led_blue: led_0 {
+			gpios = < &gpiob 0x4 0x0 >;
+			label = "LED Blue";
+		};
+		led_green: led_1 {
+			gpios = < &gpiob 0x5 0x0 >;
+			label = "LED Green";
+		};
+		led_white: led_2 {
+			gpios = < &gpiob 0x6 0x0 >;
+			label = "LED White";
+		};
+		led_red: led_3 {
+			gpios = < &gpiob 0x7 0x0 >;
+			label = "LED Red";
+		};
+	};
+	pwm_leds {
+		compatible = "pwm-leds";
+		pwm_led_blue: pwm_led_0 {
+			pwms = < &pwm0 0x0 0x1312d00 0x0 >;
+			label = "PWM LED Blue";
+		};
+	};
+	keys {
+		compatible = "gpio-keys";
+		key_1: button_1 {
+			label = "User KEY1";
+			gpios = < &gpioc 0x2 0x20 >;
+			zephyr,code = < 0xb >;
+		};
+	};
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,sram = &ram_dlm;
+		zephyr,flash = &flash;
+		zephyr,flash-controller = &flash_mspi;
+		zephyr,entropy = &trng0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,ieee802154 = &ieee802154;
+	};
+};

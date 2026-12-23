@@ -1,0 +1,23 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20001790 <uart_b91_irq_connect_0>:
+20001790:	6505                	lui	a0,0x1
+20001792:	1141                	addi	sp,sp,-16
+20001794:	4585                	li	a1,1
+20001796:	4601                	li	a2,0
+20001798:	40b50513          	addi	a0,a0,1035 # 140b <CONFIG_HEAP_MEM_POOL_SIZE+0x40b>
+2000179c:	c606                	sw	ra,12(sp)
+2000179e:	de7fe0ef          	jal	20000584 <z_riscv_irq_priority_set>
+200017a2:	6505                	lui	a0,0x1
+200017a4:	40b50513          	addi	a0,a0,1035 # 140b <CONFIG_HEAP_MEM_POOL_SIZE+0x40b>
+200017a8:	cfeff0ef          	jal	20000ca6 <riscv_plic_irq_enable>
+200017ac:	40b2                	lw	ra,12(sp)
+200017ae:	6505                	lui	a0,0x1
+200017b0:	4585                	li	a1,1
+200017b2:	40b50513          	addi	a0,a0,1035 # 140b <CONFIG_HEAP_MEM_POOL_SIZE+0x40b>
+200017b6:	0141                	addi	sp,sp,16
+200017b8:	d0aff06f          	j	20000cc2 <riscv_plic_set_priority>
+

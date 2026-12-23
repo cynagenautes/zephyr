@@ -1,0 +1,1 @@
+analog.c.obj clock.c.obj gpio.c.obj pm.c.obj rf.c.obj stimer.c.obj sys.c.obj trng.c.obj 

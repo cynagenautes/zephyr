@@ -1,0 +1,169 @@
+
+zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+200010f0 <gpio_b91_irq_set>:
+200010f0:	1101                	addi	sp,sp,-32
+200010f2:	ce06                	sw	ra,28(sp)
+200010f4:	cc22                	sw	s0,24(sp)
+200010f6:	415c                	lw	a5,4(a0)
+200010f8:	4765                	li	a4,25
+200010fa:	0087a883          	lw	a7,8(a5)
+200010fe:	00c7c403          	lbu	s0,12(a5)
+20001102:	43d4                	lw	a3,4(a5)
+20001104:	0ff8f813          	zext.b	a6,a7
+20001108:	4789                	li	a5,2
+2000110a:	18e80963          	beq	a6,a4,2000129c <gpio_b91_irq_set+0x1ac>
+2000110e:	4769                	li	a4,26
+20001110:	16e80b63          	beq	a6,a4,20001286 <gpio_b91_irq_set+0x196>
+20001114:	47ed                	li	a5,27
+20001116:	12f81c63          	bne	a6,a5,2000124e <gpio_b91_irq_set+0x15e>
+2000111a:	4791                	li	a5,4
+2000111c:	04000713          	li	a4,64
+20001120:	aa0d                	j	20001252 <gpio_b91_irq_set+0x162>
+20001122:	0046c303          	lbu	t1,4(a3)
+20001126:	4605                	li	a2,1
+20001128:	00b61633          	sll	a2,a2,a1
+2000112c:	fff64613          	not	a2,a2
+20001130:	00c37633          	and	a2,t1,a2
+20001134:	00c68223          	sb	a2,4(a3)
+20001138:	801406b7          	lui	a3,0x80140
+2000113c:	3526c603          	lbu	a2,850(a3) # 80140352 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140353>
+20001140:	fff74713          	not	a4,a4
+20001144:	8f71                	and	a4,a4,a2
+20001146:	34e68923          	sb	a4,850(a3)
+2000114a:	4765                	li	a4,25
+2000114c:	16e80363          	beq	a6,a4,200012b2 <gpio_b91_irq_set+0x1c2>
+20001150:	46e9                	li	a3,26
+20001152:	4709                	li	a4,2
+20001154:	12d81363          	bne	a6,a3,2000127a <gpio_b91_irq_set+0x18a>
+20001158:	801406b7          	lui	a3,0x80140
+2000115c:	0ff77713          	zext.b	a4,a4
+20001160:	34e68c23          	sb	a4,856(a3) # 80140358 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140359>
+20001164:	8736                	mv	a4,a3
+20001166:	3526c683          	lbu	a3,850(a3)
+2000116a:	8fd5                	or	a5,a5,a3
+2000116c:	34f70923          	sb	a5,850(a4)
+20001170:	415c                	lw	a5,4(a0)
+20001172:	46e5                	li	a3,25
+20001174:	0087c703          	lbu	a4,8(a5)
+20001178:	43dc                	lw	a5,4(a5)
+2000117a:	06d71c63          	bne	a4,a3,200011f2 <gpio_b91_irq_set+0x102>
+2000117e:	0077c703          	lbu	a4,7(a5)
+20001182:	4685                	li	a3,1
+20001184:	00b696b3          	sll	a3,a3,a1
+20001188:	8f55                	or	a4,a4,a3
+2000118a:	0ff77713          	zext.b	a4,a4
+2000118e:	00e783a3          	sb	a4,7(a5)
+20001192:	0ff8f513          	zext.b	a0,a7
+20001196:	c62a                	sw	a0,12(sp)
+20001198:	3639                	jal	20000ca6 <riscv_plic_irq_enable>
+2000119a:	85a2                	mv	a1,s0
+2000119c:	4462                	lw	s0,24(sp)
+2000119e:	4532                	lw	a0,12(sp)
+200011a0:	40f2                	lw	ra,28(sp)
+200011a2:	6105                	addi	sp,sp,32
+200011a4:	be39                	j	20000cc2 <riscv_plic_set_priority>
+200011a6:	87b2                	mv	a5,a2
+200011a8:	02000713          	li	a4,32
+200011ac:	0046c303          	lbu	t1,4(a3)
+200011b0:	4605                	li	a2,1
+200011b2:	00b61633          	sll	a2,a2,a1
+200011b6:	fff64613          	not	a2,a2
+200011ba:	00c37633          	and	a2,t1,a2
+200011be:	00c68223          	sb	a2,4(a3)
+200011c2:	801406b7          	lui	a3,0x80140
+200011c6:	3526c603          	lbu	a2,850(a3) # 80140352 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140353>
+200011ca:	8f51                	or	a4,a4,a2
+200011cc:	bfad                	j	20001146 <gpio_b91_irq_set+0x56>
+200011ce:	4785                	li	a5,1
+200011d0:	4741                	li	a4,16
+200011d2:	bfe9                	j	200011ac <gpio_b91_irq_set+0xbc>
+200011d4:	02000713          	li	a4,32
+200011d8:	0046c603          	lbu	a2,4(a3)
+200011dc:	4305                	li	t1,1
+200011de:	00b31333          	sll	t1,t1,a1
+200011e2:	00666633          	or	a2,a2,t1
+200011e6:	0ff67613          	zext.b	a2,a2
+200011ea:	bfd1                	j	200011be <gpio_b91_irq_set+0xce>
+200011ec:	4785                	li	a5,1
+200011ee:	4741                	li	a4,16
+200011f0:	b7e5                	j	200011d8 <gpio_b91_irq_set+0xe8>
+200011f2:	46e9                	li	a3,26
+200011f4:	02d71d63          	bne	a4,a3,2000122e <gpio_b91_irq_set+0x13e>
+200011f8:	7fec0737          	lui	a4,0x7fec0
+200011fc:	d0070713          	addi	a4,a4,-768 # 7febfd00 <_RAMCODE_LMA_START+0x5febbbb0>
+20001200:	97ba                	add	a5,a5,a4
+20001202:	838d                	srli	a5,a5,0x3
+20001204:	00140737          	lui	a4,0x140
+20001208:	0ff7f793          	zext.b	a5,a5
+2000120c:	33870713          	addi	a4,a4,824 # 140338 <__kernel_ram_end+0xbda04>
+20001210:	97ba                	add	a5,a5,a4
+20001212:	80000737          	lui	a4,0x80000
+20001216:	8fd9                	or	a5,a5,a4
+20001218:	0007c703          	lbu	a4,0(a5)
+2000121c:	4685                	li	a3,1
+2000121e:	00b696b3          	sll	a3,a3,a1
+20001222:	8f55                	or	a4,a4,a3
+20001224:	0ff77713          	zext.b	a4,a4
+20001228:	00e78023          	sb	a4,0(a5)
+2000122c:	b79d                	j	20001192 <gpio_b91_irq_set+0xa2>
+2000122e:	46ed                	li	a3,27
+20001230:	f6d711e3          	bne	a4,a3,20001192 <gpio_b91_irq_set+0xa2>
+20001234:	7fec0737          	lui	a4,0x7fec0
+20001238:	d0070713          	addi	a4,a4,-768 # 7febfd00 <_RAMCODE_LMA_START+0x5febbbb0>
+2000123c:	97ba                	add	a5,a5,a4
+2000123e:	838d                	srli	a5,a5,0x3
+20001240:	00140737          	lui	a4,0x140
+20001244:	0ff7f793          	zext.b	a5,a5
+20001248:	34070713          	addi	a4,a4,832 # 140340 <__kernel_ram_end+0xbda0c>
+2000124c:	b7d1                	j	20001210 <gpio_b91_irq_set+0x120>
+2000124e:	4781                	li	a5,0
+20001250:	4701                	li	a4,0
+20001252:	4309                	li	t1,2
+20001254:	f4660ce3          	beq	a2,t1,200011ac <gpio_b91_irq_set+0xbc>
+20001258:	00c36e63          	bltu	t1,a2,20001274 <gpio_b91_irq_set+0x184>
+2000125c:	ec0603e3          	beqz	a2,20001122 <gpio_b91_irq_set+0x32>
+20001260:	0046c603          	lbu	a2,4(a3)
+20001264:	4305                	li	t1,1
+20001266:	00b31333          	sll	t1,t1,a1
+2000126a:	00666633          	or	a2,a2,t1
+2000126e:	0ff67613          	zext.b	a2,a2
+20001272:	b5c9                	j	20001134 <gpio_b91_irq_set+0x44>
+20001274:	430d                	li	t1,3
+20001276:	f66601e3          	beq	a2,t1,200011d8 <gpio_b91_irq_set+0xe8>
+2000127a:	fe580713          	addi	a4,a6,-27
+2000127e:	00173713          	seqz	a4,a4
+20001282:	070a                	slli	a4,a4,0x2
+20001284:	bdd1                	j	20001158 <gpio_b91_irq_set+0x68>
+20001286:	f2f600e3          	beq	a2,a5,200011a6 <gpio_b91_irq_set+0xb6>
+2000128a:	02000713          	li	a4,32
+2000128e:	fcc7f7e3          	bgeu	a5,a2,2000125c <gpio_b91_irq_set+0x16c>
+20001292:	470d                	li	a4,3
+20001294:	f4e600e3          	beq	a2,a4,200011d4 <gpio_b91_irq_set+0xe4>
+20001298:	873e                	mv	a4,a5
+2000129a:	bd7d                	j	20001158 <gpio_b91_irq_set+0x68>
+2000129c:	f2f609e3          	beq	a2,a5,200011ce <gpio_b91_irq_set+0xde>
+200012a0:	00c7e563          	bltu	a5,a2,200012aa <gpio_b91_irq_set+0x1ba>
+200012a4:	4785                	li	a5,1
+200012a6:	4741                	li	a4,16
+200012a8:	bf55                	j	2000125c <gpio_b91_irq_set+0x16c>
+200012aa:	478d                	li	a5,3
+200012ac:	f4f600e3          	beq	a2,a5,200011ec <gpio_b91_irq_set+0xfc>
+200012b0:	4785                	li	a5,1
+200012b2:	80140737          	lui	a4,0x80140
+200012b6:	35374683          	lbu	a3,851(a4) # 80140353 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140354>
+200012ba:	0086e693          	ori	a3,a3,8
+200012be:	34d709a3          	sb	a3,851(a4)
+200012c2:	4705                	li	a4,1
+200012c4:	bd51                	j	20001158 <gpio_b91_irq_set+0x68>
+
+Disassembly of section ram_code:

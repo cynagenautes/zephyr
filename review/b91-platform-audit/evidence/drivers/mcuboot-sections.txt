@@ -1,0 +1,8 @@
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] rom_start         PROGBITS        20010000 000134 0002b8 00  AX  0   0  4
+  [ 2] reset             PROGBITS        200102b8 0003ec 00004c 00  AX  0   0  4
+  [ 3] exceptions        PROGBITS        20010304 000438 00016e 00  AX  0   0  4
+  [ 4] text              PROGBITS        20010474 0005a8 003cfa 00  AX  0   0  4
+  [ 5] initlevel         PROGBITS        20014170 0042a4 000058 00   A  0   0  4
+  [ 6] device_area       PROGBITS        200141c8 0042fc 00008c 00   A  0   0  4
+  [ 7] sw_isr_table      PROGBITS        20014254 004388 000200 00   A  0   0  4

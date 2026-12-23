@@ -1,0 +1,62 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20002afa <uart_b91_driver_init>:
+20002afa:	1101                	addi	sp,sp,-32
+20002afc:	cc22                	sw	s0,24(sp)
+20002afe:	ce06                	sw	ra,28(sp)
+20002b00:	00011523          	sh	zero,10(sp)
+20002b04:	000104a3          	sb	zero,9(sp)
+20002b08:	80140437          	lui	s0,0x80140
+20002b0c:	08d44783          	lbu	a5,141(s0) # 8014008d <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x14008e>
+20002b10:	20006537          	lui	a0,0x20006
+20002b14:	0070                	addi	a2,sp,12
+20002b16:	0c07e793          	ori	a5,a5,192
+20002b1a:	08f406a3          	sb	a5,141(s0)
+20002b1e:	4581                	li	a1,0
+20002b20:	2c050513          	addi	a0,a0,704 # 200062c0 <__pinctrl_dev_config__device_dts_ord_35>
+20002b24:	ac019223          	sh	zero,-1340(gp) # 806f4 <uart_b91_data_0>
+20002b28:	81bff0ef          	jal	20002342 <pinctrl_lookup_state>
+20002b2c:	06054d63          	bltz	a0,20002ba6 <uart_b91_driver_init+0xac>
+20002b30:	47b2                	lw	a5,12(sp)
+20002b32:	4601                	li	a2,0
+20002b34:	0047c583          	lbu	a1,4(a5)
+20002b38:	4388                	lw	a0,0(a5)
+20002b3a:	841ff0ef          	jal	2000237a <pinctrl_configure_pins>
+20002b3e:	06054463          	bltz	a0,20002ba6 <uart_b91_driver_init+0xac>
+20002b42:	000807b7          	lui	a5,0x80
+20002b46:	4147c583          	lbu	a1,1044(a5) # 80414 <sys_clk+0x4>
+20002b4a:	000f47b7          	lui	a5,0xf4
+20002b4e:	24078793          	addi	a5,a5,576 # f4240 <__kernel_ram_end+0x714cc>
+20002b52:	02f585b3          	mul	a1,a1,a5
+20002b56:	6571                	lui	a0,0x1c
+20002b58:	20050513          	addi	a0,a0,512 # 1c200 <CONFIG_SYS_CLOCK_HW_CYCLES_PER_SEC+0x14500>
+20002b5c:	00910693          	addi	a3,sp,9
+20002b60:	00a10613          	addi	a2,sp,10
+20002b64:	08040413          	addi	s0,s0,128
+20002b68:	3bad                	jal	200028e2 <uart_b91_cal_div_and_bwpc>
+20002b6a:	00a15783          	lhu	a5,10(sp)
+20002b6e:	00914703          	lbu	a4,9(sp)
+20002b72:	66a1                	lui	a3,0x8
+20002b74:	8fd5                	or	a5,a5,a3
+20002b76:	00e40323          	sb	a4,6(s0)
+20002b7a:	00f41223          	sh	a5,4(s0)
+20002b7e:	00744783          	lbu	a5,7(s0)
+20002b82:	0fb7f793          	andi	a5,a5,251
+20002b86:	00f403a3          	sb	a5,7(s0)
+20002b8a:	00744783          	lbu	a5,7(s0)
+20002b8e:	0cf7f793          	andi	a5,a5,207
+20002b92:	00f403a3          	sb	a5,7(s0)
+20002b96:	00744783          	lbu	a5,7(s0)
+20002b9a:	0ff7f793          	zext.b	a5,a5
+20002b9e:	00f403a3          	sb	a5,7(s0)
+20002ba2:	39e1                	jal	2000287a <uart_b91_irq_connect_0>
+20002ba4:	4501                	li	a0,0
+20002ba6:	40f2                	lw	ra,28(sp)
+20002ba8:	4462                	lw	s0,24(sp)
+20002baa:	6105                	addi	sp,sp,32
+20002bac:	8082                	ret
+
+Disassembly of section ram_code:

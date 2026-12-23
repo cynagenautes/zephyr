@@ -1,0 +1,53 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20003e4a <i2c_master_write>:
+20003e4a:	801407b7          	lui	a5,0x80140
+20003e4e:	28d7c703          	lbu	a4,653(a5) # 8014028d <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x14028e>
+20003e52:	0fe57513          	andi	a0,a0,254
+20003e56:	08076713          	ori	a4,a4,128
+20003e5a:	28e786a3          	sb	a4,653(a5)
+20003e5e:	801407b7          	lui	a5,0x80140
+20003e62:	28a78423          	sb	a0,648(a5) # 80140288 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140289>
+20003e66:	4749                	li	a4,18
+20003e68:	28e78223          	sb	a4,644(a5)
+20003e6c:	28278793          	addi	a5,a5,642
+20003e70:	0007c703          	lbu	a4,0(a5)
+20003e74:	8b05                	andi	a4,a4,1
+20003e76:	ff6d                	bnez	a4,20003e70 <i2c_master_write+0x26>
+20003e78:	0007c783          	lbu	a5,0(a5)
+20003e7c:	8b91                	andi	a5,a5,4
+20003e7e:	cf99                	beqz	a5,20003e9c <i2c_master_write+0x52>
+20003e80:	801407b7          	lui	a5,0x80140
+20003e84:	02000713          	li	a4,32
+20003e88:	28e78223          	sb	a4,644(a5) # 80140284 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140285>
+20003e8c:	28278713          	addi	a4,a5,642
+20003e90:	00074783          	lbu	a5,0(a4)
+20003e94:	8b85                	andi	a5,a5,1
+20003e96:	ffed                	bnez	a5,20003e90 <i2c_master_write+0x46>
+20003e98:	4501                	li	a0,0
+20003e9a:	8082                	ret
+20003e9c:	801407b7          	lui	a5,0x80140
+20003ea0:	28c78323          	sb	a2,646(a5) # 80140286 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140287>
+20003ea4:	4781                	li	a5,0
+20003ea6:	80140737          	lui	a4,0x80140
+20003eaa:	04c7f963          	bgeu	a5,a2,20003efc <i2c_master_write+0xb2>
+20003eae:	28c70713          	addi	a4,a4,652 # 8014028c <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x14028d>
+20003eb2:	451d                	li	a0,7
+20003eb4:	00074683          	lbu	a3,0(a4)
+20003eb8:	8291                	srli	a3,a3,0x4
+20003eba:	fed54de3          	blt	a0,a3,20003eb4 <i2c_master_write+0x6a>
+20003ebe:	001406b7          	lui	a3,0x140
+20003ec2:	0037f713          	andi	a4,a5,3
+20003ec6:	28868693          	addi	a3,a3,648 # 140288 <__kernel_ram_end+0xbd514>
+20003eca:	9736                	add	a4,a4,a3
+20003ecc:	800006b7          	lui	a3,0x80000
+20003ed0:	8f55                	or	a4,a4,a3
+20003ed2:	00f586b3          	add	a3,a1,a5
+20003ed6:	0006c683          	lbu	a3,0(a3) # 80000000 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x1>
+20003eda:	0785                	addi	a5,a5,1
+20003edc:	00d70023          	sb	a3,0(a4)
+20003ee0:	4705                	li	a4,1
+20003ee2:	fce792e3          	bne	a5,a4,20003ea6 <i2c_master_write+0x5c>

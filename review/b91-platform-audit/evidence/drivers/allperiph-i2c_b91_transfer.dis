@@ -1,0 +1,63 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+200022b0 <i2c_b91_transfer>:
+200022b0:	1101                	addi	sp,sp,-32
+200022b2:	cc22                	sw	s0,24(sp)
+200022b4:	ca26                	sw	s1,20(sp)
+200022b6:	c64e                	sw	s3,12(sp)
+200022b8:	ce06                	sw	ra,28(sp)
+200022ba:	c84a                	sw	s2,16(sp)
+200022bc:	c452                	sw	s4,8(sp)
+200022be:	842e                	mv	s0,a1
+200022c0:	89b2                	mv	s3,a2
+200022c2:	84b6                	mv	s1,a3
+200022c4:	55fd                	li	a1,-1
+200022c6:	567d                	li	a2,-1
+200022c8:	ab418513          	addi	a0,gp,-1356 # 806e4 <i2c_b91_data_0>
+200022cc:	48c020ef          	jal	20004758 <z_impl_k_sem_take>
+200022d0:	4a01                	li	s4,0
+200022d2:	0ff4f493          	zext.b	s1,s1
+200022d6:	013a4863          	blt	s4,s3,200022e6 <i2c_b91_transfer+0x36>
+200022da:	ab418513          	addi	a0,gp,-1356 # 806e4 <i2c_b91_data_0>
+200022de:	40a020ef          	jal	200046e8 <z_impl_k_sem_give>
+200022e2:	4501                	li	a0,0
+200022e4:	a821                	j	200022fc <i2c_b91_transfer+0x4c>
+200022e6:	00844503          	lbu	a0,8(s0)
+200022ea:	00857793          	andi	a5,a0,8
+200022ee:	cf99                	beqz	a5,2000230c <i2c_b91_transfer+0x5c>
+200022f0:	ab418513          	addi	a0,gp,-1356 # 806e4 <i2c_b91_data_0>
+200022f4:	3f4020ef          	jal	200046e8 <z_impl_k_sem_give>
+200022f8:	f7a00513          	li	a0,-134
+200022fc:	40f2                	lw	ra,28(sp)
+200022fe:	4462                	lw	s0,24(sp)
+20002300:	44d2                	lw	s1,20(sp)
+20002302:	4942                	lw	s2,16(sp)
+20002304:	49b2                	lw	s3,12(sp)
+20002306:	4a22                	lw	s4,8(sp)
+20002308:	6105                	addi	sp,sp,32
+2000230a:	8082                	ret
+2000230c:	8505                	srai	a0,a0,0x1
+2000230e:	8905                	andi	a0,a0,1
+20002310:	301010ef          	jal	20003e10 <i2c_master_send_stop>
+20002314:	00844783          	lbu	a5,8(s0)
+20002318:	400c                	lw	a1,0(s0)
+2000231a:	00444603          	lbu	a2,4(s0)
+2000231e:	8b85                	andi	a5,a5,1
+20002320:	8526                	mv	a0,s1
+20002322:	cb99                	beqz	a5,20002338 <i2c_b91_transfer+0x88>
+20002324:	3e9010ef          	jal	20003f0c <i2c_master_read>
+20002328:	0431                	addi	s0,s0,12
+2000232a:	e911                	bnez	a0,2000233e <i2c_b91_transfer+0x8e>
+2000232c:	ab418513          	addi	a0,gp,-1356 # 806e4 <i2c_b91_data_0>
+20002330:	3b8020ef          	jal	200046e8 <z_impl_k_sem_give>
+20002334:	556d                	li	a0,-5
+20002336:	b7d9                	j	200022fc <i2c_b91_transfer+0x4c>
+20002338:	313010ef          	jal	20003e4a <i2c_master_write>
+2000233c:	b7f5                	j	20002328 <i2c_b91_transfer+0x78>
+2000233e:	0a05                	addi	s4,s4,1
+20002340:	bf59                	j	200022d6 <i2c_b91_transfer+0x26>
+
+Disassembly of section ram_code:

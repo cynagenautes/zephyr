@@ -1,0 +1,484 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:15 */
+/ {
+	#address-cells = < 0x1 >;             /* in zephyr/dts/riscv/telink/telink_b91.dtsi:16 */
+	#size-cells = < 0x1 >;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:17 */
+	compatible = "telink,tlsr9518adk80d"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:15 */
+	model = "telink,b91";                 /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:16 */
+
+	/* node '/cpus' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:19 */
+	cpus {
+		#address-cells = < 0x1 >;        /* in zephyr/dts/riscv/telink/telink_b91.dtsi:20 */
+		#size-cells = < 0x0 >;           /* in zephyr/dts/riscv/telink/telink_b91.dtsi:21 */
+		timebase-frequency = < 0x7d00 >; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:22 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:24 */
+		cpu0: cpu@0 {
+			compatible = "telink,b91",
+			             "andestech,andescore-v5",
+			             "riscv";                  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:25 */
+			reg = < 0x0 >;                         /* in zephyr/dts/riscv/telink/telink_b91.dtsi:26 */
+			riscv,isa-base = "rv32i";              /* in zephyr/dts/riscv/telink/telink_b91.dtsi:28 */
+			riscv,isa-extensions = "i",
+			                       "m",
+			                       "a",
+			                       "c",
+			                       "f",
+			                       "zicsr",
+			                       "zifencei";     /* in zephyr/dts/riscv/telink/telink_b91.dtsi:29 */
+			clock-frequency = < 0x2dc6c00 >;       /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:84 */
+			phandle = < 0xe >;                     /* in zephyr/dts/riscv/telink/telink_b91.dtsi:221 */
+
+			/* node '/cpus/cpu@0/interrupt-controller' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:31 */
+			hlic: interrupt-controller {
+				compatible = "riscv,cpu-intc"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:32 */
+				#address-cells = < 0x0 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:33 */
+				#interrupt-cells = < 0x1 >;    /* in zephyr/dts/riscv/telink/telink_b91.dtsi:34 */
+				interrupt-controller;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:35 */
+				phandle = < 0xd >;             /* in zephyr/dts/riscv/telink/telink_b91.dtsi:220 */
+			};
+		};
+	};
+
+	/* node '/soc' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:40 */
+	soc {
+		compatible = "telink,telink_b91-soc"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:41 */
+		ranges;                               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:42 */
+		#address-cells = < 0x1 >;             /* in zephyr/dts/riscv/telink/telink_b91.dtsi:43 */
+		#size-cells = < 0x1 >;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:44 */
+
+		/* node '/soc/memory@0' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:46 */
+		ram_ilm: memory@0 {
+			compatible = "mmio-sram"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:47 */
+			reg = < 0x0 0x20000 >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:88 */
+		};
+
+		/* node '/soc/adc@ea' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:50 */
+		adc: adc@ea {
+			compatible = "telink,b91-adc"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:51 */
+			reg = < 0xea 0x18 >;           /* in zephyr/dts/riscv/telink/telink_b91.dtsi:52 */
+			#io-channel-cells = < 0x1 >;   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:53 */
+			vref-internal-mv = < 0x4b0 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:192 */
+			sample-freq = < 0x17700 >;     /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:193 */
+			status = "okay";               /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:194 */
+		};
+
+		/* node '/soc/memory@80000' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:57 */
+		ram_dlm: memory@80000 {
+			compatible = "mmio-sram";  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:58 */
+			reg = < 0x80000 0x20000 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:92 */
+		};
+
+		/* node '/soc/trng@80101800' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:61 */
+		trng0: trng@80101800 {
+			compatible = "telink,b91-trng"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:62 */
+			reg = < 0x80101800 0x20 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:63 */
+			status = "okay";                /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:156 */
+		};
+
+		/* node '/soc/spi@80140040' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:67 */
+		pspi: spi@80140040 {
+			compatible = "telink,b91-spi";                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:68 */
+			reg = < 0x80140040 0x40 >;                                                           /* in zephyr/dts/riscv/telink/telink_b91.dtsi:69 */
+			peripheral-id = "PSPI_MODULE";                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:70 */
+			cs1-pin = "0";                                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:72 */
+			cs2-pin = "0";                                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:73 */
+			#address-cells = < 0x1 >;                                                            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:74 */
+			#size-cells = < 0x0 >;                                                               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:75 */
+			cs0-pin = "PSPI_CSN_PC4";                                                            /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:171 */
+			pinctrl-0 = < &pspi_clk_pc5_default &pspi_miso_pc6_default &pspi_mosi_pc7_default >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:172 */
+			pinctrl-names = "default";                                                           /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:173 */
+			status = "okay";                                                                     /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:174 */
+		};
+
+		/* node '/soc/serial@80140080' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:79 */
+		uart0: serial@80140080 {
+			compatible = "telink,b91-uart";                              /* in zephyr/dts/riscv/telink/telink_b91.dtsi:80 */
+			reg = < 0x80140080 0x40 >;                                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:81 */
+			interrupts = < 0x13 0x1 >;                                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:82 */
+			interrupt-parent = < &plic0 >;                               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:83 */
+			current-speed = < 0x1c200 >;                                 /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:149 */
+			pinctrl-0 = < &uart0_tx_pb2_default &uart0_rx_pb3_default >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:150 */
+			pinctrl-names = "default";                                   /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:151 */
+			status = "okay";                                             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:152 */
+		};
+
+		/* node '/soc/serial@801400c0' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:87 */
+		uart1: serial@801400c0 {
+			compatible = "telink,b91-uart"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:88 */
+			reg = < 0x801400c0 0x40 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:89 */
+			interrupts = < 0x12 0x1 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:90 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:91 */
+			status = "disabled";            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:92 */
+		};
+
+		/* node '/soc/flash-controller@80140100' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:95 */
+		flash_mspi: flash-controller@80140100 {
+			compatible = "telink,b91-flash-controller"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:96 */
+			reg = < 0x80140100 0x40 >;                  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:97 */
+			#address-cells = < 0x1 >;                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:99 */
+			#size-cells = < 0x1 >;                      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:100 */
+
+			/* node '/soc/flash-controller@80140100/flash@20000000' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:102 */
+			flash: flash@20000000 {
+				compatible = "soc-nv-flash";          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:103 */
+				write-block-size = < 0x1 >;           /* in zephyr/dts/riscv/telink/telink_b91.dtsi:104 */
+				reg = < 0x20000000 0x100000 >;        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:96 */
+				ranges = < 0x0 0x20000000 0x100000 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:97 */
+				#address-cells = < 0x1 >;             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:98 */
+				#size-cells = < 0x1 >;                /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:99 */
+
+				/* node '/soc/flash-controller@80140100/flash@20000000/partitions' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:101 */
+				partitions {
+					ranges;                   /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:102 */
+					#address-cells = < 0x1 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:103 */
+					#size-cells = < 0x1 >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:104 */
+
+					/* node '/soc/flash-controller@80140100/flash@20000000/partitions/partition@0' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:106 */
+					boot_partition: partition@0 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:107 */
+						reg = < 0x0 0x10000 >;                  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:108 */
+						label = "mcuboot";                      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:109 */
+					};
+
+					/* node '/soc/flash-controller@80140100/flash@20000000/partitions/partition@10000' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:112 */
+					slot0_partition: partition@10000 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:113 */
+						reg = < 0x10000 0x70000 >;              /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:114 */
+						label = "image-0";                      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:115 */
+					};
+
+					/* node '/soc/flash-controller@80140100/flash@20000000/partitions/partition@80000' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:118 */
+					slot1_partition: partition@80000 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:119 */
+						reg = < 0x80000 0x70000 >;              /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:120 */
+						label = "image-1";                      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:121 */
+					};
+
+					/* node '/soc/flash-controller@80140100/flash@20000000/partitions/partition@f0000' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:124 */
+					scratch_partition: partition@f0000 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:125 */
+						reg = < 0xf0000 0x4000 >;               /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:126 */
+						label = "image-scratch";                /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:127 */
+					};
+
+					/* node '/soc/flash-controller@80140100/flash@20000000/partitions/partition@f4000' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:130 */
+					storage_partition: partition@f4000 {
+						compatible = "zephyr,mapped-partition"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:131 */
+						reg = < 0xf4000 0xb000 >;               /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:132 */
+						label = "storage";                      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:133 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/power@80140180' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:108 */
+		power: power@80140180 {
+			compatible = "telink,b91-power";               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:109 */
+			reg = < 0x80140180 0x40 >;                     /* in zephyr/dts/riscv/telink/telink_b91.dtsi:110 */
+			power-mode = "LDO_1P4_LDO_1P8";                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:111 */
+			vbat-type = "VBAT_MAX_VALUE_GREATER_THAN_3V6"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:112 */
+			status = "okay";                               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:113 */
+		};
+
+		/* node '/soc/i2c@80140280' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:116 */
+		i2c: i2c@80140280 {
+			compatible = "telink,b91-i2c";                             /* in zephyr/dts/riscv/telink/telink_b91.dtsi:117 */
+			reg = < 0x80140280 0x40 >;                                 /* in zephyr/dts/riscv/telink/telink_b91.dtsi:118 */
+			#address-cells = < 0x1 >;                                  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:119 */
+			#size-cells = < 0x0 >;                                     /* in zephyr/dts/riscv/telink/telink_b91.dtsi:120 */
+			clock-frequency = < 0x61a80 >;                             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:185 */
+			pinctrl-0 = < &i2c_scl_pe1_default &i2c_sda_pe3_default >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:186 */
+			pinctrl-names = "default";                                 /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:187 */
+			status = "okay";                                           /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:188 */
+		};
+
+		/* node '/soc/gpio@80140300' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:125 */
+		gpioa: gpio@80140300 {
+			compatible = "telink,b91-gpio"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:126 */
+			reg = < 0x80140300 0x8 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:127 */
+			gpio-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:128 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:129 */
+			interrupts = < 0x19 0x1 >,
+			             < 0x1a 0x1 >,
+			             < 0x1b 0x1 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:130 */
+			#gpio-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:131 */
+			status = "disabled";            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:132 */
+		};
+
+		/* node '/soc/gpio@80140308' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:135 */
+		gpiob: gpio@80140308 {
+			compatible = "telink,b91-gpio"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:136 */
+			reg = < 0x80140308 0x8 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:137 */
+			gpio-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:138 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:139 */
+			interrupts = < 0x19 0x1 >,
+			             < 0x1a 0x1 >,
+			             < 0x1b 0x1 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:140 */
+			#gpio-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:141 */
+			status = "okay";                /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:140 */
+			phandle = < 0xf >;              /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:32 */
+		};
+
+		/* node '/soc/gpio@80140310' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:145 */
+		gpioc: gpio@80140310 {
+			compatible = "telink,b91-gpio"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:146 */
+			reg = < 0x80140310 0x8 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:147 */
+			gpio-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:148 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:149 */
+			#gpio-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:151 */
+			interrupts = < 0x19 0x1 >;      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:144 */
+			status = "okay";                /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:145 */
+			phandle = < 0x11 >;             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:66 */
+		};
+
+		/* node '/soc/gpio@80140318' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:155 */
+		gpiod: gpio@80140318 {
+			compatible = "telink,b91-gpio"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:156 */
+			reg = < 0x80140318 0x8 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:157 */
+			gpio-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:158 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:159 */
+			interrupts = < 0x19 0x1 >,
+			             < 0x1a 0x1 >,
+			             < 0x1b 0x1 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:160 */
+			#gpio-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:161 */
+			status = "disabled";            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:162 */
+		};
+
+		/* node '/soc/gpio@80140320' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:165 */
+		gpioe: gpio@80140320 {
+			compatible = "telink,b91-gpio"; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:166 */
+			reg = < 0x80140320 0x8 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:167 */
+			gpio-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:168 */
+			interrupt-parent = < &plic0 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:169 */
+			interrupts = < 0x19 0x1 >,
+			             < 0x1a 0x1 >,
+			             < 0x1b 0x1 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:170 */
+			#gpio-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:171 */
+			status = "disabled";            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:172 */
+		};
+
+		/* node '/soc/pinctrl@80140330' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:175 */
+		pinctrl: pinctrl@80140330 {
+			compatible = "telink,b91-pinctrl";                 /* in zephyr/dts/riscv/telink/telink_b91.dtsi:176 */
+			reg = < 0x80140330 0x28 0x80140306 0x28 0xe 0xc >; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:177 */
+			reg-names = "pin_mux",
+			            "gpio_en",
+			            "pull_up_en";                          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:180 */
+			status = "okay";                                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:183 */
+			pad-mul-sel = < 0x1 >;                             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:13 */
+
+			/* node '/soc/pinctrl@80140330/uart0_tx_pb2_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:17 */
+			uart0_tx_pb2_default: uart0_tx_pb2_default {
+				pinmux = < 0x20104 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:18 */
+				phandle = < 0x5 >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:150 */
+			};
+
+			/* node '/soc/pinctrl@80140330/uart0_rx_pb3_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:21 */
+			uart0_rx_pb3_default: uart0_rx_pb3_default {
+				pinmux = < 0x20108 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:22 */
+				phandle = < 0x6 >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:150 */
+			};
+
+			/* node '/soc/pinctrl@80140330/uart1_tx_pc6_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:27 */
+			uart1_tx_pc6_default: uart1_tx_pc6_default {
+				pinmux = < 0x20240 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:28 */
+			};
+
+			/* node '/soc/pinctrl@80140330/uart1_rx_pc7_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:31 */
+			uart1_rx_pc7_default: uart1_rx_pc7_default {
+				pinmux = < 0x20280 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:32 */
+			};
+
+			/* node '/soc/pinctrl@80140330/pwm_ch0_pb4_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:37 */
+			pwm_ch0_pb4_default: pwm_ch0_pb4_default {
+				pinmux = < 0x10110 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:38 */
+				phandle = < 0x9 >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:165 */
+			};
+
+			/* node '/soc/pinctrl@80140330/pspi_clk_pc5_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:43 */
+			pspi_clk_pc5_default: pspi_clk_pc5_default {
+				pinmux = < 0x220 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:44 */
+				phandle = < 0x1 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:172 */
+			};
+
+			/* node '/soc/pinctrl@80140330/pspi_mosi_pc7_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:47 */
+			pspi_mosi_pc7_default: pspi_mosi_pc7_default {
+				pinmux = < 0x280 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:48 */
+				phandle = < 0x3 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:172 */
+			};
+
+			/* node '/soc/pinctrl@80140330/pspi_miso_pc6_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:51 */
+			pspi_miso_pc6_default: pspi_miso_pc6_default {
+				pinmux = < 0x240 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:52 */
+				phandle = < 0x2 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:172 */
+			};
+
+			/* node '/soc/pinctrl@80140330/hspi_clk_pa2_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:57 */
+			hspi_clk_pa2_default: hspi_clk_pa2_default {
+				pinmux = < 0x20004 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:58 */
+				phandle = < 0xa >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:179 */
+			};
+
+			/* node '/soc/pinctrl@80140330/hspi_mosi_pa4_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:61 */
+			hspi_mosi_pa4_default: hspi_mosi_pa4_default {
+				pinmux = < 0x20010 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:62 */
+				phandle = < 0xc >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:179 */
+			};
+
+			/* node '/soc/pinctrl@80140330/hspi_miso_pa3_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:65 */
+			hspi_miso_pa3_default: hspi_miso_pa3_default {
+				pinmux = < 0x20008 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:66 */
+				phandle = < 0xb >;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:179 */
+			};
+
+			/* node '/soc/pinctrl@80140330/i2c_scl_pe1_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:71 */
+			i2c_scl_pe1_default: i2c_scl_pe1_default {
+				pinmux = < 0x402 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:72 */
+				phandle = < 0x7 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:186 */
+			};
+
+			/* node '/soc/pinctrl@80140330/i2c_sda_pe3_default' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:75 */
+			i2c_sda_pe3_default: i2c_sda_pe3_default {
+				pinmux = < 0x408 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d-pinctrl.dtsi:76 */
+				phandle = < 0x8 >;  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:186 */
+			};
+		};
+
+		/* node '/soc/pwm@80140400' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:186 */
+		pwm0: pwm@80140400 {
+			compatible = "telink,b91-pwm";        /* in zephyr/dts/riscv/telink/telink_b91.dtsi:187 */
+			reg = < 0x80140400 0x80 >;            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:188 */
+			channels = < 0x6 >;                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:189 */
+			#pwm-cells = < 0x3 >;                 /* in zephyr/dts/riscv/telink/telink_b91.dtsi:190 */
+			clock-frequency = < 0x16e36 >;        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:164 */
+			pinctrl-0 = < &pwm_ch0_pb4_default >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:165 */
+			pinctrl-names = "default";            /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:166 */
+			status = "okay";                      /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:167 */
+			phandle = < 0x10 >;                   /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:56 */
+		};
+
+		/* node '/soc/ieee802154@80140800' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:194 */
+		ieee802154: ieee802154@80140800 {
+			compatible = "telink,b91-zb";  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:195 */
+			reg = < 0x80140800 0x800 >;    /* in zephyr/dts/riscv/telink/telink_b91.dtsi:196 */
+			interrupt-parent = < &plic0 >; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:197 */
+			interrupts = < 0xf 0x2 >;      /* in zephyr/dts/riscv/telink/telink_b91.dtsi:198 */
+			status = "okay";               /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:160 */
+		};
+
+		/* node '/soc/spi@81ffffc0' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:202 */
+		hspi: spi@81ffffc0 {
+			compatible = "telink,b91-spi";                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:203 */
+			reg = < 0x81ffffc0 0x40 >;                                                           /* in zephyr/dts/riscv/telink/telink_b91.dtsi:204 */
+			peripheral-id = "HSPI_MODULE";                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:205 */
+			cs1-pin = "0";                                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:207 */
+			cs2-pin = "0";                                                                       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:208 */
+			#address-cells = < 0x1 >;                                                            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:209 */
+			#size-cells = < 0x0 >;                                                               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:210 */
+			cs0-pin = "HSPI_CSN_PA1";                                                            /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:178 */
+			pinctrl-0 = < &hspi_clk_pa2_default &hspi_miso_pa3_default &hspi_mosi_pa4_default >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:179 */
+			pinctrl-names = "default";                                                           /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:180 */
+			status = "okay";                                                                     /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:181 */
+		};
+
+		/* node '/soc/interrupt-controller@e4000000' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:214 */
+		plic0: interrupt-controller@e4000000 {
+			compatible = "sifive,plic-1.0.0";    /* in zephyr/dts/riscv/telink/telink_b91.dtsi:215 */
+			reg = < 0xe4000000 0x210000 >;       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:216 */
+			#address-cells = < 0x0 >;            /* in zephyr/dts/riscv/telink/telink_b91.dtsi:217 */
+			#interrupt-cells = < 0x2 >;          /* in zephyr/dts/riscv/telink/telink_b91.dtsi:218 */
+			interrupt-controller;                /* in zephyr/dts/riscv/telink/telink_b91.dtsi:219 */
+			interrupts-extended = < &hlic 0xb >; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:220 */
+			interrupt-parent = < &cpu0 >;        /* in zephyr/dts/riscv/telink/telink_b91.dtsi:221 */
+			riscv,max-priority = < 0x3 >;        /* in zephyr/dts/riscv/telink/telink_b91.dtsi:222 */
+			riscv,ndev = < 0x3f >;               /* in zephyr/dts/riscv/telink/telink_b91.dtsi:223 */
+			phandle = < 0x4 >;                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:83 */
+		};
+
+		/* node '/soc/timer@e6000000' defined in zephyr/dts/riscv/telink/telink_b91.dtsi:226 */
+		mtimer: timer@e6000000 {
+			compatible = "riscv,machine-timer";       /* in zephyr/dts/riscv/telink/telink_b91.dtsi:227 */
+			reg = < 0xe6000000 0x8 0xe6000008 0x8 >;  /* in zephyr/dts/riscv/telink/telink_b91.dtsi:228 */
+			reg-names = "mtime",
+			            "mtimecmp";                   /* in zephyr/dts/riscv/telink/telink_b91.dtsi:229 */
+			interrupts-extended = < &plic0 0x7 0x0 >; /* in zephyr/dts/riscv/telink/telink_b91.dtsi:230 */
+		};
+	};
+
+	/* node '/aliases' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:18 */
+	aliases {
+		led0 = &led_blue;         /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:19 */
+		led1 = &led_green;        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:20 */
+		led2 = &led_white;        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:21 */
+		led3 = &led_red;          /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:22 */
+		sw0 = &key_1;             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:23 */
+		pwm-led0 = &pwm_led_blue; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:24 */
+		pwm-0 = &pwm0;            /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:25 */
+	};
+
+	/* node '/leds' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:28 */
+	leds {
+		compatible = "gpio-leds"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:29 */
+
+		/* node '/leds/led_0' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:31 */
+		led_blue: led_0 {
+			gpios = < &gpiob 0x4 0x0 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:32 */
+			label = "LED Blue";         /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:33 */
+		};
+
+		/* node '/leds/led_1' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:36 */
+		led_green: led_1 {
+			gpios = < &gpiob 0x5 0x0 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:37 */
+			label = "LED Green";        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:38 */
+		};
+
+		/* node '/leds/led_2' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:41 */
+		led_white: led_2 {
+			gpios = < &gpiob 0x6 0x0 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:42 */
+			label = "LED White";        /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:43 */
+		};
+
+		/* node '/leds/led_3' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:46 */
+		led_red: led_3 {
+			gpios = < &gpiob 0x7 0x0 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:47 */
+			label = "LED Red";          /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:48 */
+		};
+	};
+
+	/* node '/pwm_leds' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:52 */
+	pwm_leds {
+		compatible = "pwm-leds"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:53 */
+
+		/* node '/pwm_leds/pwm_led_0' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:55 */
+		pwm_led_blue: pwm_led_0 {
+			pwms = < &pwm0 0x0 0x1312d00 0x0 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:56 */
+			label = "PWM LED Blue";             /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:57 */
+		};
+	};
+
+	/* node '/keys' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:61 */
+	keys {
+		compatible = "gpio-keys"; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:62 */
+
+		/* node '/keys/button_1' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:64 */
+		key_1: button_1 {
+			label = "User KEY1";         /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:65 */
+			gpios = < &gpioc 0x2 0x20 >; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:66 */
+			zephyr,code = < 0xb >;       /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:67 */
+		};
+	};
+
+	/* node '/chosen' defined in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:71 */
+	chosen {
+		zephyr,console = &uart0;                  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:72 */
+		zephyr,shell-uart = &uart0;               /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:73 */
+		zephyr,sram = &ram_dlm;                   /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:74 */
+		zephyr,flash = &flash;                    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:75 */
+		zephyr,flash-controller = &flash_mspi;    /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:76 */
+		zephyr,entropy = &trng0;                  /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:77 */
+		zephyr,code-partition = &slot0_partition; /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:78 */
+		zephyr,ieee802154 = &ieee802154;          /* in zephyr/boards/telink/tlsr9518adk80d/tlsr9518adk80d.dts:79 */
+	};
+};

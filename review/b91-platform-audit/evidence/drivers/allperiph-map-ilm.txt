@@ -1,0 +1,20 @@
+5727:aes_data        0x00000000        0x0 load address 0x20006ff4
+5729: *(SORT_BY_ALIGNMENT(.aes_data))
+5730: *(SORT_BY_ALIGNMENT(.aes_data.*))
+5732:                0x00000000                        PROVIDE (_AES_DATA_VMA_START = ADDR (aes_data))
+5734:retention_data  0x00000000       0x67 load address 0x20006ff4
+5736: *(SORT_BY_ALIGNMENT(.retention_data))
+5737: .retention_data
+5753: .retention_data
+5757: .retention_data
+5760: .retention_data
+5763: *(SORT_BY_ALIGNMENT(.retention_data.*))
+5765:                0x00000000                        PROVIDE (_RETENTION_DATA_VMA_START = ADDR (retention_data))
+5766:                0x20006ff4                        PROVIDE (_RETENTION_DATA_LMA_START = LOADADDR (retention_data))
+5768:ram_code        0x00000068     0x185c load address 0x2000705c
+5770: *(SORT_BY_ALIGNMENT(.ram_code))
+5771: .ram_code      0x00000068      0x302 zephyr/drivers/spi/libdrivers__spi.a(spi_b91.c.obj)
+5776: .ram_code      0x0000036a      0x7a2 modules/hal_telink/tlsr9/lib..__modules__hal__telink__tlsr9.a(pm.c.obj)
+5787: .ram_code      0x00000b0c      0x314 modules/hal_telink/tlsr9/lib..__modules__hal__telink__tlsr9.a(clock.c.obj)
+5792: .ram_code      0x00000e20      0x292 modules/hal_telink/tlsr9/lib..__modules__hal__telink__tlsr9.a(analog.c.obj)
+5797: .ram_code      0x000010b2      0x75c modules/hal_telink/tlsr9/lib..__modules__hal__telink__tlsr9.a(flash.c.obj)

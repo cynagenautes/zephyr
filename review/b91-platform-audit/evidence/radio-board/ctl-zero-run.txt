@@ -1,0 +1,21 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+-- west build: running target run
+[0/1] To exit from QEMU enter: 'CTRL+a, x'[QEMU] CPU: rv32i,i=on,m=on,a=on,f=on,d=on,c=on,zicsr=on,zifencei=on,zicntr=on,zkr=on,pmp=on,u=on
+qemu-system-riscv32: warning: No satp mode set. Defaulting to 'bare'
+[m[1B[9D[00:00:00.000,000] [1;31m<err> os: Spurious interrupt detected! cause: 11[0m
+[00:00:00.000,000] [1;31m<err> intc_plic: PLIC interrupt line causing the IRQ: 10 (0x8000f65c)[0m
+[00:00:00.000,000] [1;31m<err> os: [0m
+[00:00:00.000,000] [1;31m<err> os:  mcause: 11, Environment call from M-mode[0m
+[00:00:00.000,000] [1;31m<err> os:   mtval: 0[0m
+[00:00:00.000,000] [1;31m<err> os: call trace:[0m
+[00:00:00.000,000] [1;31m<err> os:       0: sp: 80018730 ra: 8000bbb2[0m
+[00:00:00.000,000] [1;31m<err> os:       1: sp: 80018780 ra: 8000bd76[0m
+[00:00:00.000,000] [1;31m<err> os:       2: sp: 800187a0 ra: 8000b5ee[0m
+[00:00:00.000,000] [1;31m<err> os:       3: sp: 800187d0 ra: 8000b910[0m
+[00:00:00.000,000] [1;31m<err> os:       4: sp: 800187e0 ra: 8000c628[0m
+[00:00:00.000,000] [1;31m<err> os: [0m
+[00:00:00.000,000] [1;31m<err> os: >>> ZEPHYR FATAL ERROR 1: Unhandled interrupt on CPU 0[0m
+[00:00:00.000,000] [1;31m<err> os: Current thread: 0x80016758 (shell_uart)[0m
+[00:00:00.010,000] [1;31m<err> os: Halting system[0m
+qemu-system-riscv32: terminating on signal 15 from pid 11389 (timeout)
+ninja: build stopped: interrupted by user.

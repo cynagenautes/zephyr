@@ -1,0 +1,84 @@
+200019bc <flash_b91_erase>:
+200019bc:	ca61                	beqz	a2,20001a8c <flash_b91_erase+0xd0>
+200019be:	7179                	addi	sp,sp,-48
+200019c0:	d422                	sw	s0,40(sp)
+200019c2:	d606                	sw	ra,44(sp)
+200019c4:	d226                	sw	s1,36(sp)
+200019c6:	d04a                	sw	s2,32(sp)
+200019c8:	ce4e                	sw	s3,28(sp)
+200019ca:	cc52                	sw	s4,24(sp)
+200019cc:	ca56                	sw	s5,20(sp)
+200019ce:	c85a                	sw	s6,16(sp)
+200019d0:	c65e                	sw	s7,12(sp)
+200019d2:	842e                	mv	s0,a1
+200019d4:	57a9                	li	a5,-22
+200019d6:	0605c163          	bltz	a1,20001a38 <flash_b91_erase+0x7c>
+200019da:	00c58733          	add	a4,a1,a2
+200019de:	001006b7          	lui	a3,0x100
+200019e2:	84b2                	mv	s1,a2
+200019e4:	04e6ea63          	bltu	a3,a4,20001a38 <flash_b91_erase+0x7c>
+200019e8:	00c5e733          	or	a4,a1,a2
+200019ec:	0ff77713          	zext.b	a4,a4
+200019f0:	e721                	bnez	a4,20001a38 <flash_b91_erase+0x7c>
+200019f2:	01052903          	lw	s2,16(a0)
+200019f6:	4581                	li	a1,0
+200019f8:	4601                	li	a2,0
+200019fa:	854a                	mv	a0,s2
+200019fc:	55d020ef          	jal	20004758 <z_impl_k_sem_take>
+20001a00:	57cd                	li	a5,-13
+20001a02:	e91d                	bnez	a0,20001a38 <flash_b91_erase+0x7c>
+20001a04:	80a1                	srli	s1,s1,0x8
+20001a06:	0ff00993          	li	s3,255
+20001a0a:	6a05                	lui	s4,0x1
+20001a0c:	6aa1                	lui	s5,0x8
+20001a0e:	07f00b13          	li	s6,127
+20001a12:	4bbd                	li	s7,15
+20001a14:	0299fe63          	bgeu	s3,s1,20001a50 <flash_b91_erase+0x94>
+20001a18:	01041793          	slli	a5,s0,0x10
+20001a1c:	83c1                	srli	a5,a5,0x10
+20001a1e:	eb9d                	bnez	a5,20001a54 <flash_b91_erase+0x98>
+20001a20:	8522                	mv	a0,s0
+20001a22:	93dfe0ef          	jal	2000035e <flash_erase_64kblock>
+20001a26:	67c1                	lui	a5,0x10
+20001a28:	f0048493          	addi	s1,s1,-256
+20001a2c:	943e                	add	s0,s0,a5
+20001a2e:	f0fd                	bnez	s1,20001a14 <flash_b91_erase+0x58>
+20001a30:	854a                	mv	a0,s2
+20001a32:	4b7020ef          	jal	200046e8 <z_impl_k_sem_give>
+20001a36:	4781                	li	a5,0
+20001a38:	50b2                	lw	ra,44(sp)
+20001a3a:	5422                	lw	s0,40(sp)
+20001a3c:	5492                	lw	s1,36(sp)
+20001a3e:	5902                	lw	s2,32(sp)
+20001a40:	49f2                	lw	s3,28(sp)
+20001a42:	4a62                	lw	s4,24(sp)
+20001a44:	4ad2                	lw	s5,20(sp)
+20001a46:	4b42                	lw	s6,16(sp)
+20001a48:	4bb2                	lw	s7,12(sp)
+20001a4a:	853e                	mv	a0,a5
+20001a4c:	6145                	addi	sp,sp,48
+20001a4e:	8082                	ret
+20001a50:	009b7c63          	bgeu	s6,s1,20001a68 <flash_b91_erase+0xac>
+20001a54:	01141793          	slli	a5,s0,0x11
+20001a58:	eb91                	bnez	a5,20001a6c <flash_b91_erase+0xb0>
+20001a5a:	8522                	mv	a0,s0
+20001a5c:	8e9fe0ef          	jal	20000344 <flash_erase_32kblock>
+20001a60:	f8048493          	addi	s1,s1,-128
+20001a64:	9456                	add	s0,s0,s5
+20001a66:	b7e1                	j	20001a2e <flash_b91_erase+0x72>
+20001a68:	009bfb63          	bgeu	s7,s1,20001a7e <flash_b91_erase+0xc2>
+20001a6c:	01441793          	slli	a5,s0,0x14
+20001a70:	e799                	bnez	a5,20001a7e <flash_b91_erase+0xc2>
+20001a72:	8522                	mv	a0,s0
+20001a74:	813fe0ef          	jal	20000286 <flash_erase_sector>
+20001a78:	14c1                	addi	s1,s1,-16
+20001a7a:	9452                	add	s0,s0,s4
+20001a7c:	bf4d                	j	20001a2e <flash_b91_erase+0x72>
+20001a7e:	8522                	mv	a0,s0
+20001a80:	8abfe0ef          	jal	2000032a <flash_erase_page>
+20001a84:	14fd                	addi	s1,s1,-1
+20001a86:	10040413          	addi	s0,s0,256
+20001a8a:	b755                	j	20001a2e <flash_b91_erase+0x72>
+20001a8c:	4781                	li	a5,0
+20001a8e:	853e                	mv	a0,a5
+20001a90:	8082                	ret

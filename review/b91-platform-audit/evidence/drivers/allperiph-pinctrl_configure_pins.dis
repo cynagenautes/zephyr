@@ -1,0 +1,131 @@
+2000237a <pinctrl_configure_pins>:
+2000237a:	7139                	addi	sp,sp,-64
+2000237c:	058a                	slli	a1,a1,0x2
+2000237e:	d84a                	sw	s2,48(sp)
+20002380:	d64e                	sw	s3,44(sp)
+20002382:	d452                	sw	s4,40(sp)
+20002384:	d256                	sw	s5,36(sp)
+20002386:	d05a                	sw	s6,32(sp)
+20002388:	ce5e                	sw	s7,28(sp)
+2000238a:	cc62                	sw	s8,24(sp)
+2000238c:	ca66                	sw	s9,20(sp)
+2000238e:	c86a                	sw	s10,16(sp)
+20002390:	de06                	sw	ra,60(sp)
+20002392:	dc22                	sw	s0,56(sp)
+20002394:	da26                	sw	s1,52(sp)
+20002396:	c66e                	sw	s11,12(sp)
+20002398:	892a                	mv	s2,a0
+2000239a:	00b509b3          	add	s3,a0,a1
+2000239e:	4b41                	li	s6,16
+200023a0:	04000b93          	li	s7,64
+200023a4:	08000c13          	li	s8,128
+200023a8:	02000c93          	li	s9,32
+200023ac:	4a11                	li	s4,4
+200023ae:	4d21                	li	s10,8
+200023b0:	4a85                	li	s5,1
+200023b2:	03299263          	bne	s3,s2,200023d6 <pinctrl_configure_pins+0x5c>
+200023b6:	4501                	li	a0,0
+200023b8:	50f2                	lw	ra,60(sp)
+200023ba:	5462                	lw	s0,56(sp)
+200023bc:	54d2                	lw	s1,52(sp)
+200023be:	5942                	lw	s2,48(sp)
+200023c0:	59b2                	lw	s3,44(sp)
+200023c2:	5a22                	lw	s4,40(sp)
+200023c4:	5a92                	lw	s5,36(sp)
+200023c6:	5b02                	lw	s6,32(sp)
+200023c8:	4bf2                	lw	s7,28(sp)
+200023ca:	4c62                	lw	s8,24(sp)
+200023cc:	4cd2                	lw	s9,20(sp)
+200023ce:	4d42                	lw	s10,16(sp)
+200023d0:	4db2                	lw	s11,12(sp)
+200023d2:	6121                	addi	sp,sp,64
+200023d4:	8082                	ret
+200023d6:	00092703          	lw	a4,0(s2)
+200023da:	01071813          	slli	a6,a4,0x10
+200023de:	01085813          	srli	a6,a6,0x10
+200023e2:	00885693          	srli	a3,a6,0x8
+200023e6:	0f077513          	andi	a0,a4,240
+200023ea:	00768413          	addi	s0,a3,7
+200023ee:	00a03533          	snez	a0,a0
+200023f2:	0406                	slli	s0,s0,0x1
+200023f4:	01375613          	srli	a2,a4,0x13
+200023f8:	942a                	add	s0,s0,a0
+200023fa:	0ff77793          	zext.b	a5,a4
+200023fe:	8a0d                	andi	a2,a2,3
+20002400:	0ff47413          	zext.b	s0,s0
+20002404:	09678563          	beq	a5,s6,2000248e <pinctrl_configure_pins+0x114>
+20002408:	02fb6163          	bltu	s6,a5,2000242a <pinctrl_configure_pins+0xb0>
+2000240c:	09478363          	beq	a5,s4,20002492 <pinctrl_configure_pins+0x118>
+20002410:	00fa6963          	bltu	s4,a5,20002422 <pinctrl_configure_pins+0xa8>
+20002414:	07578d63          	beq	a5,s5,2000248e <pinctrl_configure_pins+0x114>
+20002418:	4589                	li	a1,2
+2000241a:	00b78f63          	beq	a5,a1,20002438 <pinctrl_configure_pins+0xbe>
+2000241e:	5529                	li	a0,-22
+20002420:	bf61                	j	200023b8 <pinctrl_configure_pins+0x3e>
+20002422:	ffa79ee3          	bne	a5,s10,2000241e <pinctrl_configure_pins+0xa4>
+20002426:	4799                	li	a5,6
+20002428:	a801                	j	20002438 <pinctrl_configure_pins+0xbe>
+2000242a:	07778463          	beq	a5,s7,20002492 <pinctrl_configure_pins+0x118>
+2000242e:	ff878ce3          	beq	a5,s8,20002426 <pinctrl_configure_pins+0xac>
+20002432:	ff9796e3          	bne	a5,s9,2000241e <pinctrl_configure_pins+0xa4>
+20002436:	4789                	li	a5,2
+20002438:	00178493          	addi	s1,a5,1
+2000243c:	00fa95b3          	sll	a1,s5,a5
+20002440:	009a94b3          	sll	s1,s5,s1
+20002444:	801408b7          	lui	a7,0x80140
+20002448:	8ccd                	or	s1,s1,a1
+2000244a:	30688893          	addi	a7,a7,774 # 80140306 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140307>
+2000244e:	00369593          	slli	a1,a3,0x3
+20002452:	95c6                	add	a1,a1,a7
+20002454:	0005c883          	lbu	a7,0(a1)
+20002458:	8341                	srli	a4,a4,0x10
+2000245a:	fff84813          	not	a6,a6
+2000245e:	8b0d                	andi	a4,a4,3
+20002460:	00f71733          	sll	a4,a4,a5
+20002464:	0108f833          	and	a6,a7,a6
+20002468:	fff4c493          	not	s1,s1
+2000246c:	01058023          	sb	a6,0(a1)
+20002470:	0ff77593          	zext.b	a1,a4
+20002474:	470d                	li	a4,3
+20002476:	0ff4f493          	zext.b	s1,s1
+2000247a:	00d76e63          	bltu	a4,a3,20002496 <pinctrl_configure_pins+0x11c>
+2000247e:	400a0737          	lui	a4,0x400a0
+20002482:	19870713          	addi	a4,a4,408 # 400a0198 <_RAMCODE_LMA_START+0x2009913c>
+20002486:	9736                	add	a4,a4,a3
+20002488:	0706                	slli	a4,a4,0x1
+2000248a:	4681                	li	a3,0
+2000248c:	a005                	j	200024ac <pinctrl_configure_pins+0x132>
+2000248e:	4781                	li	a5,0
+20002490:	b765                	j	20002438 <pinctrl_configure_pins+0xbe>
+20002492:	4791                	li	a5,4
+20002494:	b755                	j	20002438 <pinctrl_configure_pins+0xbe>
+20002496:	05468763          	beq	a3,s4,200024e4 <pinctrl_configure_pins+0x16a>
+2000249a:	4715                	li	a4,5
+2000249c:	04e69963          	bne	a3,a4,200024ee <pinctrl_configure_pins+0x174>
+200024a0:	80140737          	lui	a4,0x80140
+200024a4:	33070713          	addi	a4,a4,816 # 80140330 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140331>
+200024a8:	02600693          	li	a3,38
+200024ac:	96ba                	add	a3,a3,a4
+200024ae:	96aa                	add	a3,a3,a0
+200024b0:	0006c703          	lbu	a4,0(a3)
+200024b4:	8522                	mv	a0,s0
+200024b6:	00f61db3          	sll	s11,a2,a5
+200024ba:	8f65                	and	a4,a4,s1
+200024bc:	8f4d                	or	a4,a4,a1
+200024be:	00e68023          	sb	a4,0(a3)
+200024c2:	dffff097          	auipc	ra,0xdffff
+200024c6:	95e080e7          	jalr	-1698(ra) # e20 <analog_read_reg8>
+200024ca:	00a4f5b3          	and	a1,s1,a0
+200024ce:	01b5e5b3          	or	a1,a1,s11
+200024d2:	0ff5f593          	zext.b	a1,a1
+200024d6:	8522                	mv	a0,s0
+200024d8:	dffff097          	auipc	ra,0xdffff
+200024dc:	992080e7          	jalr	-1646(ra) # e6a <analog_write_reg8>
+200024e0:	0911                	addi	s2,s2,4
+200024e2:	bdc1                	j	200023b2 <pinctrl_configure_pins+0x38>
+200024e4:	80140737          	lui	a4,0x80140
+200024e8:	35070713          	addi	a4,a4,848 # 80140350 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140351>
+200024ec:	bf79                	j	2000248a <pinctrl_configure_pins+0x110>
+200024ee:	80140737          	lui	a4,0x80140
+200024f2:	33070713          	addi	a4,a4,816 # 80140330 <CONFIG_RISCV_MCAUSE_EXCEPTION_MASK+0x140331>
+200024f6:	bf51                	j	2000248a <pinctrl_configure_pins+0x110>

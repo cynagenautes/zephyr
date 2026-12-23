@@ -1,0 +1,121 @@
+00000000 ? _AES_DATA_VMA_END
+00000000 ? _AES_DATA_VMA_START
+00000000 D _RETENTION_DATA_VMA_START
+00000065 D _RETENTION_DATA_VMA_END
+00000066 T _RAMCODE_VMA_START
+00001358 T _RAMCODE_VMA_END
+200195c4 A _RETENTION_DATA_LMA_START
+2001962a A _RAMCODE_LMA_START
+00000000 ? _AES_DATA_VMA_END
+00000000 ? _AES_DATA_VMA_START
+00000000 D _RETENTION_DATA_VMA_START
+00000000 D pmcd
+00000000 B z_tls_current
+0000002c D g_pm_r_delay_cycle
+00000030 D g_pm_longsleep_early_wakeup_time_us
+00000038 D g_pm_early_wakeup_time_us
+00000040 D g_pm_multi_addr
+00000044 D g_pm_tick_update_en
+00000045 D g_pm_long_suspend
+00000048 D g_pm_tick_32k_cur
+0000004c D g_pm_tick_cur
+00000050 D g_pm_tick_32k_calib
+00000054 D g_pm_status_info
+00000058 D g_pm_vbat_v
+00000059 D g_pm_suspend_power_cfg
+0000005c D g_rnd_m_z
+00000060 D g_rnd_m_w
+00000064 D tl_24mrc_cal
+00000065 D _RETENTION_DATA_VMA_END
+00000066 T _RAMCODE_VMA_START
+00000068 t spi_b91_rx
+  [39] .last_section     PROGBITS        200195c0 0196fc 000004 00  WA  0   0  4
+  [40] aes_data          PROGBITS        00000000 3103b6 000000 00   W  0   0  1
+  [41] retention_data    PROGBITS        00000000 019700 000065 00  WA  0   0  4
+  [42] ram_code          PROGBITS        00000066 019766 0012f2 00  AX  0   0  2
+
+zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+20000028 <_ZERO_AES>:
+20000028:	000002b7          	lui	t0,0x0
+2000002c:	e0000397          	auipc	t2,0xe0000
+20000030:	fd438393          	addi	t2,t2,-44 # 0 <vfscanf>
+20000034:	e0000e17          	auipc	t3,0xe0000
+20000038:	fcce0e13          	addi	t3,t3,-52 # 0 <vfscanf>
+
+2000003c <_ZERO_AES_BEGIN>:
+2000003c:	01c3f663          	bgeu	t2,t3,20000048 <_RETENTION_DATA_INIT>
+20000040:	0053a023          	sw	t0,0(t2)
+20000044:	0391                	addi	t2,t2,4
+20000046:	bfdd                	j	2000003c <_ZERO_AES_BEGIN>
+
+20000048 <_RETENTION_DATA_INIT>:
+20000048:	00019317          	auipc	t1,0x19
+2000004c:	57c30313          	addi	t1,t1,1404 # 200195c4 <_RETENTION_DATA_LMA_START>
+20000050:	e0000397          	auipc	t2,0xe0000
+20000054:	fb038393          	addi	t2,t2,-80 # 0 <vfscanf>
+20000058:	e0000e17          	auipc	t3,0xe0000
+2000005c:	00de0e13          	addi	t3,t3,13 # 65 <_RETENTION_DATA_VMA_END>
+
+20000060 <_RETENTION_DATA_INIT_BEGIN>:
+20000060:	01c3f963          	bgeu	t2,t3,20000072 <_RAMCODE_INIT>
+20000064:	00032283          	lw	t0,0(t1)
+20000068:	0053a023          	sw	t0,0(t2)
+2000006c:	0311                	addi	t1,t1,4
+2000006e:	0391                	addi	t2,t2,4
+20000070:	bfc5                	j	20000060 <_RETENTION_DATA_INIT_BEGIN>
+
+20000072 <_RAMCODE_INIT>:
+20000072:	00019317          	auipc	t1,0x19
+20000076:	5b830313          	addi	t1,t1,1464 # 2001962a <_RAMCODE_LMA_START>
+2000007a:	e0000397          	auipc	t2,0xe0000
+2000007e:	fec38393          	addi	t2,t2,-20 # 66 <_RAMCODE_VMA_START>
+20000082:	e0001e17          	auipc	t3,0xe0001
+20000086:	2d6e0e13          	addi	t3,t3,726 # 1358 <_RAMCODE_VMA_END>
+
+2000008a <_RAMCODE_INIT_BEGIN>:
+2000008a:	01c3f963          	bgeu	t2,t3,2000009c <_START>
+2000008e:	00032283          	lw	t0,0(t1)
+20000092:	0053a023          	sw	t0,0(t2)
+20000096:	0311                	addi	t1,t1,4
+20000098:	0391                	addi	t2,t2,4
+2000009a:	bfc5                	j	2000008a <_RAMCODE_INIT_BEGIN>
+
+2000009c <_START>:
+2000009c:	0040006f          	j	200000a0 <__start>
+
+200000a0 <__start>:
+200000a0:	e0081197          	auipc	gp,0xe0081
+200000a4:	98818193          	addi	gp,gp,-1656 # 80a28 <rx_classes>
+200000a8:	00000297          	auipc	t0,0x0
+200000ac:	06028293          	addi	t0,t0,96 # 20000108 <_isr_wrapper>
+200000b0:	30529073          	csrw	mtvec,t0
+200000b4:	a011                	.insn	2, 0xa011
+	...
+
+Disassembly of section reset:
+
+200000b8 <__reset>:
+200000b8:	20100293          	li	t0,513
+200000bc:	7ca2a073          	csrs	0x7ca,t0
+200000c0:	6299                	lui	t0,0x6
+200000c2:	7ca2b073          	csrc	0x7ca,t0
+200000c6:	6289                	lui	t0,0x2
+200000c8:	40228293          	addi	t0,t0,1026 # 2402 <CONFIG_LOG_RATELIMIT_INTERVAL_MS+0x107a>
+200000cc:	7ca2a073          	csrs	0x7ca,t0
+200000d0:	fc0022f3          	csrr	t0,0xfc0
+200000d4:	000f8337          	lui	t1,0xf8
+200000d8:	0062f333          	and	t1,t0,t1
+200000dc:	00030463          	beqz	t1,200000e4 <__reset+0x2c>
+200000e0:	7c00f073          	csrci	0x7c0,1
+200000e4:	fc1022f3          	csrr	t0,0xfc1
+200000e8:	000f8337          	lui	t1,0xf8
+200000ec:	0062f333          	and	t1,t0,t1
+200000f0:	00030463          	beqz	t1,200000f8 <__reset+0x40>
+200000f4:	7c10f073          	csrci	0x7c1,1
+200000f8:	14000293          	li	t0,320
+200000fc:	7d02a073          	csrs	0x7d0,t0
+20000100:	4ad000ef          	jal	20000dac <__initialize>

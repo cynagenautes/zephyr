@@ -1,0 +1,110 @@
+# target 25a3404639c hello_world tlsr9518adk80d
+20001b4e <sys_clock_driver_init>:
+20001b4e:	6505                	lui	a0,0x1
+20001b50:	1141                	addi	sp,sp,-16
+20001b52:	4601                	li	a2,0
+20001b54:	4581                	li	a1,0
+20001b56:	80b50513          	addi	a0,a0,-2037 # 80b <clock_init+0x9>
+20001b5a:	c606                	sw	ra,12(sp)
+20001b5c:	a29fe0ef          	jal	20000584 <z_riscv_irq_priority_set>
+20001b60:	3795                	jal	20001ac4 <z_sys_clock_lpm_init>
+20001b62:	3795                	jal	20001ac6 <mtime>
+20001b64:	8115                	srli	a0,a0,0x5
+20001b66:	c589                	beqz	a1,20001b70 <sys_clock_driver_init+0x22>
+20001b68:	01b59793          	slli	a5,a1,0x1b
+20001b6c:	8d5d                	or	a0,a0,a5
+20001b6e:	8195                	srli	a1,a1,0x5
+20001b70:	82b1a623          	sw	a1,-2004(gp) # 8005c <timer_core_last_tick+0x4>
+20001b74:	01b55713          	srli	a4,a0,0x1b
+20001b78:	0596                	slli	a1,a1,0x5
+20001b7a:	82a1a423          	sw	a0,-2008(gp) # 80058 <timer_core_last_tick>
+20001b7e:	8dd9                	or	a1,a1,a4
+20001b80:	0516                	slli	a0,a0,0x5
+20001b82:	82b1aa23          	sw	a1,-1996(gp) # 80064 <timer_core_last_cycle+0x4>
+20001b86:	82a1a823          	sw	a0,-2000(gp) # 80060 <timer_core_last_cycle>
+20001b8a:	4681                	li	a3,0
+20001b8c:	4701                	li	a4,0
+20001b8e:	4505                	li	a0,1
+20001b90:	4581                	li	a1,0
+20001b92:	82d1a023          	sw	a3,-2016(gp) # 80050 <timer_core_last_elapsed>
+20001b96:	82e1a223          	sw	a4,-2012(gp) # 80054 <timer_core_last_elapsed+0x4>
+20001b9a:	3781                	jal	20001ada <timer_core_arm>
+20001b9c:	6505                	lui	a0,0x1
+20001b9e:	80b50513          	addi	a0,a0,-2037 # 80b <clock_init+0x9>
+20001ba2:	9c9fe0ef          	jal	2000056a <arch_irq_enable>
+20001ba6:	40b2                	lw	ra,12(sp)
+20001ba8:	4501                	li	a0,0
+20001baa:	0141                	addi	sp,sp,16
+20001bac:	8082                	ret
+
+Disassembly of section ram_code:
+2000056a <arch_irq_enable>:
+2000056a:	00855713          	srli	a4,a0,0x8
+2000056e:	0ff77713          	zext.b	a4,a4
+20000572:	e719                	bnez	a4,20000580 <arch_irq_enable+0x16>
+20000574:	4705                	li	a4,1
+20000576:	00a717b3          	sll	a5,a4,a0
+2000057a:	3047a073          	csrs	mie,a5
+2000057e:	8082                	ret
+20000580:	7260006f          	j	20000ca6 <riscv_plic_irq_enable>
+
+20000594 <soc_interrupt_init>:
+20000594:	300477f3          	csrrci	a5,mstatus,8
+20000598:	30405073          	csrwi	mie,0
+2000059c:	34405073          	csrwi	mip,0
+200005a0:	8082                	ret
+
+200000b8 <__reset>:
+200000b8:	20100293          	li	t0,513
+200000bc:	7ca2a073          	csrs	0x7ca,t0
+200000c0:	6299                	lui	t0,0x6
+200000c2:	7ca2b073          	csrc	0x7ca,t0
+200000c6:	6289                	lui	t0,0x2
+200000c8:	40228293          	addi	t0,t0,1026 # 2402 <CONFIG_HEAP_MEM_POOL_SIZE+0x1402>
+200000cc:	7ca2a073          	csrs	0x7ca,t0
+200000d0:	fc0022f3          	csrr	t0,0xfc0
+200000d4:	000f8337          	lui	t1,0xf8
+200000d8:	0062f333          	and	t1,t0,t1
+200000dc:	00030463          	beqz	t1,200000e4 <__reset+0x2c>
+200000e0:	7c00f073          	csrci	0x7c0,1
+200000e4:	fc1022f3          	csrr	t0,0xfc1
+200000e8:	000f8337          	lui	t1,0xf8
+200000ec:	0062f333          	and	t1,t0,t1
+200000f0:	00030463          	beqz	t1,200000f8 <__reset+0x40>
+200000f4:	7c10f073          	csrci	0x7c1,1
+200000f8:	14000293          	li	t0,320
+200000fc:	7d02a073          	csrs	0x7d0,t0
+20000100:	2275                	jal	200002ac <__initialize>
+	...
+
+200000a0 <__start>:
+200000a0:	e0080197          	auipc	gp,0xe0080
+200000a4:	79018193          	addi	gp,gp,1936 # 80830 <__global_pointer$>
+200000a8:	00000297          	auipc	t0,0x0
+200000ac:	05c28293          	addi	t0,t0,92 # 20000104 <_isr_wrapper>
+200000b0:	30529073          	csrw	mtvec,t0
+200000b4:	a011                	.insn	2, 0xa011
+	...
+
+## csr mie writes
+2000057a:	3047a073          	csrs	mie,a5
+20000598:	30405073          	csrwi	mie,0
+2000207e:	30402473          	csrr	s0,mie
+20002088:	3047b073          	csrc	mie,a5
+200020ac:	30442073          	csrs	mie,s0
+ 4e0:	30402b73          	csrr	s6,mie
+ 4ea:	3047b073          	csrc	mie,a5
+ 7e6:	304b2073          	csrs	mie,s6
+ 7f4:	304b2073          	csrs	mie,s6
+ b1c:	30402473          	csrr	s0,mie
+ b26:	3047b073          	csrc	mie,a5
+ b54:	30442073          	csrs	mie,s0
+ b68:	304024f3          	csrr	s1,mie
+ b72:	3047b073          	csrc	mie,a5
+ b98:	3044a073          	csrs	mie,s1
+ bb4:	304029f3          	csrr	s3,mie
+ bbe:	3047b073          	csrc	mie,a5
+ c78:	3049a073          	csrs	mie,s3
+ cb0:	30402473          	csrr	s0,mie
+ cba:	30473073          	csrc	mie,a4
+ d02:	30442073          	csrs	mie,s0

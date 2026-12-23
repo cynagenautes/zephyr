@@ -1,0 +1,368 @@
+{
+    "environment":{
+        "os":"Linux",
+        "zephyr_version":"v4.5.0-9527-g25a3404639c4",
+        "toolchain":"zephyr/gnu",
+        "commit_date":"2026-12-22T19:45:11-05:00",
+        "run_date":"2026-12-23T17:25:28+00:00",
+        "options":{
+            "help":null,
+            "zephyr_base":null,
+            "quiet":0,
+            "command":"twister",
+            "testsuite_root":[
+                "zephyr/tests/kernel/timer/timer_api",
+                "zephyr/tests/kernel/tickless/tickless_concept",
+                "zephyr/samples/synchronization",
+                "zephyr/samples/basic/blinky",
+                "zephyr/samples/basic/button",
+                "zephyr/tests/kernel/context"
+            ],
+            "platform":[
+                "tlsr9518adk80d"
+            ],
+            "test":[
+                "kernel.timer",
+                "kernel.tickless.concept",
+                "sample.kernel.synchronization",
+                "sample.basic.blinky",
+                "sample.basic.button",
+                "kernel.context"
+            ],
+            "build_only":true,
+            "outdir":"/home/user/wt/builds/tw-kernel"
+        }
+    },
+    "testsuites":[
+        {
+            "name":"kernel.timer",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"tests/kernel/timer/timer_api",
+            "run_id":"0d718db9bc20ee20bde19187fad9a334",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"39.56",
+            "testcases":[
+                {
+                    "identifier":"kernel.timer.timer_api.timer_cleanup_pending",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_cleanup",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_expiry_in_isr",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.sleep_abs",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timeout_abs",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_remaining_overdue",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_remaining",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_user_data",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_k_define",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_status_sync",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_status_preserved_by_stop",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_status_get_anytime",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_status_get",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_periodicity",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_expirefn_null",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_period_k_forever",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_period_0",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_restart",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_init_runtime",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.timer_duration_period",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.timer.timer_api.time_conversions",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Nowhere to run"
+                }
+            ]
+        },
+        {
+            "name":"kernel.tickless.concept",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"tests/kernel/tickless/tickless_concept",
+            "run_id":"c9f3f258c0aada39369d455a406524e8",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"38.00",
+            "testcases":[
+                {
+                    "identifier":"kernel.tickless.concept.tickless_concept.tickless_clock_tracks_hw",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.tickless.concept.tickless_concept.tickless_slice",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.tickless.concept.tickless_concept.tickless_sysclock",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                }
+            ]
+        },
+        {
+            "name":"sample.kernel.synchronization",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"samples/synchronization",
+            "run_id":"e8db34c50f66b4e9be3292a8fbe28577",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"39.25",
+            "testcases":[
+                {
+                    "identifier":"sample.kernel.synchronization",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                }
+            ]
+        },
+        {
+            "name":"sample.basic.blinky",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"samples/basic/blinky",
+            "run_id":"505f83b9c5497a0dc66fbb763ffe810f",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"44.39",
+            "testcases":[
+                {
+                    "identifier":"sample.basic.blinky",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                }
+            ]
+        },
+        {
+            "name":"sample.basic.button",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"samples/basic/button",
+            "run_id":"74117b78ab4f5a4fd9fdc672388aeeb7",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"39.98",
+            "testcases":[
+                {
+                    "identifier":"sample.basic.button",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                }
+            ]
+        },
+        {
+            "name":"kernel.context",
+            "arch":"riscv",
+            "platform":"tlsr9518adk80d/tlsr9518",
+            "path":"tests/kernel/context",
+            "run_id":"f31093cf1a75b4ae776cce4fa143145f",
+            "runnable":false,
+            "retries":0,
+            "toolchain":"zephyr/gnu",
+            "status":"not run",
+            "reason":null,
+            "execution_time":"0.00",
+            "build_time":"50.12",
+            "testcases":[
+                {
+                    "identifier":"kernel.context.context_one_cpu.ctx_coop_thread",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_one_cpu.k_yield",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_one_cpu.k_sleep",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_one_cpu.busy_wait",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context.ctx_thread",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_one_cpu.timer_interrupts",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context.k_can_yield",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context.irq_lock_nested",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context.arch_cpu_irqs_are_enabled",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context.interrupts",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_cpu_idle.cpu_idle",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                },
+                {
+                    "identifier":"kernel.context.context_cpu_idle.cpu_idle_atomic",
+                    "execution_time":"0.00",
+                    "status":"not run",
+                    "reason":"Test was built only"
+                }
+            ]
+        }
+    ]
+}

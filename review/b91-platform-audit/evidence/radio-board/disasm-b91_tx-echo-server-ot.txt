@@ -1,0 +1,91 @@
+
+build-echo-server-ot/zephyr/zephyr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section rom_start:
+
+Disassembly of section reset:
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+2001f6ea <b91_tx>:
+2001f6ea:	f7a00513          	li	a0,-134
+2001f6ee:	0e059563          	bnez	a1,2001f7d8 <b91_tx+0xee>
+2001f6f2:	1101                	addi	sp,sp,-32
+2001f6f4:	ca26                	sw	s1,20(sp)
+2001f6f6:	ce06                	sw	ra,28(sp)
+2001f6f8:	cc22                	sw	s0,24(sp)
+2001f6fa:	c84a                	sw	s2,16(sp)
+2001f6fc:	c64e                	sw	s3,12(sp)
+2001f6fe:	0106c603          	lbu	a2,16(a3)
+2001f702:	0f900793          	li	a5,249
+2001f706:	46cc                	lw	a1,12(a3)
+2001f708:	84b6                	mv	s1,a3
+2001f70a:	5529                	li	a0,-22
+2001f70c:	08c7ed63          	bltu	a5,a2,2001f7a6 <b91_tx+0xbc>
+2001f710:	00160713          	addi	a4,a2,1
+2001f714:	0ff77713          	zext.b	a4,a4
+2001f718:	00c006b7          	lui	a3,0xc00
+2001f71c:	00370793          	addi	a5,a4,3
+2001f720:	075a                	slli	a4,a4,0x16
+2001f722:	8f75                	and	a4,a4,a3
+2001f724:	8789                	srai	a5,a5,0x2
+2001f726:	0008c437          	lui	s0,0x8c
+2001f72a:	1a840413          	addi	s0,s0,424 # 8c1a8 <data>
+2001f72e:	8fd9                	or	a5,a5,a4
+2001f730:	10f40423          	sb	a5,264(s0)
+2001f734:	0008c537          	lui	a0,0x8c
+2001f738:	83c1                	srli	a5,a5,0x10
+2001f73a:	10f40523          	sb	a5,266(s0)
+2001f73e:	2b550513          	addi	a0,a0,693 # 8c2b5 <data+0x10d>
+2001f742:	00260793          	addi	a5,a2,2
+2001f746:	100404a3          	sb	zero,265(s0)
+2001f74a:	100405a3          	sb	zero,267(s0)
+2001f74e:	10f40623          	sb	a5,268(s0)
+2001f752:	2813c0ef          	jal	2005c1d2 <memcpy>
+2001f756:	0008c9b7          	lui	s3,0x8c
+2001f75a:	3b498513          	addi	a0,s3,948 # 8c3b4 <data+0x20c>
+2001f75e:	1ec040ef          	jal	2002394a <z_impl_k_sem_reset>
+2001f762:	0008c937          	lui	s2,0x8c
+2001f766:	3cc90513          	addi	a0,s2,972 # 8c3cc <data+0x224>
+2001f76a:	1e0040ef          	jal	2002394a <z_impl_k_sem_reset>
+2001f76e:	354010ef          	jal	20020ac2 <rf_set_txmode>
+2001f772:	07800513          	li	a0,120
+2001f776:	dffe2097          	auipc	ra,0xdffe2
+2001f77a:	dd0080e7          	jalr	-560(ra) # 1546 <delay_us>
+2001f77e:	0008c537          	lui	a0,0x8c
+2001f782:	2b050513          	addi	a0,a0,688 # 8c2b0 <data+0x108>
+2001f786:	dffe2097          	auipc	ra,0xdffe2
+2001f78a:	df4080e7          	jalr	-524(ra) # 157a <rf_tx_pkt>
+2001f78e:	45a9                	li	a1,10
+2001f790:	4601                	li	a2,0
+2001f792:	3b498513          	addi	a0,s3,948
+2001f796:	180040ef          	jal	20023916 <z_impl_k_sem_take>
+2001f79a:	cd09                	beqz	a0,2001f7b4 <b91_tx+0xca>
+2001f79c:	dffe2097          	auipc	ra,0xdffe2
+2001f7a0:	e5a080e7          	jalr	-422(ra) # 15f6 <rf_set_rxmode>
+2001f7a4:	556d                	li	a0,-5
+2001f7a6:	40f2                	lw	ra,28(sp)
+2001f7a8:	4462                	lw	s0,24(sp)
+2001f7aa:	44d2                	lw	s1,20(sp)
+2001f7ac:	4942                	lw	s2,16(sp)
+2001f7ae:	49b2                	lw	s3,12(sp)
+2001f7b0:	6105                	addi	sp,sp,32
+2001f7b2:	8082                	ret
+2001f7b4:	44dc                	lw	a5,12(s1)
+2001f7b6:	0007c783          	lbu	a5,0(a5)
+2001f7ba:	0207f793          	andi	a5,a5,32
+2001f7be:	d7e5                	beqz	a5,2001f7a6 <b91_tx+0xbc>
+2001f7c0:	4785                	li	a5,1
+2001f7c2:	24f404a3          	sb	a5,585(s0)
+2001f7c6:	45a9                	li	a1,10
+2001f7c8:	4601                	li	a2,0
+2001f7ca:	3cc90513          	addi	a0,s2,972
+2001f7ce:	148040ef          	jal	20023916 <z_impl_k_sem_take>
+2001f7d2:	240404a3          	sb	zero,585(s0)
+2001f7d6:	bfc1                	j	2001f7a6 <b91_tx+0xbc>
+2001f7d8:	8082                	ret
+
+Disassembly of section ram_code:

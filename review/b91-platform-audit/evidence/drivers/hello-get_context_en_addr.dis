@@ -1,0 +1,18 @@
+
+Disassembly of section exceptions:
+
+Disassembly of section text:
+
+20000b48 <get_context_en_addr.constprop.0>:
+20000b48:	f14027f3          	csrr	a5,mhartid
+20000b4c:	20004737          	lui	a4,0x20004
+20000b50:	8ec70713          	addi	a4,a4,-1812 # 200038ec <plic_hart_contexts_0>
+20000b54:	078a                	slli	a5,a5,0x2
+20000b56:	97ba                	add	a5,a5,a4
+20000b58:	439c                	lw	a5,0(a5)
+20000b5a:	e4002537          	lui	a0,0xe4002
+20000b5e:	079e                	slli	a5,a5,0x7
+20000b60:	953e                	add	a0,a0,a5
+20000b62:	8082                	ret
+
+Disassembly of section ram_code:

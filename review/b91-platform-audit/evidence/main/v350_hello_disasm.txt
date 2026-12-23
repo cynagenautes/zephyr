@@ -1,0 +1,107 @@
+# v3.5.0 hello_world tlsr9518adk80d (SDK 0.16.3, hal 38573af)
+200015ee <sys_clock_driver_init>:
+200015ee:	1141                	addi	sp,sp,-16
+200015f0:	c422                	sw	s0,8(sp)
+200015f2:	6405                	lui	s0,0x1
+200015f4:	4601                	li	a2,0
+200015f6:	80b40513          	addi	a0,s0,-2037 # 80b <CONFIG_ISR_STACK_SIZE+0xb>
+200015fa:	4581                	li	a1,0
+200015fc:	c606                	sw	ra,12(sp)
+200015fe:	f23fe0ef          	jal	ra,20000520 <z_riscv_irq_priority_set>
+20001602:	3ff1                	jal	200015de <mtime>
+20001604:	01b59693          	slli	a3,a1,0x1b
+20001608:	00555793          	srli	a5,a0,0x5
+2000160c:	8fd5                	or	a5,a5,a3
+2000160e:	00080737          	lui	a4,0x80
+20001612:	00f72023          	sw	a5,0(a4) # 80000 <CONFIG_SRAM_BASE_ADDRESS>
+20001616:	0055d793          	srli	a5,a1,0x5
+2000161a:	00f72223          	sw	a5,4(a4)
+2000161e:	fe057793          	andi	a5,a0,-32
+20001622:	00080737          	lui	a4,0x80
+20001626:	02078513          	addi	a0,a5,32
+2000162a:	00f72423          	sw	a5,8(a4) # 80008 <last_count>
+2000162e:	00f537b3          	sltu	a5,a0,a5
+20001632:	00b72623          	sw	a1,12(a4)
+20001636:	95be                	add	a1,a1,a5
+20001638:	3779                	jal	200015c6 <set_mtimecmp>
+2000163a:	80b40513          	addi	a0,s0,-2037
+2000163e:	ec7fe0ef          	jal	ra,20000504 <arch_irq_enable>
+20001642:	40b2                	lw	ra,12(sp)
+20001644:	4422                	lw	s0,8(sp)
+20001646:	4501                	li	a0,0
+20001648:	0141                	addi	sp,sp,16
+2000164a:	8082                	ret
+
+Disassembly of section ram_code:
+20000504 <arch_irq_enable>:
+20000504:	67c1                	lui	a5,0x10
+20000506:	f0078793          	addi	a5,a5,-256 # ff00 <CONFIG_SEM_VALUE_MAX+0x7f01>
+2000050a:	8fe9                	and	a5,a5,a0
+2000050c:	e799                	bnez	a5,2000051a <arch_irq_enable+0x16>
+2000050e:	4785                	li	a5,1
+20000510:	00a797b3          	sll	a5,a5,a0
+20000514:	3047a7f3          	csrrs	a5,mie,a5
+20000518:	8082                	ret
+2000051a:	8121                	srli	a0,a0,0x8
+2000051c:	157d                	addi	a0,a0,-1
+2000051e:	a4bd                	j	2000078c <riscv_plic_irq_enable>
+
+2000078c <riscv_plic_irq_enable>:
+2000078c:	300476f3          	csrrci	a3,mstatus,8
+20000790:	00555793          	srli	a5,a0,0x5
+20000794:	078a                	slli	a5,a5,0x2
+20000796:	e4002737          	lui	a4,0xe4002
+2000079a:	973e                	add	a4,a4,a5
+2000079c:	4310                	lw	a2,0(a4)
+2000079e:	4785                	li	a5,1
+200007a0:	00a79533          	sll	a0,a5,a0
+200007a4:	8d51                	or	a0,a0,a2
+200007a6:	c308                	sw	a0,0(a4)
+200007a8:	0086f793          	andi	a5,a3,8
+200007ac:	3007a073          	csrs	mstatus,a5
+200007b0:	8082                	ret
+
+2000129a <uart_b91_irq_connect_0>:
+2000129a:	1141                	addi	sp,sp,-16
+2000129c:	c422                	sw	s0,8(sp)
+2000129e:	6405                	lui	s0,0x1
+200012a0:	4585                	li	a1,1
+200012a2:	40b40513          	addi	a0,s0,1035 # 140b <CONFIG_HEAP_MEM_POOL_SIZE+0x40b>
+200012a6:	4601                	li	a2,0
+200012a8:	c606                	sw	ra,12(sp)
+200012aa:	a76ff0ef          	jal	ra,20000520 <z_riscv_irq_priority_set>
+200012ae:	40b40513          	addi	a0,s0,1035
+200012b2:	cdaff0ef          	jal	ra,2000078c <riscv_plic_irq_enable>
+200012b6:	40b40513          	addi	a0,s0,1035
+200012ba:	4422                	lw	s0,8(sp)
+200012bc:	40b2                	lw	ra,12(sp)
+200012be:	4585                	li	a1,1
+200012c0:	0141                	addi	sp,sp,16
+200012c2:	cf0ff06f          	j	200007b2 <riscv_plic_set_priority>
+
+200000d4 <__reset>:
+200000d4:	2265                	jal	2000027c <__initialize>
+	...
+
+## csr mie writes
+20000514:	3047a7f3          	csrrs	a5,mie,a5
+20000536:	30405073          	csrwi	mie,0
+20001b52:	304024f3          	csrr	s1,mie
+20001b5c:	3047b073          	csrc	mie,a5
+20001b7e:	3044a073          	csrs	mie,s1
+ 4e2:	304027f3          	csrr	a5,mie
+ 4ee:	3047b073          	csrc	mie,a5
+ 82a:	3047a073          	csrs	mie,a5
+ 83a:	3047a073          	csrs	mie,a5
+ b3a:	304024f3          	csrr	s1,mie
+ b44:	3047b073          	csrc	mie,a5
+ b6e:	3044a073          	csrs	mie,s1
+ b84:	304024f3          	csrr	s1,mie
+ b8e:	3047b073          	csrc	mie,a5
+ bb2:	3044a073          	csrs	mie,s1
+ bce:	304029f3          	csrr	s3,mie
+ bd8:	3047b073          	csrc	mie,a5
+ c8e:	3049a073          	csrs	mie,s3
+ cc2:	30402473          	csrr	s0,mie
+ ccc:	30473073          	csrc	mie,a4
+ d14:	30442073          	csrs	mie,s0
