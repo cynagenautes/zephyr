@@ -81,6 +81,7 @@ struct gpio_b91_config {
 	uint32_t gpio_base;
 	uint32_t irq_num;
 	uint8_t irq_priority;
+	bool irq_connected;
 	void (*pirq_connect)(void);
 };
 
@@ -421,7 +422,13 @@ static int gpio_b91_pin_interrupt_configure(const struct device *dev,
 					    enum gpio_int_mode mode,
 					    enum gpio_int_trig trig)
 {
+	const struct gpio_b91_config *cfg = dev->config;
 	int ret_status = 0;
+
+	/* No ISR is connected unless the port selects exactly 1 interrupt in dts */
+	if (!cfg->irq_connected && mode != GPIO_INT_MODE_DISABLED) {
+		return -ENOTSUP;
+	}
 
 	switch (mode) {
 	case GPIO_INT_MODE_DISABLED:                /* GPIO interrupt disable */
@@ -545,6 +552,7 @@ static void gpio_b91_irq_connect_4(void)
 		.gpio_base = DT_INST_REG_ADDR(n),			    \
 		.irq_num = DT_INST_IRQN(n),				    \
 		.irq_priority = DT_INST_IRQ(n, priority),		    \
+		.irq_connected = IS_INST_IRQ_EN(n),			    \
 		.pirq_connect = gpio_b91_irq_connect_##n		    \
 	};								    \
 	static struct gpio_b91_data gpio_b91_data_##n;			    \
