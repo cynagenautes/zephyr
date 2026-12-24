@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 |---|---|
 | 最終更新 | 2026-12-24 (UTC)、第3版 (MCUboot、Flash、hal_telink、MCUmgr、設定・ログの調査完了時点) |
-| 進捗 | MCUboot: 調査完了、MB-1 と MB-2 は独立反証で支持。Flash・hal_telink: 調査完了、MB-4 (FL-X1) は独立反証の結果待ち。MCUmgr・設定・ログ: 調査完了 (Critical/High なし)。USB: 調査中 |
+| 進捗 | MCUboot: 調査完了、MB-1 と MB-2 は独立反証で支持。Flash・hal_telink: 調査完了、MB-4 (FL-X1) は独立反証で支持。MCUmgr・設定・ログ: 調査完了 (Critical/High なし)。USB: 調査中 |
 | 検証予算の使用量 | ビルド 50 / 80、テスト実行 14 / 120 (全エージェント合計の概数、台帳は 11 章。最終版で確定する) |
 | 次の作業 | (1) USB の調査結果の統合、(2) 残る Critical/High の独立反証、(3) 判定表と最終報告の確定 |
 | 作業ブランチ | `claude/kind-davinci-87wsgc` (cynagenautes/zephyr) |
@@ -88,7 +88,7 @@ export PATH=$ZEPHYR_SDK_INSTALL_DIR/hosttools/sysroots/x86_64-pokysdk-linux/usr/
 | MB-1 | Critical | バージョン固有 (MCUboot) | A、B | RISC-V 用 do_boot() が固定アドレス 0xBE030000 へイメージをコピーしてジャンプする。B91 では起動不能 | 確認済み (逆アセンブル)。反証: 支持 |
 | MB-2 | High | リポジトリ間統合 (MCUboot × hal_telink) | C | `<watchdog.h>` の同名ヘッダ衝突により tlsr9518adk80d 向け MCUboot と、MCUboot の bootutil を使うアプリ (img_mgmt など) がビルド不能 | 確認済み (ビルド失敗)。反証: 支持 |
 | MB-3 | Medium | ハードウェア固有 (Zephyr soc/telink) | A、B、C | MCUboot 自身のリンク領域が boot_partition (64 KB) で制限されず、超過してもビルドが通る | 確認済み (79,070 B のイメージがリンク成功) |
-| MB-4 (FL-X1) | High | リポジトリ間統合 (MCUboot × Zephyr のドライバ・DTS) | A、B、C | MCUboot の最大セクタ数が 128 にフォールバックする一方、Flash ドライバは 256 B ページを報告するためスロットは 1792 セクタとなり、スワップが実行されない | 設定値は確認済み、実行時挙動は静的確認。反証待ち |
+| MB-4 (FL-X1) | High | リポジトリ間統合 (MCUboot × Zephyr のドライバ・DTS) | A、B、C | MCUboot の最大セクタ数が 128 にフォールバックする一方、Flash ドライバは 256 B ページを報告するためスロットは 1792 セクタとなり、既定構成の MCUboot はどのイメージも起動しない | 確認済み (設定値はビルド、挙動は native_sim のモデルで構成A・C)。反証: 支持 |
 | MB-5 | Low | バージョン固有 (MCUboot) | A、B | boot_log_sem の初期値が 1 のため、遅延ログモードでログスレッドの終了を待たずにジャンプする | 確認済み (コード)。構成Cでは修正済みコードを確認 |
 | MB-6 | Low | 共通 (MCUboot) | A、B、C | boot_console_init() の失敗が無視される経路がある | 確認済み (コード) |
 | MB-7 | Medium | 共通 (MCUboot RISC-V経路) | A、B、C | RISC-V の制御移譲では USB 停止、タイマ停止、キャッシュ無効化が行われない | 共通実装は確認済み、B91 への影響は未確認の懸念 |
@@ -487,24 +487,31 @@ log_backend_uart のポーリング経路は、既存テスト logging.backend.u
 - 検証結果: 構成Aで、シリアルリカバリと遅延ログなどを有効にした MCUboot (79,070 B) がエラーなくリンクされ、`ROM: 79070 B / 1 MB` と報告されることを確認した。既定構成は 44,366 B (構成A)、46,142 B (構成C)、UART シリアルリカバリ有効時は 51,598 B (構成A)、54,358 B (構成C) で、余裕は 10 KB 程度である。構成Cは同じ機構 (`CONFIG_FLASH_LOAD_SIZE=0`、ROM 領域 1 MB) を .config とリンク結果で確認したが、超過ビルドは行っていない。
 - 修正提案先: zephyrproject-rtos/zephyr (soc/telink)。SoC の Kconfig が原因であり、MCUboot 側の変更は不要。
 
-#### MB-4 (FL-X1): 最大セクタ数が 128 にフォールバックし、既定構成でスワップが実行されない
+#### MB-4 (FL-X1): 最大セクタ数が 128 にフォールバックし、既定構成の MCUboot がどのイメージも起動しない
 
-- 重大度: High (反証待ち)。既定構成で DFU の中核であるスワップが動かない。第1版では Flash のページを 4 KB と仮定して Low としていたが、Flash 担当の調査でドライバのレイアウトが 256 B であることが分かり、評価を改めた。
+- 重大度: High。既定構成のブートローダが毎回の起動で停止する。Critical としない理由は、Flash を破壊しないこと、初回起動で必ず発覚すること、ビルド時に Kconfig と CMake の警告が出ること、設定だけで回避できることである。第1版では Flash のページを 4 KB と仮定して Low としていたが、Flash 担当の調査でドライバのレイアウトが 256 B と分かり、さらに反証担当の実行で影響が「スワップされない」ではなく「起動しない」であると分かったため、評価を改めた。
 - 分類: リポジトリ間の統合問題 (MCUboot のボード設定 × Zephyr のドライバと DTS)。
-- 該当構成: A、B、C。
+- 該当構成: A、B、C。ただし upstream 無改変の組み合わせでは、構成A・Bは MB-1、構成Cは MB-2 が先に立つため、この問題は単独では表面化しない。MB-1 または MB-2 を解消した時点で現れる。
 - ファイルと行:
-  - Zephyr drivers/flash/soc_flash_b91.c 207-210 行: ページ 256 B。slot0/slot1 (0x70000) は 1792 セクタ、scratch (0x4000) は 64 セクタ。
+  - Zephyr drivers/flash/soc_flash_b91.c 205-210 行: ページ 256 B。slot0/slot1 (0x70000) は 1792 セクタ、scratch (0x4000) は 64 セクタ。
+  - Zephyr subsys/storage/flash_map/flash_map_layout.c 43-60、97-117 行: flash_area_get_sectors() はドライバのレイアウトを使い、配列を超えると -ENOMEM を返す。DT の erase-block-size を実行時に参照する経路はない。
   - Zephyr dts/riscv/telink/telink_b91.dtsi の flash ノード (構成A: 64-67 行、構成C: 102-105 行): `erase-block-size` なし。
   - MCUboot boot/zephyr/boards/tlsr9518adk80d_tlsr9518.conf 4 行: `CONFIG_BOOT_MAX_IMG_SECTORS=4096`。
   - MCUboot boot/zephyr/Kconfig (構成A: 621-635 行、構成B: 546-560 行、構成C: 921-935 行): BOOT_MAX_IMG_SECTORS は `depends on !BOOT_MAX_IMG_SECTORS_AUTO`、AUTO は既定 y。
   - MCUboot boot/zephyr/include/mcuboot_config/mcuboot_config.h (構成A: 349-359 行、構成B: 322-332 行、構成C: 463-473 行): AUTO で最小セクタ数を計算できない場合は 128。
-  - MCUboot boot/bootutil/src/loader.c (構成A: 2058-2083 行): boot_read_sectors() が失敗すると "Failed reading sectors; BOOT_MAX_IMG_SECTORS=%d - too small?" を出し、スワップ種別を NONE にする。
-- 発生条件: `west build -b tlsr9518adk80d bootloader/mcuboot/boot/zephyr` (既定設定)。
-- 影響: slot0 の既存イメージは起動するが、slot1 に置いた更新イメージへのスワップが行われない (静的確認)。
+  - MCUboot boot/bootutil/src/loader.c。構成A・B: boot_prepare_image_for_update() (構成A 2069-2082 行) が primary のセクタ読み出し失敗でイメージヘッダを読む前に戻り、boot_validate_slot() がヘッダ不正と判定する。構成C: context_boot_go() (2019-2031 行) が警告を出し、boot_prepare_image_for_update() を呼ばない。
+- 発生条件: `west build -b tlsr9518adk80d bootloader/mcuboot/boot/zephyr` (既定設定)。sysbuild 経由でも同じ値になる。スワップ方式には依存しない (boot_read_sectors() は全方式で共通の入口。静的確認)。
+- 影響: 起動のたびに "Failed reading sectors; BOOT_MAX_IMG_SECTORS=128 - too small?"、"Image in the primary slot is not valid!"、"Unable to find bootable image" を出して停止する。slot1 の内容には関係しない。Flash は変更されない。
 - 根本原因: ボード conf の代入が BOOT_MAX_IMG_SECTORS_AUTO により無視され、DT に erase-block-size がないため自動計算も失敗する。ドライバのレイアウト、DT、MCUboot のボード設定の3者が整合していない。
-- 検証結果: 構成A・B・Cのビルドで Kconfig 警告 (`BOOT_MAX_IMG_SECTORS ... was assigned the value '4096' but got the value ''`) と CMake 警告 (`falling back to 128 sector default`) を確認。実行時の挙動は未実行。
-- 修正提案先: mcu-tools/mcuboot (ボード conf に `CONFIG_BOOT_MAX_IMG_SECTORS_AUTO=n` を追加して意図を復元) と zephyrproject-rtos/zephyr (DT にドライバのレイアウトと一致する erase-block-size を追加。FL-6 の方針決定と連動)。
-- 反証担当へ渡した主張: 「tlsr9518adk80d 向け MCUboot の既定ビルドでは BOOT_MAX_IMG_SECTORS が 128 になり、1792 セクタのスロットを読めず、スワップが実行されない」。
+- 検証結果:
+  - 設定値: 構成A・B・Cのビルドで Kconfig 警告 (`BOOT_MAX_IMG_SECTORS ... was assigned the value '4096' but got the value ''`) と CMake 警告 (`falling back to 128 sector default`) を確認。3つの ELF で sector_buffers が 0xc00 バイト (3 × 128 × 8) であることを確認。
+  - 挙動 (モデル): native_sim の Flash シミュレータに B91 と同じパーティション表と 256 B の消去単位を設定し、slot0 と slot1 に署名済みイメージを置いて MCUboot を実行した。最大セクタ数 128 では構成A (v2.2.0) と構成C (40b6c74e、原本ツリー) の両方が上記3行を出して停止した。構成Aで 4096 にすると、スワップ (test) が完了し、再起動で revert された。
+  - モデルの仮定: シミュレータは DT の erase-block-size を必須とするため、自動計算のフォールバックは再現できず、`CONFIG_BOOT_MAX_IMG_SECTORS_AUTO=n` と 128 を明示して同じマクロ値にした。構成Bは実行していない (該当関数が構成Aと同一であることを diff で確認)。構成Cの 128 の実行には陽性対照がない。
+- 回避設定の副作用 (静的計算、未ビルド): 4096 にすると sector_buffers が 98,304 B になり、B91 向けの RAM 使用量は構成A・Bで約 124 KB (128 KB の 95%)、構成Cでは 128 KB を超えてリンクできない見込みである。必要最小値は 1792 (43,008 B)。また、スワップ状態領域が大きくなるが、imgtool は既定の 128 セクタで見積もるため、スロット末尾に掛かるイメージが署名時に検出されない。
+- 修正提案先:
+  - mcu-tools/mcuboot: ボード conf に `CONFIG_BOOT_MAX_IMG_SECTORS_AUTO=n` を追加し、値を 1792〜2048 にする。変更が小さく責務も明確。
+  - zephyrproject-rtos/zephyr: ドライバのページレイアウトと DT の erase-block-size を一致させる。DT に 4096 を足すだけでは自動計算が 112 になる一方で実行時は 1792 のままとなり、同じ失敗になる。レイアウトを 4 KB に揃える場合は NVS など他の利用者に影響するため、FL-6 の方針と合わせて判断する。
+- 実機で確認すべき点: 256 B セクタで運用すると、MCUboot のトレーラ消去が 256 B 単位になり、ドライバは 0x81 のページ消去を使う。搭載 Flash が非対応なら、回避設定でもトレーラが壊れるおそれがある (FL-6)。
 
 #### MB-5: 遅延ログモードでログスレッドの終了を待たない (構成A・B)
 
@@ -549,11 +556,12 @@ log_backend_uart のポーリング経路は、既存テスト logging.backend.u
 |---|---|---|
 | MB-1 | 支持 (Critical 維持) | 条件コンパイル、RAM ロードなどの別経路、フックによる回避を検討したがいずれも成立しない。flash_area_read の範囲検査は通り、Flash ドライバが 0xBE030200 へ実際に書き込む。0xBE030000 に対応する HAL/DTS の定義はなく、RAM 容量 (256 KB) でもコピー長を収容できない。限定条件 (破損は未確認、初回起動で顕在化、upstream 無改変の構成に限る) と表現の修正 (エントリの呼び方、「存在しない」の言い方、対応ボードの位置付け) を反映した |
 | MB-2 | 支持 (High 維持、影響範囲を拡大) | include 順序をコンパイルコマンドで確認。Kconfig、コマンドライン、sysbuild のいずれでも回避できない (sysbuild は反証担当が追加ビルドで確認)。環境不備の可能性は各リポジトリの HEAD と pristine ビルドで否定。アプリ側の bootutil 利用コードにも波及する点を追加した |
+| MB-4 (FL-X1) | 支持 (High 維持、影響の記述を修正) | 256 B のレイアウトが実際に使われること、3構成の ELF で有効値が 128 であること、sysbuild でも変わらないことを確認。native_sim のモデルで構成A・Cを実行し、スワップされないだけでなく slot0 も起動しないことを観測した。回避値 4096 の RAM 上の副作用と、DTS だけでは直らない点を追加した |
 | MB-1 の構成Cでの状態 | 支持 | ジャンプ先の計算、flash map、署名済みイメージ先頭 (オフセット 0x200 に `j start`) が一致。`CONFIG_FLASH_LOAD_OFFSET=0x20010000` はリンクと MCUboot に影響しないが、書き込みランナーへの影響 (MB-8) を追加した |
 
 ## 6. 問題間の依存関係
 
-- MB-1 と MB-2: 構成A・Bは MB-1 により起動できず、MB-1 が解消された構成Cは MB-2 によりビルドできない。upstream の指定リビジョンの組み合わせには、無改変で B91 のアプリを MCUboot から起動できる構成がない。
+- MB-1、MB-2、MB-4: 構成A・Bは MB-1 により起動できず、MB-1 が解消された構成Cは MB-2 によりビルドできない。どちらを解消しても、次に MB-4 により既定構成の MCUboot はイメージを起動しない。upstream の指定リビジョンの組み合わせには、無改変かつ既定設定で B91 のアプリを MCUboot から起動できる構成がない。
 - MB-2 は hal_telink の include 公開方法 (4.2 節 HAL-1) と同じ根本原因を持つ。
 - MB-4 は FL-6 (256 B のページレイアウト) と FL-7 (DT に erase-block-size がない) に依存する。FL-6 の方針 (4 KB へ統一するか 256 B を維持するか) が決まらないと、MB-4 の DT 側の修正値が決まらない。
 - FL-4 (失敗を検出できない) は FL-6 の未確認事項 (0x81 非対応品での消去失敗) を隠す。
