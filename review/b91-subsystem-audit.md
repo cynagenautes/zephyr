@@ -4,10 +4,10 @@
 
 | 項目 | 内容 |
 |---|---|
-| 最終更新 | 2026-12-24 (UTC)、第2版 (MCUboot、Flash、hal_telink の調査完了時点) |
-| 進捗 | MCUboot: 調査完了、MB-1 と MB-2 は独立反証で支持。Flash・hal_telink: 調査完了、MB-4 (FL-X1) は独立反証の結果待ち。USB、MCUmgr・設定・ログ: 調査中 |
+| 最終更新 | 2026-12-24 (UTC)、第3版 (MCUboot、Flash、hal_telink、MCUmgr、設定・ログの調査完了時点) |
+| 進捗 | MCUboot: 調査完了、MB-1 と MB-2 は独立反証で支持。Flash・hal_telink: 調査完了、MB-4 (FL-X1) は独立反証の結果待ち。MCUmgr・設定・ログ: 調査完了 (Critical/High なし)。USB: 調査中 |
 | 検証予算の使用量 | ビルド 50 / 80、テスト実行 14 / 120 (全エージェント合計の概数、台帳は 11 章。最終版で確定する) |
-| 次の作業 | (1) USB と MCUmgr・設定・ログの調査結果の統合、(2) 残る Critical/High の独立反証、(3) 判定表と最終報告の確定 |
+| 次の作業 | (1) USB の調査結果の統合、(2) 残る Critical/High の独立反証、(3) 判定表と最終報告の確定 |
 | 作業ブランチ | `claude/kind-davinci-87wsgc` (cynagenautes/zephyr) |
 
 ### 環境の再構築手順
@@ -74,10 +74,10 @@ export PATH=$ZEPHYR_SDK_INSTALL_DIR/hosttools/sysroots/x86_64-pokysdk-linux/usr/
 | drivers/flash/soc_flash_b91.c | 指摘あり (FL-1〜FL-7、関連 MB-4) | 指摘あり (同左。同一ソース、対象ビルドの機械語も同等) | 4.1 節 |
 | subsys/usb/device/usb_transfer.c | 調査中 | 調査中 | |
 | subsys/usb/device/class/cdc_acm.c | 調査中 | 調査中 | |
-| drivers/console/uart_mcumgr.c | 調査中 | 調査中 | |
-| include/zephyr/drivers/console/uart_mcumgr.h | 調査中 | 調査中 | |
-| drivers/console/Kconfig | 調査中 | 調査中 | |
-| subsys/logging/backends/log_backend_uart.c | 調査中 | 調査中 | |
+| drivers/console/uart_mcumgr.c | 指摘あり (MGR-1、2、4、5、6、7、9。呼び出し先に MGR-3) | 指摘あり (MGR-1、4、5、8、9)。MGR-2、MGR-6 は実行で解消を確認、MGR-7 は機能変更 (未実行) | 4.4 節。フレーム形式は両構成で仕様適合 |
+| include/zephyr/drivers/console/uart_mcumgr.h | 指摘あり (HDR-1、Low のみ) | 指摘あり (HDR-1、Low のみ) | 4.4 節。両構成の差分は Doxygen の1行のみ |
+| drivers/console/Kconfig | 指摘あり (KC-1、2、3、5) | 指摘あり (KC-1、3、5)。KC-2 は help の改訂で文書上は解消、KC-4 は移行上の注意 | 4.5 節 |
+| subsys/logging/backends/log_backend_uart.c | 指摘あり (LOG-1、LOG-2 は Low、MGR-5/LOG-3 は統合問題) | 指摘あり (同左。LOG-5 は B91 非該当の未確認懸念) | 4.5 節。ポーリング経路は既存テストが両構成で pass |
 | MCUboot boot/zephyr/main.c | 指摘あり (MB-1、MB-5、MB-6、関連 MB-3/4/7) | 指摘あり (MB-2、MB-6、関連 MB-3/4/7) | 4.6 節 |
 | hal_telink tlsr9/CMakeLists.txt | 指摘あり (Low のみ: HAL-3、HAL-4。include の公開方法は潜在要因) | 指摘あり (MB-2/HAL-1 が High。HAL-3、HAL-4) | 4.2 節 |
 
@@ -106,6 +106,20 @@ export PATH=$ZEPHYR_SDK_INSTALL_DIR/hosttools/sysroots/x86_64-pokysdk-linux/usr/
 | HAL-2 | Medium | 共通 (最適化レベル依存、hal_telink) | A、C | -O0 ビルドで Flash 操作の RAM コードが Flash 上の関数を呼ぶ | 配置は確認済み、実機症状は未確認 |
 | HAL-3 | Low | 意図された制限、保守性 | A、C | 未定義の `CONFIG_BT_B91` と到達不能な `CONFIG_PM` の分岐が存在しないライブラリを参照 | 確認済み |
 | HAL-4 | Low | 保守性 | A、C | HAL ソースの選択が gc-sections に依存、重複列挙 | 確認済み |
+| MGR-1 | Medium | 共通 (Zephyr MCUmgr) | A、B、C | RX バッファ (既定2個) を超える行が1回のコールバックで届くと要求全体が無言で破棄される | 確認済み (モック)。B91 + CDC-ACM での頻度は推測 |
+| MGR-2 | Medium | バージョン固有 | A、B | 受信 ISR が「割り込み保留かつ RX データなし」で無限ループする | 確認済み (モック)。構成Cは実行で解消を確認 |
+| MGR-3 | Medium | バージョン固有 | A、B | serial_util.c の長さフィールドの下限検査漏れ (メモリ安全性) | 確認済み (native_sim)。構成Cは実行で解消を確認 |
+| MGR-4 | Medium | 共通 | A、B、C | 送信経路が poll_out の欠落を検出できず、破棄型の poll_out では応答が黙って切れる | 確認済み (モデル)。CDC-ACM 実体では未確認 |
+| MGR-5 (LOG-3、KC-3) | Medium | 共通、統合 | A、B、C | コンソール、ログ、SMP が同一 UART を共有でき、応答フレームがログ行の途中に入る。排他ガードなし | 確認済み (.config とモデル) |
+| MGR-6 | Low | バージョン固有 | A、B | 改行のない雑音の後、最初の正当なフレームが失われる | 確認済み。構成Cは実行で解消を確認 |
+| MGR-7 | Low | バージョン固有 | A、B | async 経路の RX タイムアウト 0、停止後に再開しない | 静的確認。B91 非該当 |
+| MGR-8 | Low | バージョン固有 | C | raw プロトコルで確保失敗時に NULL を参照し得る | ツリー内の利用者では到達しないことを実行で確認 |
+| MGR-9、HDR-1 | Low | 共通 | A、C | ヘッダの契約記述と実装の不一致、登録失敗が通知されない | 静的確認 |
+| KC-1、KC-5 | Low | 共通 | A、C | UART_MCUMGR に chosen ノードと SERIAL_SUPPORT_INTERRUPT への依存がない | 構成Aはビルドで確認、構成Cは静的確認 |
+| KC-2 | Low | バージョン固有 (文書) | A | RX_BUF_COUNT の help の関係式が誤り | 確認済み |
+| KC-4 | (移行上の注意) | バージョン固有、意図された変更 | C | MCUMGR_TRANSPORT_UART が UART_MCUMGR を select しなくなった | ビルドで確認 |
+| LOG-1、LOG-2 | Low | 共通 | A、C | デバイス準備確認がアサートのみ、async 経路のエラー処理 | 静的確認。async は B91 非該当 |
+| LOG-5 | Low | バージョン固有 | C | PM ランタイムの取得がログスレッドの通知に移動 | 未確認の懸念。B91 非該当 |
 
 ## 4. 領域別詳細
 
@@ -247,11 +261,161 @@ MB-2 と同一の根本原因であり、指摘としては MB-2 に統合する
 
 ### 4.4 MCUmgr (uart_mcumgr.c、uart_mcumgr.h)
 
-調査中。
+検証は、tlsr9518adk80d 向け smp_svr のビルド (.config の確認)、native_sim 上のモック UART を使った ztest (割り込み駆動 UART API のモックと、仕様書から独立に実装した符号化・復号)、qemu_riscv32 上の既存テストで行った。テストのアサートは仕様・契約上あるべき挙動を表し、FAIL が逸脱の記録である (構成A: 5 pass / 6 fail、構成C: 8 pass / 3 fail)。
+
+B91 固有の前提 (両構成の .config で確認): tlsr9518adk80d の chosen は `zephyr,console = &uart0`、`zephyr,shell-uart = &uart0` で、`zephyr,uart-mcumgr` は未定義。smp_svr のシリアル構成で uart-mcumgr を uart0 にすると、`CONFIG_UART_CONSOLE=y`、`CONFIG_LOG_BACKEND_UART=y`、`CONFIG_LOG_MODE_DEFERRED=y`、`CONFIG_UART_MCUMGR_RX_BUF_COUNT=2`、`CONFIG_MCUMGR_TRANSPORT_NETBUF_SIZE=384` となり、コンソール、ログ、SMP が uart0 を共有する (Kconfig 警告なし)。uart_b91 は async API に対応しないため、async 経路は選択できない。
+
+#### 問題なしと確認した点
+
+- フレーム形式: 開始マーカー `06 09`、継続マーカー `04 14`、1行 127 バイト以下、改行終端、長さ = 本体 + 2、CRC16 (多項式 0x1021、初期値 0)。0〜420 バイトの全サイズと 700 バイトの要求で、構成A・Cとも仕様 (doc/services/device_mgmt/smp_transport.rst) に適合。CRLF 終端も受理する。
+- 行長超過とバッファ解放: 128 バイトを超える行は破棄され、slab のリークや二重解放はない。
+- ISR からの k_mem_slab_alloc(K_NO_WAIT)、k_fifo_put、k_work_submit は ISR から呼べる API である。
+- 初期化順序: smp_uart_init は APPLICATION レベルで、uart0 (PRE_KERNEL_1) や CDC-ACM デバイス (POST_KERNEL) より後。
+
+#### MGR-1: RX バッファ (既定2個) を超える行が1回のコールバック内に届くと、要求全体が無言で破棄される
+
+- 重大度: Medium。回避策 (バッファ数の増加) があるため High としない。実機の DFU で恒常的に発生することが確認された場合は High に引き上げるべきである。
+- 分類: 共通。構成: A、B、C。リポジトリ: zephyrproject-rtos/zephyr。
+- ファイルと行: 構成A drivers/console/uart_mcumgr.c 34-35 行 (slab)、43-57 行 (K_NO_WAIT の確保)、88-96 行 (確保失敗で行を無視)、172-197 行。構成C 40-41、49-63、99-112、206-235 行。呼び出し側は subsys/mgmt/mcumgr/transport/src/smp_uart.c (構成A: 75-79 行、構成C: 85-89 行) で、解放はシステムワークキュー側。設定は drivers/console/Kconfig (構成A: 225-233 行、構成C: 223-235 行)。
+- 発生条件: 受信コールバックが続く間にシステムワークキューが実行されず、完了した行が `CONFIG_UART_MCUMGR_RX_BUF_COUNT` (既定 2) を超える。1バイトごとに割り込みが入る UART (115200 bps) では通常起きない。Legacy CDC-ACM は受信コールバックを USB ワークキュー上で実行するため、3行以上の要求 (SMP パケット約 183 バイト以上) がまとめて届くと成立する。
+- 影響: 3行目以降が破棄され、応答が返らない。ホストはタイムアウト後に再送する。構成Aではエラー表示がない (構成Cは警告ログを出す)。
+- 根本原因: 受信行の保持数が要求の行数ではなく「ワークキューが追いつくこと」を前提にした固定数で、枯渇時は行単位で黙って捨てる。構成Aの Kconfig の help は `RX_BUF_COUNT * RX_BUF_SIZE >= MCUMGR_TRANSPORT_UART_MTU` を満たせばよいと読めるが、base64 による膨張 (4/3 倍と行ごとの 3 バイト) を考慮していない (KC-2)。
+- 仕様上の根拠: smp_transport.rst (1フレーム 127 バイト、複数フレームへの分割)。UART API は受信コールバックの実行文脈と1回あたりのデータ量を保証しない。
+- 検証結果: 255 バイトの SMP パケット (3行) を1回のコールバックで投入すると、構成A・Cとも応答 0 バイト。1行ごとに割り込みを分けた場合は成功。`CONFIG_UART_MCUMGR_RX_BUF_COUNT=8` では構成Aで成功。
+- 構成Cでの状態: 存在 (実行で確認)。help は書き直されたが既定値 2 は変わらない。
+- 修正提案先: zephyrproject-rtos/zephyr (MCUmgr)。FW 側の当面の回避は `CONFIG_UART_MCUMGR_RX_BUF_COUNT >= ceil((MCUMGR_TRANSPORT_NETBUF_SIZE + 4) * 4 / 3 / 124)` (384 の場合 5)。
+- B91 への影響の推測: CDC-ACM 経由のイメージアップロードでタイムアウトや再送として現れ得る。実 USB のタイミングでの頻度は未確認。
+
+#### MGR-2 (構成A): 受信 ISR が「割り込み保留かつ RX データなし」で無限ループする
+
+- 重大度: Medium。uart-mcumgr と同じ UART を別の利用者が TX 割り込みやエラー割り込みで使う場合に、割り込み文脈で永久にループする。単独使用の uart0 では通常成立しないため High としない。
+- 分類: バージョン固有 (構成A・B)。
+- ファイルと行: 構成A drivers/console/uart_mcumgr.c 71-78 行 (rx_ready でなければ 0 を返す)、182-188 行 (`while (uart_irq_update() && uart_irq_is_pending())` の中で、読み出しが 0 なら continue)。
+- 発生条件: uart_irq_is_pending() が RX 以外の要因で真を返し続ける。例: tlsr9518adk80d でボード既定の `zephyr,shell-uart = &uart0` のまま `CONFIG_SHELL` と UART トランスポートを有効にし、uart-mcumgr も uart0 にした場合。シェルが uart_irq_tx_enable() を呼ぶと、TX 割り込みで uart_mcumgr_isr が呼ばれて抜けられない。
+- 影響: 割り込み文脈でのハング。診断出力はない。
+- 仕様上の根拠: include/zephyr/drivers/uart.h の uart_irq_is_pending() は要因を問わず保留中の割り込みを報告する。
+- 検証結果: モックで RX を空にしたまま保留を立てると、構成Aは is_pending を 10 万回以上呼び続けた (モック側で打ち切り)。構成Cは即座に復帰した。
+- 構成Cでの状態: 解消 (実行で確認)。構成C uart_mcumgr.c 216-234 行は rx_ready を確認し、読み出しが 0 になるまで読む形に変わっている。ただし構成Cでも、同じ UART を他の TX 割り込み利用者と共有すると、TX 割り込みが処理されず再発し続ける別の形の停止が残る (静的確認、KC-3)。
+- 未確認: B91 の UART が RX エラー時に FIFO が空のまま割り込み状態を保持するか。保持するなら、構成Aは単独使用でも回線雑音でハングする。
+- 修正提案先: zephyrproject-rtos/zephyr。main では実装が変わっているため、v4.1 系を使う派生FWでは同等の変更を取り込む。
+
+#### MGR-3 (構成A、呼び出し先の serial_util.c): 長さフィールドの下限検査漏れ
+
+- 重大度: Medium。メモリ安全性の性質を持つ。通常のクライアントは送らないフレームで発生し、同じ経路で任意の SMP 要求を送れる相手に限られるため High としない。
+- 分類: バージョン固有 (構成A・B)。uart_mcumgr とシェル経由のトランスポートが共用する実装。
+- ファイルと行: 構成A subsys/mgmt/mcumgr/transport/src/serial_util.c 33-41 行 (長さの下限検査なし)、121-139 行 (CRC 分の 2 バイトを引く処理)。
+- 影響: 長さフィールドが CRC の大きさに満たないフレームを受けると、受信バッファの長さが桁あふれし、直前の SMP 要求の再処理と、バッファ範囲外の内容の解釈が起きる。
+- 仕様上の根拠: smp_transport.rst (長さ = 本体 + CRC16 の 2 バイト)。
+- 検証結果: native_sim のモックで再現した (構成A)。構成Cは同じ入力を拒否した。
+- 構成Cでの状態: 解消 (実行で確認)。構成C serial_util.c 46-48 行が下限を検査する。
+- 修正提案先: v4.1 系に対する対応の要否を、Zephyr のセキュリティ手順 (.github/SECURITY.md) に沿って確認する。本監査は履歴やアドバイザリを参照していないため、既知かどうかは確認していない。
+- 記録上の扱い: この記録は公開リポジトリに置かれるため、再現用の入力と検証コードの該当部分は掲載していない。
+
+#### MGR-4: 送信経路が poll_out の欠落を検出できない
+
+- 重大度: Medium。分類: 共通 (UART API 契約の仮定)。構成: A、B、C。
+- ファイルと行: 構成A uart_mcumgr.c 203-213 行 (uart_poll_out() を1バイトずつ呼び、常に 0 を返す)。構成C 241-251 行。相手側の Legacy CDC-ACM は subsys/usb/device/class/cdc_acm.c (構成A: 1011-1054 行、構成C: 1021-1049 行) で、リングバッファが満杯のときはデータを破棄する。
+- 発生条件: uart-mcumgr が破棄型の poll_out を持つデバイス (Legacy CDC-ACM) で、応答の送出中に TX リングバッファ (既定 1024 バイト) が満杯になる。既定の NETBUF_SIZE=384 (符号化後最大約 535 バイト) だけでは超えない。ログなどと同じ CDC-ACM を共有する場合や NETBUF_SIZE を拡大した場合に成立する。hw-flow-control を有効にした CDC-ACM では逆に、ホストが読まない間 SMP のスレッドが停止する (静的確認)。
+- 影響: 応答フレームが途中で欠落し、ホスト側で CRC や長さが一致しない。uart_mcumgr_send() は 0 を返すため SMP 層は成功と認識する。
+- 根本原因: uart_mcumgr は「poll_out は送信完了までブロックする」という UART API の記述に依存する。CDC-ACM は意図的にこの契約から外れている。両者の間に流量制御とエラー伝搬の手段がない。
+- 検証結果: モックの poll_out を「1024 バイトで満杯、以後破棄」にして 900 バイトの応答を要求すると、構成A・Cとも 230 バイト余りが破棄され、復号できる応答は 0、送信関数はエラーを返さなかった。モデルは送出中にリングが排出されないと仮定している。
+- 構成Cでの状態: 存在 (実行で確認)。
+- 修正提案先: zephyrproject-rtos/zephyr (MCUmgr)。FW 側の回避は、CDC-ACM を MCUmgr 専用にする、`CONFIG_USB_CDC_ACM_RINGBUF_SIZE` を符号化後の最大応答より大きくする。
+
+#### MGR-5 (LOG-3、KC-3): コンソール、ログ、SMP が同一 UART を共有でき、応答フレームがログ行の途中に入る
+
+- 重大度: Medium。tlsr9518adk80d でシリアル SMP を uart0 に置くと既定でこの構成になる。ログを止めれば回避できる。
+- 分類: 共通 (設定ガードの欠如を含む統合問題)。構成: A、B、C。
+- ファイルと行: 構成A uart_mcumgr.c 203-213 行 (排他なしの poll_out)、subsys/logging/backends/log_backend_uart.c 101-107 行、subsys/logging/backends/Kconfig.uart 4-8 行、drivers/console/Kconfig 205-213 行 (共有を禁止・警告する依存なし)。構成C uart_mcumgr.c 241-251 行、log_backend_uart.c 97-103 行、Kconfig.uart 4-8 行、drivers/console/Kconfig 204-212 行。
+- 発生条件: `zephyr,uart-mcumgr` と `zephyr,console` (または `zephyr,log-uart`) が同じ UART で、ログ処理スレッドの出力中に SMP のスレッドが応答を送る。即時ログモードや、割り込みからの printk では、逆にフレームの途中へログが入る (静的確認)。
+- 影響: 行単位で解釈する受信側では応答が失われる。DFU 中にログが出る構成では転送が不安定になる。
+- 根本原因: SMP over console はフレーム化により多重化できると文書化されているが、送信側に行単位の排他がなく、Kconfig と DT にも共有を検出する仕組みがない。
+- 仕様上の根拠: smp_transport.rst: "uses basic framing of data to allow multiplexing of UART channel"。
+- 検証結果: (1) 構成Aの smp_svr で、UART_CONSOLE、LOG_BACKEND_UART、UART_MCUMGR が警告なしに同時に有効になる。構成Cも同じ設定値 (リンクは MB-2 で失敗)。(2) ログバックエンドと uart-mcumgr を同じモック UART に向け、poll_out に1文字分の時間を与えると、構成A・Cとも 5 回中 5 回、応答フレームがログ行の途中に挿入された。
+- 構成Cでの状態: 存在 (実行で確認)。構成Cの受信側は行の途中のマーカーで再同期するが、送信側の挿入は変わらない。
+- 修正提案先: zephyrproject-rtos/zephyr (同一ノードの場合のビルド時検査、文書への制約の明記、または行単位の排他)。FW 側は uart-mcumgr 専用の UART または CDC-ACM を用意する。
+
+#### MGR-6 (構成A): 改行のない雑音の後、最初の正当なフレームが失われる
+
+- 重大度: Low (再送で回復)。分類: バージョン固有 (構成A・B)。
+- ファイルと行: 構成A uart_mcumgr.c 84-121 行 (改行まで状態を保持し、マーカーでの再同期がない)。
+- 検証結果: 構成Aは雑音直後のフレームを失い、再送は成功。構成Cは最初のフレームから成功。
+- 構成Cでの状態: 解消 (実行で確認)。構成C uart_mcumgr.c 91-97 行がマーカーの先頭バイトで行をリセットする。
+
+#### MGR-7 (構成A): async 経路の RX タイムアウトが 0 で、RX 停止後に再開しない
+
+- 重大度: Low。B91 では選択できず該当しない。静的確認のみ。
+- ファイルと行: 構成A uart_mcumgr.c 226 行、147-149 行。
+- 構成Cでの状態: 機能変更 (構成C 175-183 行で再有効化、267-268 行でタイムアウトを Kconfig 化)。実行は未確認。
+
+#### MGR-8 (構成C): raw プロトコルで確保失敗時に NULL を参照し得る
+
+- 重大度: Low (潜在)。分類: バージョン固有 (構成C)。
+- ファイルと行: 構成C uart_mcumgr.c 101-118、132-134 行。
+- 検証結果: ツリー内の利用者 (smp_raw_uart.c) はコールバック内で即時に解放するため、slab は枯渇せず到達しないことを実行で確認した。
+
+#### MGR-9、HDR-1: ヘッダの契約記述と実装の不一致
+
+- 重大度: Low。分類: 共通。静的確認。
+- ファイルと行: include/zephyr/drivers/console/uart_mcumgr.h 32-41 行 (「割り込みコンテキストで呼ばれる」とあるが CDC-ACM ではスレッド文脈)、43-51 行 (「失敗時は負のエラー」とあるが実装は常に 0)、60-69 行と uart_mcumgr.c (構成A: 240-247 行、構成C: 282-289 行。デバイスが未準備なら何もせずに戻り、戻り値もログもない)、10 行 (存在しないパスへの参照)。構成A・Cの差分は Doxygen の1行だけ。
+- 影響: デバイスが未準備の場合にトランスポートが無言で無効になる。
+- 修正提案先: zephyrproject-rtos/zephyr。
+
+#### 担当外の観察 (未検証)
+
+uart_b91 の poll_out は送信位置のインデックスを排他なしで更新する (構成A drivers/serial/uart_b91.c 338-348 行、構成C 346-358 行)。fifo_fill は RX FIFO の件数を見て打ち切る (構成A 389 行、構成C 405 行)。いずれも実機確認が必要であり、指摘には数えない。
 
 ### 4.5 設定・ログ (drivers/console/Kconfig、log_backend_uart.c)
 
-調査中。
+#### 問題なしと確認した点
+
+log_backend_uart のポーリング経路は、既存テスト logging.backend.uart.single が構成A・Cとも qemu_riscv32 で pass した。B91 で到達する経路 (ポーリング、遅延モード) 自体に欠陥は確認していない。問題は MCUmgr と同一 UART を既定で共有する統合面 (MGR-5) にある。
+
+#### KC-1、KC-5: UART_MCUMGR に chosen ノードとシリアル機能への依存がない
+
+- 重大度: Low (ビルド時に顕在化)。分類: 共通。
+- ファイルと行: drivers/console/Kconfig (構成A: 205-213 行、構成C: 204-212 行)。uart_mcumgr.c (構成A: 18-19 行、構成C: 22-23 行)。
+- 発生条件: `zephyr,uart-mcumgr` を持たないボード (tlsr9518adk80d を含む) で UART トランスポートを有効にする。
+- 影響: `'__device_dts_ord_DT_CHOSEN_zephyr_uart_mcumgr_ORD' undeclared` という原因の分かりにくいコンパイルエラーになる。`select UART_INTERRUPT_DRIVEN` も `SERIAL_SUPPORT_INTERRUPT` への依存なしに強制する (B91 は対応しているため影響なし)。
+- 検証結果: 構成Aはビルドで確認、構成Cは静的確認 (該当行は同一)。
+- 修正提案先: zephyrproject-rtos/zephyr。
+
+#### KC-2 (構成A): UART_MCUMGR_RX_BUF_COUNT の help の関係式が誤り
+
+- 重大度: Low。分類: バージョン固有 (文書)。
+- ファイルと行: 構成A drivers/console/Kconfig 225-233 行。関連して、構成A subsys/mgmt/mcumgr/transport/Kconfig.uart 55-61 行の MCUMGR_TRANSPORT_UART_MTU は受信サイズを制限しない。
+- 構成Cでの状態: help は改訂済み (構成C 223-235 行)。挙動は MGR-1 のとおり同じ。
+
+#### KC-3: uart-mcumgr と他の UART 利用者 (コンソール入力、シェル) の排他がない
+
+- 重大度: Medium (構成Aでは MGR-2 によりハングする。構成Cでもコールバックの上書きによりシェル入力が無言で止まる)。分類: 共通。
+- ファイルと行: drivers/console/Kconfig (構成A: 205-213 行、構成C: 204-212 行)。uart_mcumgr.c (構成A: 229-237 行、構成C: 271-280 行。uart_irq_callback_set() で無条件に上書きする)。
+- 検証結果: 機構は MGR-2 で確認。B91 での組み合わせは静的確認。
+- 修正提案先: zephyrproject-rtos/zephyr (同一ノードの場合のビルド時検査)。シェルと併用するなら、シェルに統合されたトランスポートを使う。
+
+#### KC-4 (構成C): MCUMGR_TRANSPORT_UART が UART_MCUMGR を select しなくなった
+
+- 分類: バージョン固有、意図された変更 (移行上の注意)。doc/releases/migration-guide-4.4.rst 1476-1479 行に記載がある。指摘ではなく移行時の確認項目として記録する。
+- ファイルと行: 構成C subsys/mgmt/mcumgr/transport/Kconfig.uart 12-23 行 (`depends on UART_MCUMGR`)。構成Aは 12-22 行で `select UART_MCUMGR`。
+- 検証結果: v4.1.0 用の設定をそのまま構成Cに適用すると、`MCUMGR_TRANSPORT_UART was assigned the value 'y' but got the value 'n'` の警告だけで Kconfig が完了し、トランスポートが消える。ビルドは止まらない。
+- 影響: 派生FWを新しい Zephyr へ移行する際、設定を直さないと UART 経由の DFU が無言で無効になる。
+
+#### LOG-1: 初期化時のデバイス準備確認がアサートのみ
+
+- 重大度: Low。分類: 共通。静的確認。
+- ファイルと行: subsys/logging/backends/log_backend_uart.c (構成A: 153 行、構成C: 155 行)。
+- 影響: アサート無効時は、未準備のデバイスに対して出力を続ける。uart0 のような通常のデバイスでは問題にならない。
+
+#### LOG-2: async 経路のエラー処理と実行文脈
+
+- 重大度: Low。B91 では選択できず該当しない。静的確認のみ。
+- ファイルと行: log_backend_uart.c (構成A: 109-113、171-181 行。構成C: 105-109、177-187 行)。
+- 内容: uart_tx() の失敗はアサートだけで、失敗時もセマフォを無期限に待つ。即時モードで割り込みから呼ばれる組み合わせを Kconfig が排除していない。
+
+#### LOG-5 (構成C): PM ランタイムの取得がログスレッドの通知に移動
+
+- 重大度: Low (未確認の懸念)。B91 は uart_b91 が PM に対応しないため該当しない。
+- ファイルと行: 構成C log_backend_uart.c 84-90、112-123、226-256 行。
 
 ### 4.6 MCUboot (boot/zephyr/main.c)
 
@@ -393,6 +557,10 @@ MB-2 と同一の根本原因であり、指摘としては MB-2 に統合する
 - MB-2 は hal_telink の include 公開方法 (4.2 節 HAL-1) と同じ根本原因を持つ。
 - MB-4 は FL-6 (256 B のページレイアウト) と FL-7 (DT に erase-block-size がない) に依存する。FL-6 の方針 (4 KB へ統一するか 256 B を維持するか) が決まらないと、MB-4 の DT 側の修正値が決まらない。
 - FL-4 (失敗を検出できない) は FL-6 の未確認事項 (0x81 非対応品での消去失敗) を隠す。
+- MGR-1 と MGR-4 は、Legacy CDC-ACM の実行文脈 (受信コールバックが USB ワークキュー上で動く) と poll_out の破棄動作に依存する (4.3 節)。
+- MGR-5 は KC-3 と LOG-3 を同じ根本原因 (同一 UART の共有を検出する仕組みがない) としてまとめたもの。構成Aでは MGR-2 が同じ共有条件でハングに至る。
+- MB-2 により、構成Cでは tlsr9518adk80d 向け smp_svr がリンクできず、構成Cの B91 向け MCUmgr の確認は .config までにとどまる。共通実装は native_sim で確認した。
+- FL-5 (Flash 操作中の割り込み禁止) の間は UART の受信 FIFO があふれ得る。SMP は要求と応答が交互に進むため通常は重ならないと推測するが、未確認。
 
 (残りの領域の統合後に追記する。)
 
